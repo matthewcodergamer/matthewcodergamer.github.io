@@ -86,8 +86,8 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}
 /* ---- Buy Me a Coffee icon in the launcher header ---- */
 .top-right{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .top-right .qp{margin-bottom:0}
-.bmc{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:#8b5e3c;border:2px solid #000;box-shadow:inset 0 2px #a9714b,0 2px 6px rgba(0,0,0,.4);text-decoration:none;flex:none;transition:transform .15s ease,filter .15s ease}
-.bmc img{width:26px;height:26px;display:block}
+.bmc{display:grid;place-items:center;width:40px;height:40px;background:none;border:0;text-decoration:none;flex:none;transition:transform .15s ease,filter .15s ease}
+.bmc img{width:30px;height:30px;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
 .bmc:hover{filter:brightness(1.06);transform:translateY(-1px)}
 @media(max-width:960px){
   /* The header stacks the title above a scrollable tab strip on phones. Keep
@@ -96,10 +96,10 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}
      underneath it. */
   .top{position:relative;padding-right:58px}
   .top-right{position:absolute;top:8px;right:12px;margin:0;z-index:5}
-  .bmc{width:34px;height:34px}.bmc img{width:22px;height:22px}
+  .bmc{width:34px;height:34px}.bmc img{width:26px;height:26px}
 }
 /* ---- key art ---- */
-.hero{position:relative;flex:none;height:clamp(300px,calc(100vh - 455px),720px);background:#000 url('/img/launcher-art.jpg?v=11') center top/cover no-repeat}
+.hero{position:relative;flex:none;height:clamp(300px,calc(100vh - 455px),720px);background:#000 url('/img/launcher-art.jpg?v=12') center top/cover no-repeat}
 .logo{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:clamp(220px,20vw,320px);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 .logo img{display:block;width:100%;image-rendering:pixelated}
 .logo .ed{width:50%;margin:-8.5% auto 0}
@@ -200,7 +200,11 @@ footer{background:var(--feed);color:#a9a9a9;font-size:12px;text-align:center;pad
 .dl .pct{min-width:44px;text-align:right;font-family:'Minecraft Seven',system-ui,sans-serif}
 .dl .bytes{min-width:118px;text-align:right;color:#a9a9a9}
 /* ---- 15 s ad gate ---- */
-.gate{position:fixed;inset:0;z-index:10000;display:none;place-items:center;background:rgba(0,0,0,.93);padding:16px}
+.gate{position:fixed;inset:0;z-index:10010;display:none;place-items:center;background:rgba(0,0,0,.5);padding:16px}
+/* The game's own full-screen loading screen (the Hugging Face one: Mojang Studios, the
+   Minecraft logo and the WebAssembly download bar) runs behind the ad, so the gate shows
+   only the ad, its countdown and its buttons. */
+.gate .gate-prog,.gate .gate-bytes,.gate .gate-sub{display:none}
 .gate.on{display:grid}
 .gate-box{width:min(560px,96vw);background:#141414;border:2px solid #000;box-shadow:0 0 0 2px #3a3a3a,0 24px 90px rgba(0,0,0,.85);padding:20px 20px 18px;text-align:center;color:#fff}
 .gate-kicker{font-size:10px;letter-spacing:.22em;color:#9a9a9a}
@@ -323,10 +327,10 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
     <div class="row"><span id="dl-label">PREPARING&#8230;</span><div class="track"><i class="fill" id="dl-fill"></i></div><span class="pct" id="dl-pct">0%</span><span class="bytes" id="dl-bytes">0 / 0 MB</span></div>
   </div>
   <div class="feed"><div class="feedin">
-    <a class="news" href="/guide.html"><div class="pic"><img src="/img/sunset.jpg" alt="Minecraft Java village at golden hour with Photon shaders"></div><div class="txt"><h3>Minecraft Java is on your phone</h3><div class="meta"><span>Java Edition</span>26.3</div><p>A browser block-building game with survival, creative, and touch controls. No install. Not the official Java client.</p><span class="more">Read more &#8599;</span></div></a>
-    <a class="news" href="/guides/paper-minecraft-server-2026.html"><div class="pic"><img src="/img/village.jpg" alt="A generated village, the kind of world a 24/7 server has to keep ticking"></div><div class="txt"><h3>Set up a 24/7 Paper server</h3><div class="meta"><span>Hosting</span>Updated Nov 2026</div><p>RAM, NVMe, Aikar’s flags, and a systemd install for Ubuntu — the decisions a panel usually hides.</p><span class="more">Read the guide &#8599;</span></div></a>
+    <a class="news" href="/guide.html"><div class="pic"><img src="/img/sunset.jpg?v=2" alt="A plains village by the sea with Complementary Shaders Reimagined, in the browser build"></div><div class="txt"><h3>Minecraft Java is on your phone</h3><div class="meta"><span>Java Edition</span>26.3</div><p>A browser block-building game with survival, creative, and touch controls. No install. Not the official Java client.</p><span class="more">Read more &#8599;</span></div></a>
+    <a class="news" href="/guides/paper-minecraft-server-2026.html"><div class="pic"><img src="/img/village.jpg?v=2" alt="A generated village, the kind of world a 24/7 server has to keep ticking"></div><div class="txt"><h3>Set up a 24/7 Paper server</h3><div class="meta"><span>Hosting</span>Updated Nov 2026</div><p>RAM, NVMe, Aikar’s flags, and a systemd install for Ubuntu — the decisions a panel usually hides.</p><span class="more">Read the guide &#8599;</span></div></a>
     <div class="ad-wide" data-ad="wide"><!-- Auto ads may place a unit here --></div>
-    <a class="news" href="/guides/paper-vs-realms-vs-vps.html"><div class="pic"><img src="/img/hero.jpg" alt="Overworld terrain"></div><div class="txt"><h3>Realms, a panel, or a VPS</h3><div class="meta"><span>Compare</span>No affiliate links</div><p>Which host fits a growing Paper world, and which cheap plan is just a noisy neighbor.</p><span class="more">Compare hosts &#8599;</span></div></a>
+    <a class="news" href="/guides/paper-vs-realms-vs-vps.html"><div class="pic"><img src="/img/hero.jpg?v=2" alt="Overworld river and autumn trees with Complementary Shaders Reimagined"></div><div class="txt"><h3>Realms, a panel, or a VPS</h3><div class="meta"><span>Compare</span>No affiliate links</div><p>Which host fits a growing Paper world, and which cheap plan is just a noisy neighbor.</p><span class="more">Compare hosts &#8599;</span></div></a>
     <a class="news" href="/guides/paper-ram-view-distance.html"><div class="pic"><img src="/img/debug.jpg" alt="Debug readout, the same idea as watching TPS on a server"></div><div class="txt"><h3>RAM, view distance, tick time</h3><div class="meta"><span>Sizing</span>Heap vs machine</div><p>How much memory to give Java, why view distance is not a slider you max out, and when lag is the disk.</p><span class="more">Read the sizing notes &#8599;</span></div></a>
   </div></div>
 <div class="info" id="about">
@@ -519,7 +523,7 @@ Prioritize strong single-core performance over a high advertised core count. Min
   var HF_BASE = 'https://huggingface.co/spaces/matthewcodergamer/minecraft-browser/resolve/main/';
   var LOCAL_BASE = '/MinecraftWeb/';
   var HF_ORIGIN = 'https://matthewcodergamer-minecraft-browser.static.hf.space';
-  var HF_PLAY = HF_ORIGIN + '/game.html?v=26.3-20261130c&host=pages2';
+  var HF_PLAY = HF_ORIGIN + '/game.html?v=26.3-20261201a&host=pages2';
   var CACHE = 'mw-game-v1';
   var GATE_SECONDS = 5;
   var total = 0, done = 0, downloading = null, dlDone = false;
@@ -803,6 +807,7 @@ Prioritize strong single-core performance over a high advertised core count. Min
       gameFailed = true;
       gateSub.textContent = 'The browser client did not finish starting. Press RETRY.';
       gateRetry.hidden = false;
+      gate.classList.add('on');
       setState('RETRY', 'retry');
     }, 10 * 60 * 1000);
   }
@@ -839,7 +844,12 @@ Prioritize strong single-core performance over a high advertised core count. Min
     setStage(gameReady
       ? 'Advertisement finished. Opening Minecraft\u2026'
       : 'Advertisement finished. Finishing browser setup\u2026');
-    if (gameReady) maybeLaunch();
+    if (gameReady) { maybeLaunch(); return; }
+    /* Ad finished first: close it and let the player watch the game's own loading screen. */
+    if (!gameFailed) {
+      gate.classList.remove('on');
+      showGameFrame();
+    }
   }
   /* game.html runs on the Hugging Face origin. It cannot be inspected across
      the origin boundary, so it publishes stage/progress/ready/error messages. */
@@ -880,6 +890,7 @@ Prioritize strong single-core performance over a high advertised core count. Min
       gateLive.className = 'gate-live warn';
       gateLive.textContent = 'Stopped. Press RETRY to start the browser client again.';
       gateRetry.hidden = false;
+      gate.classList.add('on');
       setState('RETRY', 'retry');
     }
   });
@@ -1081,7 +1092,14 @@ Prioritize strong single-core performance over a high advertised core count. Min
       hardTimer = setTimeout(function () { finish('skipped'); }, 30000);
     });
   }
+  /* The game iframe goes full screen as soon as PLAY is pressed: it shows the same loading
+     screen as the Hugging Face page, and the ad pops up over it. */
+  function showGameFrame() {
+    document.documentElement.classList.add('game-on');
+    document.body.classList.add('game-on');
+  }
   function startGate() {
+    showGameFrame();
     gate.classList.add('on');
     gateRetry.hidden = true;
     gateWatch.hidden = true;
@@ -1159,7 +1177,8 @@ Prioritize strong single-core performance over a high advertised core count. Min
     setState('PREPARING\u2026', 'preparing');
     if (gateDone && gameReady) { maybeLaunch(); return; }
     if (gateDone && !gameReady) {
-      gate.classList.add('on');
+      showGameFrame();
+      if (gameFailed) gate.classList.add('on');
       bootStartedAt = performance.now();
       setStage('Finishing browser setup\u2026');
       startGateTicker();
