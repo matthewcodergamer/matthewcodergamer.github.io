@@ -964,6 +964,48 @@ Prioritize strong single-core performance over a high advertised core count. Min
       }
     }, 200);
   }
+  /* Pre-roll: Google's auto-playing video ad before the game starts. It needs no
+     opt-in (unlike rewarded), so it pops up by itself on the PLAY click. Google
+     only fills it for accounts approved for H5 Games Ads; otherwise adBreakDone
+     comes straight back (notReady / noAdPreloaded) and the rewarded offer and
+     sponsor card follow as before. It may run once per page load. */
+  var prerollTried = false;
+  function requestPreroll() {
+    return new Promise(function (resolve) {
+      if (prerollTried || typeof window.adBreak !== 'function'
+          || /[?&](h5=off|adtest=sponsor)/.test(location.search)) {
+        resolve({ viewed: false, status: 'skipped-preroll' });
+        return;
+      }
+      prerollTried = true;
+      var done = false;
+      var finish = function (status) {
+        if (done) return;
+        done = true;
+        if (window.__adDiag) {
+          window.__adDiag.preroll = status;
+          window.__adDiag.updated = Date.now();
+        }
+        resolve({ viewed: status === 'viewed', status: status });
+      };
+      /* An ad that never reports back must not strand the player. */
+      var safety = setTimeout(function () { finish('preroll-timeout'); }, 45000);
+      try {
+        gateLive.className = 'gate-live';
+        gateLive.textContent = 'Loading video ad\u2026';
+        window.adBreak({
+          type: 'preroll',
+          adBreakDone: function (info) {
+            clearTimeout(safety);
+            finish(info && info.breakStatus ? String(info.breakStatus) : 'done');
+          }
+        });
+      } catch (e) {
+        clearTimeout(safety);
+        finish('preroll-error');
+      }
+    });
+  }
   function requestAd(onStart) {
     return new Promise(function (resolve) {
       var settled = false, started = false, viewed = false, dismissed = false;
@@ -1155,7 +1197,13 @@ Prioritize strong single-core performance over a high advertised core count. Min
     startPreload();
     startCountdown();
     startGateTicker();
-    requestAd(function () { startCountdown(); }).then(function (res) {
+    requestPreroll().then(function (pre) {
+      if (pre.viewed) {
+        /* The pre-roll video played in full: that is this Play's ad. */
+        return { real: true, started: true, viewed: true, dismissed: false, status: 'preroll-viewed' };
+      }
+      return requestAd(function () { startCountdown(); });
+    }).then(function (res) {
       adSettled = true;
       adStatus = res.status || 'done';
       if (res.viewed) houseAdDone = true;
@@ -1163,7 +1211,10 @@ Prioritize strong single-core performance over a high advertised core count. Min
         window.__adDiag.lastBreak = adStatus;
         window.__adDiag.updated = Date.now();
       }
-      if (res.viewed) {
+      if (res.status === 'preroll-viewed') {
+        gateLive.className = 'gate-live';
+        gateLive.textContent = 'Video ad complete. Thank you for supporting the game.';
+      } else if (res.viewed) {
         gateLive.className = 'gate-live';
         gateLive.textContent = 'Rewarded video complete. Thank you for supporting the game.';
       } else if (res.status === 'skipped') {
