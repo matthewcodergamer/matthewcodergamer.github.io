@@ -2,7 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5025566183652379" data-ad-frequency-hint="30s" crossorigin="anonymous"></script>
+<script>
+/* AdSense loader. ?adtest=on adds data-adbreak-test="on", so the Ad Placement API
+   serves Google's test rewarded/interstitial ads: the owner can confirm the WATCH
+   VIDEO flow end to end. Real rewarded ads only serve once the AdSense account is
+   approved for H5 Games Ads (by application); until then beforeReward never fires
+   and the gate shows the sponsor card instead. */
+(function () {
+  var s = document.createElement('script');
+  s.async = true;
+  s.crossOrigin = 'anonymous';
+  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5025566183652379';
+  s.setAttribute('data-ad-frequency-hint', '30s');
+  if (/[?&]adtest=on\b/.test(location.search)) s.setAttribute('data-adbreak-test', 'on');
+  document.head.appendChild(s);
+})();
+</script>
 <script>
 /* Google H5 Games Ads requires these queue stubs. Without them adBreak()
    never exists and the Play gate silently falls back to a house banner. */
@@ -1084,9 +1099,11 @@ Prioritize strong single-core performance over a high advertised core count. Min
          ready. If it has not appeared by now, no rewarded video is available;
          the sponsor video is the ad for this Play, and the gate must not wait
          forever for a callback that will never arrive. */
+      /* Before the Ad Placement API reports ready (a PLAY click right after the page
+         opens), the creative may still be loading: allow 8 s instead of 2.5 s. */
       noAdTimer = setTimeout(function () {
         if (!beforeRewardSeen && !started) finish('no-ad');
-      }, 2500);
+      }, window.__h5Ready ? 2500 : 8000);
       /* If a rewarded video is offered but the player never taps it, keep the
          gate moving. This is shorter than the old 180 s stall. */
       hardTimer = setTimeout(function () { finish('skipped'); }, 30000);
