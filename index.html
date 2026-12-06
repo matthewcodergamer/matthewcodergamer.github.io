@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Ads load first: open the connections and fetch the AdSense script before anything else. -->
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin>
+<link rel="preconnect" href="https://tpc.googlesyndication.com" crossorigin>
+<link rel="preconnect" href="https://securepubads.g.doubleclick.net" crossorigin>
+<link rel="preconnect" href="https://ep1.adtrafficquality.google" crossorigin>
+<link rel="preconnect" href="https://www.google.com" crossorigin>
+<link rel="dns-prefetch" href="https://fundingchoicesmessages.google.com">
+<link rel="preload" as="script" crossorigin="anonymous" href="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5025566183652379">
 <script>
 /* AdSense loader. ?adtest=on adds data-adbreak-test="on", so the Ad Placement API
    serves Google's test rewarded/interstitial ads: the owner can confirm the WATCH
@@ -50,11 +59,6 @@ try {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Minecraft Web — play in the browser, plus Paper server guides</title>
 <meta name="description" content="Play Minecraft Web in the browser, or read original guides on running a 24/7 Paper server: RAM, JVM flags, and VPS hosting. Fan project, not an official Minecraft site.">
-<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
-<link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin>
-<link rel="preconnect" href="https://tpc.googlesyndication.com" crossorigin>
-<link rel="preconnect" href="https://www.google.com" crossorigin>
-<link rel="dns-prefetch" href="https://fundingchoicesmessages.google.com">
 <meta name="google-adsense-account" content="ca-pub-5025566183652379">
 
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16.png">
@@ -288,7 +292,7 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
 <meta name="apple-mobile-web-app-title" content="Minecraft Web">
 <meta name="theme-color" content="#141414">
 <script src="/install.js" defer></script>
-<script src="/site-ads.js" defer></script>
+<script src="/site-ads.js"></script>
 <script src="/ad-clicks.js" defer></script>
 </head>
 <body>
@@ -320,6 +324,7 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
     </div>
   </div>
   <div class="ad-top" data-ad="top" aria-label="Advertisement"></div>
+  <script>window.mwFillAd && mwFillAd(document.querySelector('[data-ad="top"]'), 'top');</script>
   <div class="hero" role="img" aria-label="Dappled Forest panorama">
     <div class="pano p0" aria-hidden="true"></div>
     <div class="pano p1" aria-hidden="true"></div>
@@ -345,6 +350,7 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
     <a class="news" href="/guide.html"><div class="pic"><img src="/img/sunset.jpg?v=2" alt="A plains village by the sea with Complementary Shaders Reimagined, in the browser build"></div><div class="txt"><h3>Minecraft Java is on your phone</h3><div class="meta"><span>Java Edition</span>26.3</div><p>A browser block-building game with survival, creative, and touch controls. No install. Not the official Java client.</p><span class="more">Read more &#8599;</span></div></a>
     <a class="news" href="/guides/paper-minecraft-server-2026.html"><div class="pic"><img src="/img/village.jpg?v=2" alt="A generated village, the kind of world a 24/7 server has to keep ticking"></div><div class="txt"><h3>Set up a 24/7 Paper server</h3><div class="meta"><span>Hosting</span>Updated Nov 2026</div><p>RAM, NVMe, Aikar’s flags, and a systemd install for Ubuntu — the decisions a panel usually hides.</p><span class="more">Read the guide &#8599;</span></div></a>
     <div class="ad-wide" data-ad="wide"><!-- Auto ads may place a unit here --></div>
+    <script>window.mwFillAd && mwFillAd(document.querySelector('[data-ad="wide"]'), 'wide');</script>
     <a class="news" href="/guides/paper-vs-realms-vs-vps.html"><div class="pic"><img src="/img/hero.jpg?v=2" alt="Overworld river and autumn trees with Complementary Shaders Reimagined"></div><div class="txt"><h3>Realms, a panel, or a VPS</h3><div class="meta"><span>Compare</span>No affiliate links</div><p>Which host fits a growing Paper world, and which cheap plan is just a noisy neighbor.</p><span class="more">Compare hosts &#8599;</span></div></a>
     <a class="news" href="/guides/paper-ram-view-distance.html"><div class="pic"><img src="/img/debug.jpg" alt="Debug readout, the same idea as watching TPS on a server"></div><div class="txt"><h3>RAM, view distance, tick time</h3><div class="meta"><span>Sizing</span>Heap vs machine</div><p>How much memory to give Java, why view distance is not a slider you max out, and when lag is the disk.</p><span class="more">Read the sizing notes &#8599;</span></div></a>
   </div></div>

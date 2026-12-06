@@ -5,7 +5,7 @@
    does not load every banner at once. While a slot is '' the page relies on
    Auto ads only and no broken unit is requested. */
 window.SITE_AD_SLOTS = {
-  top:    '',   // wide leaderboard above the launcher art (desktop)
+  top:    '',   // responsive unit at the very top, above PLAY (billboard/video-capable)
   side:   '',   // sidebar square (desktop)
   wide:   '',   // responsive unit right under PLAY (can grow into a rectangle that serves outstream video)
   infeed: '',   // banner between the info sections
@@ -15,7 +15,7 @@ window.SITE_AD_SLOTS = {
 };
 (function () {
   var CLIENT = 'ca-pub-5025566183652379';
-  var FORMAT = { top: 'horizontal', side: 'rectangle', wide: 'auto', infeed: 'horizontal', page: 'auto', wait: 'rectangle', hud: 'horizontal' };
+  var FORMAT = { top: 'auto', side: 'rectangle', wide: 'auto', infeed: 'horizontal', page: 'auto', wait: 'rectangle', hud: 'horizontal' };
 
   function fill(el, slot) {
     if (!slot || el.getAttribute('data-ad-done')) return;
