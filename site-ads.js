@@ -7,7 +7,7 @@
 window.SITE_AD_SLOTS = {
   top:    '',   // wide leaderboard above the launcher art (desktop)
   side:   '',   // sidebar square (desktop)
-  wide:   '',   // banner under "Ready to Play"
+  wide:   '',   // responsive unit right under PLAY (can grow into a rectangle that serves outstream video)
   infeed: '',   // banner between the info sections
   page:   '',   // banner on the guide, privacy and article pages
   wait:   '',   // banner on the PLAY gate while the 15 s countdown runs
@@ -15,7 +15,7 @@ window.SITE_AD_SLOTS = {
 };
 (function () {
   var CLIENT = 'ca-pub-5025566183652379';
-  var FORMAT = { top: 'horizontal', side: 'rectangle', wide: 'horizontal', infeed: 'horizontal', page: 'auto', wait: 'rectangle', hud: 'horizontal' };
+  var FORMAT = { top: 'horizontal', side: 'rectangle', wide: 'auto', infeed: 'horizontal', page: 'auto', wait: 'rectangle', hud: 'horizontal' };
 
   function fill(el, slot) {
     if (!slot || el.getAttribute('data-ad-done')) return;
