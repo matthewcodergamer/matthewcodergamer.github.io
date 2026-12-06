@@ -15,6 +15,11 @@
   var html=document.documentElement;
   if(installed)html.classList.add('mwInstalled');
   function dismissed(){try{return Date.now()-(+localStorage.getItem(KEY)||0)<WEEK}catch(e){return false}}
+  /* The banner sits at the bottom of the screen, where Google's anchor and in-page
+     ads show on phones, so it must not cover them: return visits only, 45 s after
+     load, and it hides itself after 12 s. The Install App tab always has the steps. */
+  var visits=0;try{visits=(+localStorage.getItem('mw_visits')||0)+1;localStorage.setItem('mw_visits',String(visits))}catch(e){}
+  function later(fn){if(visits<2)return;setTimeout(fn,45000)}
   function dismiss(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}hideBanner()}
 
   var css=''+
@@ -74,6 +79,7 @@
   function hideBanner(){if(banner)banner.remove();if(arrow)arrow.remove();banner=arrow=null;document.body.classList.remove('mwHasBanner')}
   function showBanner(inner,arrowClass){
     if(banner||installed||dismissed())return;
+    setTimeout(function(){if(banner)hideBanner()},12000);
     banner=document.createElement('div');banner.id='mwInstall';banner.setAttribute('role','region');banner.setAttribute('aria-label','Install Minecraft Web');
     banner.innerHTML='<img src="/icons/icon-192.png" alt="">'+inner+'<button class="x" aria-label="Dismiss">✕</button>';
     banner.querySelector('.x').onclick=dismiss;
@@ -90,10 +96,10 @@
     document.querySelectorAll('[data-install-steps]').forEach(function(el){el.innerHTML=stepsHTML()});
     if(installed)return;
     if(ios&&!otherIOS){
-      showBanner('<div class="t"><b>Play full-screen</b>'+(ios26?'Tap ••• → Share ⬆️, then ‘Add to Home Screen’.':'Tap Share ⬆️, then ‘Add to Home Screen’.')+' <button class="how">How?</button></div>',arrowFor());
+      later(function(){showBanner('<div class="t"><b>Play full-screen</b>'+(ios26?'Tap ••• → Share ⬆️, then ‘Add to Home Screen’.':'Tap Share ⬆️, then ‘Add to Home Screen’.')+' <button class="how">How?</button></div>',arrowFor())});
       addEventListener('resize',function(){if(arrow)arrow.className='mwArrow '+arrowFor(),arrow.textContent=arrowFor()==='up'?'⬆️':'⬇️'});
     }else if(otherIOS){
-      showBanner('<div class="t"><b>Play full-screen</b>Open this page in <b>Safari</b>, then Share → ‘Add to Home Screen’ (or use this browser’s Share → Add to Home Screen if it has one). <button class="how">How?</button></div>',null);
+      later(function(){showBanner('<div class="t"><b>Play full-screen</b>Open this page in <b>Safari</b>, then Share → ‘Add to Home Screen’ (or use this browser’s Share → Add to Home Screen if it has one). <button class="how">How?</button></div>',null)});
     }
   }
   /* Android Chrome (and desktop Chrome — ignored there: desktop shows nothing) */
@@ -103,7 +109,7 @@
     if(!android)return;
     var go=function(){showBanner('<div class="t"><b>Install Minecraft Web</b>Play full-screen from your home screen.</div><button class="btn">Install app</button>',null);
       var b=banner&&banner.querySelector('.btn');if(b)b.onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;hideBanner()})}};
-    if(document.body)go();else addEventListener('DOMContentLoaded',go);
+    later(function(){if(document.body)go();else addEventListener('DOMContentLoaded',go)});
   });
   addEventListener('appinstalled',function(){installed=true;hideBanner()});
   if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
