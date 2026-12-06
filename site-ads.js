@@ -56,6 +56,10 @@ window.SITE_AD_SLOTS = {
       var key = el.getAttribute('data-ad');
       var slot = window.SITE_AD_SLOTS[key];
       if (!slot) return;
+      /* Above-the-fold spots load straight away: they are the first thing a visitor
+         sees, and the top one is display:none while empty, so waiting for it to be
+         visible would never fire. Lower spots load as they scroll near. */
+      if (key === 'top' || key === 'side' || key === 'wide') { fill(el, slot); return; }
       whenVisible(el, function () { fill(el, slot); });
     });
     if (window.SITE_AD_SLOTS.page && !document.querySelector('[data-ad]')) {
