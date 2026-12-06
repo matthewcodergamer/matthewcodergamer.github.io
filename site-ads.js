@@ -5,13 +5,18 @@
    does not load every banner at once. While a slot is '' the page relies on
    Auto ads only and no broken unit is requested. */
 window.SITE_AD_SLOTS = {
-  top:    '',   // responsive unit at the very top, above PLAY (billboard/video-capable)
-  side:   '',   // sidebar square (desktop)
-  wide:   '',   // responsive unit right under PLAY (can grow into a rectangle that serves outstream video)
-  infeed: '',   // banner between the info sections
-  page:   '',   // banner on the guide, privacy and article pages
-  wait:   '',   // banner on the PLAY gate while the 15 s countdown runs
-  hud:    ''    // small banner in the in-game HUD (passback when empty)
+  top:    '2048798319',   // very top, above PLAY (in-feed fluid unit)
+  side:   '2048798319',   // sidebar (desktop)
+  wide:   '2048798319',   // right under PLAY
+  infeed: '2048798319',   // between the info sections
+  page:   '2048798319',   // guide, privacy and article pages
+  wait:   '',             // banner on the PLAY gate while the countdown runs
+  hud:    ''              // small banner in the in-game HUD (passback when empty)
+};
+/* In-feed (fluid) units need their layout key. Slots listed here are rendered
+   with data-ad-format="fluid" and data-ad-layout-key instead of the display format. */
+window.SITE_AD_LAYOUTS = {
+  '2048798319': '-5x+c5+s-27+gr'
 };
 (function () {
   var CLIENT = 'ca-pub-5025566183652379';
@@ -26,8 +31,14 @@ window.SITE_AD_SLOTS = {
     ins.style.display = 'block';
     ins.setAttribute('data-ad-client', CLIENT);
     ins.setAttribute('data-ad-slot', slot);
-    ins.setAttribute('data-ad-format', FORMAT[key] || 'auto');
-    ins.setAttribute('data-full-width-responsive', 'true');
+    var layout = (window.SITE_AD_LAYOUTS || {})[slot];
+    if (layout) {
+      ins.setAttribute('data-ad-format', 'fluid');
+      ins.setAttribute('data-ad-layout-key', layout);
+    } else {
+      ins.setAttribute('data-ad-format', FORMAT[key] || 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+    }
     el.innerHTML = '';
     el.appendChild(ins);
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
