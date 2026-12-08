@@ -7,9 +7,9 @@
 window.SITE_AD_SLOTS = {
   top:    '',             // no ad beside the game launcher
   side:   '',             // no ad beside the game area
-  wide:   '2048798319',   // content-feed placement after the gameplay showcase   // right under PLAY
-  infeed: '',             // disabled until a separately measured placement is needed   // between the info sections
-  page:   '2048798319',   // guide and article pages privacy and article pages
+  wide:   '2048798319',   // content-feed placement after the gameplay showcase
+  infeed: '',             // disabled until a separately measured placement is needed
+  page:   '2048798319',   // guide and article pages
   wait:   '',             // no ad gate: Play launches directly
   hud:    ''              // no ad inside the game HUD
 };
