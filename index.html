@@ -2,64 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Ads load first: open the connections and fetch the AdSense script before anything else. -->
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin>
-<link rel="preconnect" href="https://tpc.googlesyndication.com" crossorigin>
-<link rel="preconnect" href="https://securepubads.g.doubleclick.net" crossorigin>
-<link rel="preconnect" href="https://ep1.adtrafficquality.google" crossorigin>
-<link rel="preconnect" href="https://www.google.com" crossorigin>
-<link rel="dns-prefetch" href="https://fundingchoicesmessages.google.com">
-<link rel="preload" as="script" crossorigin="anonymous" href="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5025566183652379">
-<script>
-/* AdSense loader. ?adtest=on adds data-adbreak-test="on", so the Ad Placement API
-   serves Google's test rewarded/interstitial ads: the owner can confirm the WATCH
-   VIDEO flow end to end. Real rewarded ads only serve once the AdSense account is
-   approved for H5 Games Ads (by application); until then beforeReward never fires
-   and the gate shows the sponsor card instead. */
-(function () {
-  var s = document.createElement('script');
-  s.async = true;
-  s.crossOrigin = 'anonymous';
-  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5025566183652379';
-  s.setAttribute('data-ad-frequency-hint', '30s');
-  if (/[?&]adtest=on\b/.test(location.search)) s.setAttribute('data-adbreak-test', 'on');
-  document.head.appendChild(s);
-})();
-</script>
-<script>
-/* Google H5 Games Ads requires these queue stubs. Without them adBreak()
-   never exists and the Play gate silently falls back to a house banner. */
-window.adsbygoogle = window.adsbygoogle || [];
-if (typeof window.adBreak !== 'function') {
-  window.adBreak = function (o) { window.adsbygoogle.push(o); };
-}
-if (typeof window.adConfig !== 'function') {
-  window.adConfig = function (o) { window.adsbygoogle.push(o); };
-}
-/* Queue the configuration before the async AdSense script loads, exactly as
-   Google's H5 snippet does. This gives it the whole page load to preload a
-   rewarded creative for the PLAY click. */
-try {
-  window.adConfig({
-    preloadAdBreaks: 'on',
-    sound: 'on',
-    onReady: function () {
-      window.__h5Ready = true;
-      if (window.__adDiag) {
-        window.__adDiag.config = 'ready';
-        window.__adDiag.ready = true;
-        window.__adDiag.updated = Date.now();
-      }
-    }
-  });
-  window.__h5Configured = true;
-} catch (e) { window.__h5Configured = false; }
-</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5025566183652379" crossorigin="anonymous"></script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Minecraft Web — play in the browser, plus Paper server guides</title>
-<meta name="description" content="Play Minecraft Web in the browser, or read original guides on running a 24/7 Paper server: RAM, JVM flags, and VPS hosting. Fan project, not an official Minecraft site.">
+<title>Minecraft Java 26.3 in Your Browser | Minecraft Web</title>
+<meta name="description" content="Explore Minecraft Java 26.3 in your browser with Minecraft Web. See gameplay screenshots, learn the controls, and read practical Minecraft server hosting and performance guides. Independent fan project.">
 <meta name="google-adsense-account" content="ca-pub-5025566183652379">
+<link rel="canonical" href="https://matthewcodergamer.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Minecraft Java 26.3 in Your Browser | Minecraft Web">
+<meta property="og:description" content="Explore the Minecraft Web browser build, gameplay screenshots, controls and practical server guides.">
+<meta property="og:image" content="https://matthewcodergamer.github.io/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
@@ -279,6 +235,42 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
 .info table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
 .info th,.info td{border:1px solid #333;padding:6px 8px;text-align:left}
 @media(max-width:700px){.info table{display:block;overflow-x:auto}.info pre code{white-space:pre-wrap;word-break:break-word}}
+
+/* ---- content-first showcase: game discovery before server articles ---- */
+.feed{padding:30px 20px 22px}
+.feedin{max-width:960px}
+.feed-intro{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:center;background:#111;padding:24px;border:1px solid #090909}
+.feed-eyebrow{display:block;color:#9bd67a;font-size:11px;font-weight:800;letter-spacing:.12em;margin-bottom:10px}
+.feed-intro h2,.feed-section-title h2{font-family:'Minecraft Seven',system-ui,sans-serif;font-size:clamp(22px,3vw,32px);font-weight:normal;line-height:1.15;margin:0 0 12px;text-transform:uppercase}
+.feed-intro p,.feed-section-title p{color:#d0d0d0;font-size:14px;line-height:1.65;margin:0}
+.feed-intro-image{display:block;min-width:0;background:#000}
+.feed-intro-image img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.feed-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.feed-actions a{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;background:#315f22;color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #101010}
+.feed-actions a:hover{background:#407b2b}
+.showcase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.showcase-card{display:flex;flex-direction:column;min-width:0;background:#101010;color:#fff;text-decoration:none;border:1px solid #171717}
+.showcase-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.showcase-card div{padding:14px}
+.showcase-card strong{font-size:15px}
+.showcase-card p{font-size:12px;color:#c6c6c6;line-height:1.5;margin:6px 0 0}
+.showcase-card:hover{border-color:#558a3d}
+.feed-section-title{margin:30px 0 14px}
+.feed-section-title h2{font-size:22px;margin-bottom:6px}
+.feed-section-title p{font-size:13px}
+.feed .ad-wide{min-height:90px;margin:24px auto 26px;max-width:970px}
+.gate .gate-ad,.gate .gate-count,.gate .gate-prog,.gate .gate-bytes,.gate .gate-sub,.gate .gate-watch,.gate .gate-sponsor{display:none!important}
+.gate .gate-title{margin-bottom:12px}
+@media(max-width:700px){
+  .feed{padding:18px 10px}
+  .feed-intro{grid-template-columns:1fr;padding:16px;gap:16px}
+  .showcase-grid{grid-template-columns:1fr;gap:10px}
+  .showcase-card{display:grid;grid-template-columns:124px minmax(0,1fr);align-items:center}
+  .showcase-card img{height:100%;min-height:104px;aspect-ratio:auto}
+  .showcase-card div{padding:10px}
+  .feed-section-title{margin-top:24px}
+}
+
 </style>
 <script>if(/[?&](play|from)=/.test(location.search))document.documentElement.classList.add('fromGame')</script>
 <script>try{localStorage.setItem('mw_site_visit',String(Date.now()))}catch(e){}</script>
@@ -293,7 +285,6 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
 <meta name="theme-color" content="#141414">
 <script src="/install.js" defer></script>
 <script src="/site-ads.js"></script>
-<script src="/ad-clicks.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -306,7 +297,6 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
   <a class="it" href="/guides/"><img src="/assets/java/26.3/items/diamond_sword.png" alt=""><span class="t"><small>MINECRAFT</small><span class="n">Dungeons</span></span></a>
   <a class="it" href="/guides/"><img src="/assets/java/26.3/blocks/lapis_block.png" alt=""><span class="t"><small>MINECRAFT</small><span class="n">Legends</span></span></a>
   <a class="it" href="/guide.html#about"><img src="/assets/java/26.3/blocks/redstone_torch.png" alt=""><span class="t"><small>TRICKS</small><span class="n">OFF</span></span></a>
-  <div class="ad-side" data-ad="side"></div>
   <div class="bottom">
     <a class="it plain" href="/guide.html#about"><img src="/assets/java/26.3/items/writable_book.png" alt=""><span class="t"><span class="n">What&#8217;s New</span></span></a>
     <a class="it plain" href="/privacy.html"><img src="/assets/java/26.3/items/comparator.png" alt=""><span class="t"><span class="n">Settings</span></span></a>
@@ -323,14 +313,11 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
       <a class="bmc" href="https://buymeacoffee.com/gamerstripd" target="_blank" rel="noopener" aria-label="Buy me a coffee" title="Buy me a coffee"><img src="/bmc.svg" alt=""></a>
     </div>
   </div>
-  <div class="ad-top" data-ad="top" aria-label="Advertisement"></div>
-  <script>window.mwFillAd && mwFillAd(document.querySelector('[data-ad="top"]'), 'top');</script>
   <div class="hero" role="img" aria-label="Dappled Forest panorama">
     <div class="pano p0" aria-hidden="true"></div>
     <div class="pano p1" aria-hidden="true"></div>
     <div class="pano p2" aria-hidden="true"></div>
     <div class="logo"><img src="/assets/ui/minecraft.png" alt="Minecraft"><img class="ed" src="/assets/ui/edition.png" alt="Java Edition"></div>
-    <a class="vid" href="/guide.html" aria-label="Watch">&#9655;</a>
     <div class="ready">Your world is ready! Press Play to start.</div>
   </div>
   <div class="bar">
@@ -347,18 +334,45 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
     <div class="row"><span id="dl-label">PREPARING&#8230;</span><div class="track"><i class="fill" id="dl-fill"></i></div><span class="pct" id="dl-pct">0%</span><span class="bytes" id="dl-bytes">0 / 0 MB</span></div>
   </div>
   <div class="feed"><div class="feedin">
-    <a class="news" href="/guide.html"><div class="pic"><img src="/img/sunset.jpg?v=2" alt="A plains village by the sea with Complementary Shaders Reimagined, in the browser build"></div><div class="txt"><h3>Minecraft Java is on your phone</h3><div class="meta"><span>Java Edition</span>26.3</div><p>A browser block-building game with survival, creative, and touch controls. No install. Not the official Java client.</p><span class="more">Read more &#8599;</span></div></a>
-    <a class="news" href="/guides/paper-minecraft-server-2026.html"><div class="pic"><img src="/img/village.jpg?v=2" alt="A generated village, the kind of world a 24/7 server has to keep ticking"></div><div class="txt"><h3>Set up a 24/7 Paper server</h3><div class="meta"><span>Hosting</span>Updated Nov 2026</div><p>RAM, NVMe, Aikar’s flags, and a systemd install for Ubuntu — the decisions a panel usually hides.</p><span class="more">Read the guide &#8599;</span></div></a>
-    <div class="ad-wide" data-ad="wide"><!-- Auto ads may place a unit here --></div>
-    <script>window.mwFillAd && mwFillAd(document.querySelector('[data-ad="wide"]'), 'wide');</script>
-    <a class="news" href="/guides/paper-vs-realms-vs-vps.html"><div class="pic"><img src="/img/hero.jpg?v=2" alt="Overworld river and autumn trees with Complementary Shaders Reimagined"></div><div class="txt"><h3>Realms, a panel, or a VPS</h3><div class="meta"><span>Compare</span>No affiliate links</div><p>Which host fits a growing Paper world, and which cheap plan is just a noisy neighbor.</p><span class="more">Compare hosts &#8599;</span></div></a>
-    <a class="news" href="/guides/paper-ram-view-distance.html"><div class="pic"><img src="/img/debug.jpg" alt="Debug readout, the same idea as watching TPS on a server"></div><div class="txt"><h3>RAM, view distance, tick time</h3><div class="meta"><span>Sizing</span>Heap vs machine</div><p>How much memory to give Java, why view distance is not a slider you max out, and when lag is the disk.</p><span class="more">Read the sizing notes &#8599;</span></div></a>
+    <section class="feed-intro" id="showcase">
+      <div class="feed-intro-copy">
+        <span class="feed-eyebrow">THE BROWSER PROJECT · JAVA 26.3</span>
+        <h2>Minecraft Java, running in your browser</h2>
+        <p>Explore the browser build, see the world and shader screenshots, and learn how the project works. The game is the main event; the guides are here when you want to dig deeper.</p>
+        <div class="feed-actions"><a href="/guide.html">How to play</a><a href="#server-guides">Server guides</a></div>
+      </div>
+      <a class="feed-intro-image" href="/guide.html" aria-label="Open the Minecraft Web gameplay guide">
+        <img src="/img/hero.jpg?v=3" alt="Minecraft Web Overworld gameplay with shaders" loading="lazy">
+      </a>
+    </section>
+    <div class="showcase-grid" aria-label="Minecraft Web features">
+      <a class="showcase-card" href="/guide.html">
+        <img src="/img/sunset.jpg?v=3" alt="Minecraft Java browser gameplay in a village at sunset" loading="lazy">
+        <div><strong>Worlds and gameplay</strong><p>Explore the browser build, controls, survival and creative play.</p></div>
+      </a>
+      <a class="showcase-card" href="/guide.html#about">
+        <img src="/img/title.jpg?v=3" alt="Minecraft Web title screen" loading="lazy">
+        <div><strong>Browser launch</strong><p>See how to start the client and what to expect on the first load.</p></div>
+      </a>
+      <a class="showcase-card" href="/guides/paper-ram-view-distance.html">
+        <img src="/img/debug.jpg?v=3" alt="Minecraft server performance diagnostics" loading="lazy">
+        <div><strong>Performance and servers</strong><p>Understand server RAM, view distance and tick performance.</p></div>
+      </a>
+    </div>
+    <div class="ad-wide" data-ad="wide" aria-label="Advertisement"></div>
+    <div class="feed-section-title" id="server-guides">
+      <h2>More Minecraft guides</h2>
+      <p>Practical notes for running a Java server, choosing hosting and keeping a world responsive.</p>
+    </div>
+    <a class="news" href="/guides/paper-minecraft-server-2026.html"><div class="pic"><img src="/img/village.jpg?v=3" alt="A generated Minecraft village" loading="lazy"></div><div class="txt"><h3>Set up a 24/7 Paper server</h3><div class="meta"><span>Hosting</span>Updated Nov 2026</div><p>RAM, NVMe, JVM settings, systemd and a practical Ubuntu setup for a server you manage.</p><span class="more">Read the guide &#8599;</span></div></a>
+    <a class="news" href="/guides/paper-vs-realms-vs-vps.html"><div class="pic"><img src="/img/hero.jpg?v=3" alt="Minecraft Overworld river and trees" loading="lazy"></div><div class="txt"><h3>Realms, a panel, or a VPS</h3><div class="meta"><span>Compare</span>No affiliate links</div><p>Compare managed hosting, shared game panels and a VPS before paying for a server.</p><span class="more">Compare hosting &#8599;</span></div></a>
+    <a class="news" href="/guides/paper-ram-view-distance.html"><div class="pic"><img src="/img/debug.jpg?v=3" alt="Minecraft server performance diagnostics" loading="lazy"></div><div class="txt"><h3>RAM, view distance, tick time</h3><div class="meta"><span>Sizing</span>Heap vs machine</div><p>How much memory a Paper server needs, and how to distinguish CPU, disk and memory problems.</p><span class="more">Read the sizing notes &#8599;</span></div></a>
   </div></div>
 <div class="info" id="about">
   <section>
-    <h1>Minecraft Launcher &amp; 24/7 Paper Server Guide</h1>
+    <h1>Minecraft Java 26.3 in your browser</h1>
     <p><em>Last updated: November 2026</em></p>
-    <p>Hit Play to launch Minecraft. Below, you will find the full guide to running your own 24/7 Paper server — practical configuration guidance, realistic RAM sizing, and the JVM settings that help keep tick time stable on a VPS.</p>
+    <p>Minecraft Web is an independent browser project built around a WebAssembly-based Java client and a browser graphics renderer. Press Play to launch the game, then use the guide for controls, local worlds and device tips. Performance varies by browser and hardware; this is not an official Mojang or Microsoft release.</p>
   </section>
 
   <section id="why-paper">
@@ -381,7 +395,6 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
     <p>Choose NVMe SSD storage for the world, region files, and server files whenever the budget allows. Chunk generation and loading involve many reads and writes; a busy HDD can add latency when players explore new terrain or when the server saves region data. SATA SSD storage is generally preferable to a mechanical disk, while NVMe offers higher throughput and strong random-I/O performance on suitable hardware. Storage speed is not a substitute for CPU or RAM, but a fast drive helps avoid storage becoming the weak link. For bandwidth planning, a rough working allowance is 50–150 KB/s per active player in each direction under ordinary play; plugins, voice chat, map rendering, frequent chunk movement, and backups can change that figure. Check the host's transfer allowance and network limits rather than assuming an unlimited port means unlimited monthly traffic.</p>
   </section>
 
-  <div class="ad-wide" data-ad="infeed" style="margin-left:0;margin-right:0"></div>
 
   <section id="hosting">
     <h2>VPS vs dedicated game hosting vs home hosting</h2>
@@ -512,8 +525,8 @@ Prioritize strong single-core performance over a high advertised core count. Min
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
   <div class="gate-box">
-    <div class="gate-kicker">ADVERTISEMENT</div>
-    <div class="gate-title" id="gate-title">Watch to unlock the game</div>
+    <div class="gate-kicker">GAME STATUS</div>
+    <div class="gate-title" id="gate-title">Minecraft could not start</div>
     <div class="gate-ad" id="gate-ad" aria-label="Advertisement"><span>Loading ad&#8230;</span></div>
     <div class="gate-count"><span id="gate-n">5</span><span id="gate-unit">s</span></div>
     <div class="gate-sub" id="gate-sub">The browser client downloads while the ad plays. The game opens when it is ready.</div>
@@ -1244,23 +1257,22 @@ Prioritize strong single-core performance over a high advertised core count. Min
     });
   }
   function start() {
-    if (launching) return;
-    /* A second click while the gate is open must not restart the ad or the
-       iframe. The RETRY button is the explicit recovery path. */
-    if (gate.classList.contains('on')) return;
-    setState('PREPARING\u2026', 'preparing');
-    if (gateDone && gameReady) { maybeLaunch(); return; }
-    if (gateDone && !gameReady) {
-      showGameFrame();
-      if (gameFailed) gate.classList.add('on');
-      bootStartedAt = performance.now();
-      setStage('Finishing browser setup\u2026');
-      startGateTicker();
-      if (!gameStarted || gameFailed) restartPreload();
+    if (launching || gate.classList.contains('on')) return;
+    setState('PREPARING…', 'preparing');
+    if (gameReady) {
+      gateDone = true;
+      maybeLaunch();
       return;
     }
-    dlLabel.textContent = 'PREPARING\u2026';
-    startGate();
+    /* Start the game directly. H5 full-screen formats are not requested from
+       this launcher: the client is hosted in a separate Hugging Face iframe,
+       while Google's H5 Games Ads API must run in the same document as the game. */
+    gateDone = true;
+    adSettled = true;
+    gateCountdownDone = true;
+    dlLabel.textContent = 'PREPARING…';
+    showGameFrame();
+    startPreload();
   }
   playBtn.addEventListener('click', function () {
     if (playBtn.getAttribute('data-state') === 'retry') { setState('PREPARING\u2026', 'preparing'); }
