@@ -5,12 +5,12 @@
    does not load every banner at once. While a slot is '' the page relies on
    Auto ads only and no broken unit is requested. */
 window.SITE_AD_SLOTS = {
-  top:    '2048798319',   // very top, above PLAY (in-feed fluid unit)
-  side:   '2048798319',   // sidebar (desktop)
+  top:    '',             // no ad beside the game launcher
+  side:   '',             // no ad beside the game area
   wide:   '2048798319',   // right under PLAY
   infeed: '2048798319',   // between the info sections
   page:   '2048798319',   // guide, privacy and article pages
-  wait:   '',             // banner on the PLAY gate while the countdown runs
+  wait:   '',             // no ad gate: Play launches directly
   hud:    ''              // small banner in the in-game HUD (passback when empty)
 };
 /* In-feed (fluid) units need their layout key. Slots listed here are rendered
