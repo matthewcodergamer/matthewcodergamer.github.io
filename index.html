@@ -1259,20 +1259,12 @@ Prioritize strong single-core performance over a high advertised core count. Min
   function start() {
     if (launching || gate.classList.contains('on')) return;
     setState('PREPARING…', 'preparing');
-    if (gameReady) {
-      gateDone = true;
-      maybeLaunch();
-      return;
-    }
-    /* Start the game directly. H5 full-screen formats are not requested from
-       this launcher: the client is hosted in a separate Hugging Face iframe,
-       while Google's H5 Games Ads API must run in the same document as the game. */
-    gateDone = true;
-    adSettled = true;
-    gateCountdownDone = true;
-    dlLabel.textContent = 'PREPARING…';
-    showGameFrame();
-    startPreload();
+    /* Every deliberate Play / Quick Play launch goes through the configured
+       Google H5 Games Ads gate. Do not mark the ad or countdown as settled
+       here: startGate owns the ad request, loading state and launch decision.
+       If the game is already ready, startPreload() inside startGate is a no-op
+       and the player still gets the eligible ad opportunity before launch. */
+    startGate();
   }
   playBtn.addEventListener('click', function () {
     if (playBtn.getAttribute('data-state') === 'retry') { setState('PREPARING\u2026', 'preparing'); }
