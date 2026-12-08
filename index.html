@@ -1177,84 +1177,23 @@ Prioritize strong single-core performance over a high advertised core count. Min
     document.body.classList.add('game-on');
   }
   function startGate() {
+    // The H5 Games Ad Placement API now runs inside the Hugging Face game
+    // document, alongside its canvas. Do not request H5 ads from this
+    // cross-origin launcher document or show the old simulated sponsor card.
     showGameFrame();
-    gate.classList.add('on');
+    gate.classList.remove('on');
     gateRetry.hidden = true;
     gateWatch.hidden = true;
-    /* The sponsor card is the guaranteed ad, but its CONTINUE button stays
-       hidden until the five-second sponsor video has actually played. */
     gateSponsor.hidden = true;
-    gateShowAd = null;
-    gateSkipAd = null;
-    gateStartReward = null;
-    gateLeft = GATE_SECONDS; gateCountdownDone = false; adSettled = false; gateDone = false;
+    gateDone = true;
+    gateCountdownDone = true;
+    adSettled = true;
+    adStatus = 'delegated-to-game-frame';
     if (gateTimer) { clearInterval(gateTimer); gateTimer = null; }
     if (houseAdTimer) { clearTimeout(houseAdTimer); houseAdTimer = null; }
-    bootStartedAt = performance.now();
-    stageText = 'Starting the browser client while the ad plays\u2026';
-    stageAt = performance.now();
-    gateSub.textContent = stageText;
-    gateN.textContent = String(GATE_SECONDS);
-    gateUnit.textContent = 's';
-    gateLive.className = 'gate-live';
-    gateLive.textContent = 'Checking for a rewarded video\u2026';
-    adStatus = 'requesting';
-    houseAdDone = false;
     if (gateAd) gateAd.innerHTML = '';
     setPreloadProgress(0);
-    fillGateAd();
-    /* The house sponsor is a real five-second ad, not just a static card.
-       Mark it complete only after it has actually played; a real rewarded
-       video marks it complete when its adViewed callback fires. */
-    houseAdTimer = setTimeout(function () {
-      houseAdDone = true;
-      if (gate.classList.contains('on')) showHouseAd(true);
-    }, 5000);
-    /* Start the download/setup on the same click that requests the ad. The
-       gate stays up until the ad has settled, the countdown has finished and
-       the client has presented its first Java frame. */
     startPreload();
-    startCountdown();
-    startGateTicker();
-    requestPreroll().then(function (pre) {
-      if (pre.viewed) {
-        /* The pre-roll video played in full: that is this Play's ad. */
-        return { real: true, started: true, viewed: true, dismissed: false, status: 'preroll-viewed' };
-      }
-      return requestAd(function () { startCountdown(); });
-    }).then(function (res) {
-      adSettled = true;
-      adStatus = res.status || 'done';
-      if (res.viewed) houseAdDone = true;
-      if (window.__adDiag) {
-        window.__adDiag.lastBreak = adStatus;
-        window.__adDiag.updated = Date.now();
-      }
-      if (res.status === 'preroll-viewed') {
-        gateLive.className = 'gate-live';
-        gateLive.textContent = 'Video ad complete. Thank you for supporting the game.';
-      } else if (res.viewed) {
-        gateLive.className = 'gate-live';
-        gateLive.textContent = 'Rewarded video complete. Thank you for supporting the game.';
-      } else if (res.status === 'skipped') {
-        gateLive.className = 'gate-live';
-        gateLive.textContent = 'Sponsor video shown. Unlocking as soon as the client is ready.';
-      } else if (res.dismissed) {
-        gateLive.className = 'gate-live warn';
-        gateLive.textContent = 'Video closed early. The sponsor video covers the remaining countdown.';
-      } else if (!res.real) {
-        gateLive.className = 'gate-live warn';
-        gateLive.textContent = 'No rewarded video filled. Playing the sponsor video instead.';
-        if (!gateSub.textContent || /Loading advertisement|rewarded video/i.test(gateSub.textContent)) {
-          setStage('Video ad unavailable \u2014 playing the sponsor video while the client loads.');
-        }
-      } else {
-        gateLive.className = 'gate-live';
-        gateLive.textContent = 'Advertisement finished. Waiting for the browser client.';
-      }
-      fillGateAd();
-      checkGateDone();
-    });
   }
   function start() {
     if (launching || gate.classList.contains('on')) return;
