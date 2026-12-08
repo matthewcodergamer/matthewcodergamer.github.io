@@ -7,11 +7,11 @@
 window.SITE_AD_SLOTS = {
   top:    '',             // no ad beside the game launcher
   side:   '',             // no ad beside the game area
-  wide:   '2048798319',   // right under PLAY
-  infeed: '2048798319',   // between the info sections
-  page:   '2048798319',   // guide, privacy and article pages
+  wide:   '2048798319',   // content-feed placement after the gameplay showcase   // right under PLAY
+  infeed: '',             // disabled until a separately measured placement is needed   // between the info sections
+  page:   '2048798319',   // guide and article pages privacy and article pages
   wait:   '',             // no ad gate: Play launches directly
-  hud:    ''              // small banner in the in-game HUD (passback when empty)
+  hud:    ''              // no ad inside the game HUD
 };
 /* In-feed (fluid) units need their layout key. Slots listed here are rendered
    with data-ad-format="fluid" and data-ad-layout-key instead of the display format. */
@@ -67,10 +67,9 @@ window.SITE_AD_LAYOUTS = {
       var key = el.getAttribute('data-ad');
       var slot = window.SITE_AD_SLOTS[key];
       if (!slot) return;
-      /* Above-the-fold spots load straight away: they are the first thing a visitor
-         sees, and the top one is display:none while empty, so waiting for it to be
-         visible would never fire. Lower spots load as they scroll near. */
-      if (key === 'top' || key === 'side' || key === 'wide') { fill(el, slot); return; }
+      /* Only fixed top/sidebar placements load immediately. Content-feed and article
+         placements wait until they approach the viewport to avoid wasted requests. */
+      if (key === 'top' || key === 'side') { fill(el, slot); return; }
       whenVisible(el, function () { fill(el, slot); });
     });
     if (window.SITE_AD_SLOTS.page && !document.querySelector('[data-ad]')) {
