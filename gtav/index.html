@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunset Garage — GTA V Cheats, Money Guide &amp; Secrets (Fan Hub)</title>
+<meta name="description" content="Unofficial GTA V fan hub: every PC cheat code, the stock market money method, character abilities and hidden secrets like the UFOs and peyote plants.">
+<meta name="theme-color" content="#0b0a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- Google AdSense (Auto ads) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5025566183652379" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#0b0a14; --side:#07060d; --panel:#141224; --line:#26223d;
+  --text:#ecebf5; --dim:#9a96b5; --neon:#ff3d8b; --cyan:#2de2e6; --sun:#ffb347;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;display:flex;min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* ---------- Sidebar ---------- */
+.side{position:fixed;inset:0 auto 0 0;width:230px;background:var(--side);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;padding:18px 0;z-index:20;transition:transform .25s}
+.logo{display:flex;align-items:center;gap:10px;padding:0 20px 26px}
+.logo-badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--neon),#7b2ff7);font:22px Anton;color:#fff;letter-spacing:1px}
+.logo span{font:18px Anton;letter-spacing:1.5px}
+.side h4{font-size:11px;letter-spacing:2px;color:var(--dim);padding:0 20px 10px;text-transform:uppercase}
+.side nav a{display:flex;align-items:center;gap:12px;padding:10px 20px;font-size:13px;color:var(--dim);border-left:3px solid transparent}
+.side nav a:hover,.side nav a.on{color:#fff;background:#ffffff08;border-left-color:var(--neon)}
+.side nav svg{width:20px;height:20px;flex:none}
+.side .ad-side{margin:auto 14px 0;min-height:250px}
+.collapse{margin:14px 20px 0;width:30px;height:24px;border:1.5px solid var(--dim);border-radius:4px;background:none;cursor:pointer;position:relative}
+.collapse::after{content:"";position:absolute;left:8px;top:3px;bottom:3px;border-left:1.5px solid var(--dim)}
+
+/* ---------- Main ---------- */
+main{margin-left:230px;flex:1;min-width:0;transition:margin .25s}
+body.collapsed .side{transform:translateX(-230px)}
+body.collapsed main{margin-left:0}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:flex-end;gap:34px;
+  padding:16px 34px;background:linear-gradient(#0b0a14ee,#0b0a1400)}
+.top a{font-size:13px;font-weight:600;letter-spacing:2px;color:var(--dim)}
+.top a.on,.top a:hover{color:#fff}
+.menu-btn{display:none;margin-right:auto;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;margin-top:-58px;height:min(78vh,620px);min-height:460px;overflow:hidden}
+.hero svg.art{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0a14cc 0%,#0b0a1400 55%),linear-gradient(0deg,var(--bg) 0%,#0b0a1400 30%)}
+.hero-inner{position:relative;z-index:2;height:100%;display:flex;align-items:center;gap:40px;padding:60px 34px 0}
+.brand{flex:none}
+.brand .wm{font:clamp(54px,8vw,104px)/.86 Anton;text-transform:uppercase;letter-spacing:1px;
+  background:linear-gradient(180deg,#fff 30%,#ffd1e6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 #ff3d8b) drop-shadow(0 10px 18px #0009)}
+.brand .tag{margin:14px 0 22px;font-size:13px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase}
+.cta{display:inline-block;padding:16px 48px;font:22px Anton;letter-spacing:2px;color:#111;border-radius:4px;
+  background:linear-gradient(#fff,#d9d6e8);box-shadow:0 6px 0 #8a86a3,0 12px 24px #0008;transition:transform .1s}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #8a86a3}
+
+/* ---------- Card rail ---------- */
+.rail-wrap{position:relative;flex:1;min-width:0}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 220px;scroll-snap-align:start;background:#000;border:3px solid #000;box-shadow:0 10px 30px #000a;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card .pic{height:200px;display:grid;place-items:center;position:relative;overflow:hidden}
+.card .pic svg{width:96px;height:96px;position:relative;z-index:1;filter:drop-shadow(0 6px 10px #0008)}
+.card .pic::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#0002 3px 4px)}
+.card p{padding:12px 10px 16px;font-size:12px;font-weight:600;line-height:1.35}
+.rail-btn{position:absolute;top:96px;width:30px;height:46px;background:#000c;border:0;color:#fff;font-size:20px;cursor:pointer;z-index:3}
+.rail-btn.l{left:-6px}.rail-btn.r{right:-6px}
+
+/* ---------- Content ---------- */
+.wrap{max-width:1100px;padding:10px 34px 60px}
+section{margin:46px 0}
+section h2{font:34px Anton;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+section h2 em{font-style:normal;color:var(--neon)}
+.lead{color:var(--dim);font-size:14px;line-height:1.6;margin-bottom:20px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.box h3{font-size:15px;margin-bottom:8px}
+.box p,.box li{font-size:13.5px;line-height:1.6;color:#cfcce3}
+.box ol,.box ul{padding-left:18px}
+.search{width:100%;max-width:360px;padding:12px 14px;margin-bottom:14px;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;color:#fff;font:14px Inter}
+.cheats{width:100%;border-collapse:collapse;background:var(--panel);border-radius:10px;overflow:hidden;font-size:14px}
+.cheats th{text-align:left;padding:12px 14px;font-size:11px;letter-spacing:2px;color:var(--dim);background:#1b1830}
+.cheats td{padding:11px 14px;border-top:1px solid var(--line)}
+.cheats code{font:600 14px ui-monospace,Menlo,monospace;color:var(--cyan)}
+.cheats button{background:none;border:1px solid var(--line);color:var(--dim);border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer}
+.cheats button.ok{color:#5dffa0;border-color:#5dffa0}
+.cat{font-size:11px;padding:3px 8px;border-radius:20px;background:#ffffff10;color:var(--dim);white-space:nowrap}
+.note{margin-top:12px;font-size:12.5px;color:var(--dim)}
+.ad{margin:34px 0;text-align:center}
+.ad small{display:block;font-size:10px;letter-spacing:2px;color:#5d5978;margin-bottom:6px;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:26px 34px;font-size:12px;color:var(--dim);line-height:1.7}
+
+/* ---------- Mobile ---------- */
+@media (max-width:900px){
+  .side{transform:translateX(-230px)}
+  body.open .side{transform:none}
+  main{margin-left:0}
+  .menu-btn{display:block}
+  .top{gap:18px;padding:14px 18px}
+  .top a{font-size:11px;letter-spacing:1.5px}
+  .hero{height:auto;min-height:0}
+  .hero-inner{flex-direction:column;align-items:flex-start;padding:110px 18px 30px;gap:30px}
+  .rail-wrap{width:100%}
+  .card{flex-basis:170px}.card .pic{height:150px}
+  .rail-btn{display:none}
+  .wrap{padding:0 18px 40px}
+  .cheats .cat-col{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="side" id="side">
+  <div class="logo"><div class="logo-badge">S</div><span>SUNSET GARAGE</span></div>
+  <h4>Guides</h4>
+  <nav>
+    <a href="#cheats" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h2M7 14h6M15 12h2"/></svg>Cheat Codes</a>
+    <a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Money Guide</a>
+    <a href="#abilities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>Abilities</a>
+    <a href="#secrets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M8 9a4 4 0 0 1 8 0"/></svg>Hidden Secrets</a>
+    <a href="#tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Quick Tips</a>
+  </nav>
+  <button class="collapse" id="collapse" aria-label="Collapse sidebar"></button>
+</aside>
+
+<main>
+  <div class="top">
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <a href="#cheats" class="on">CHEATS</a>
+    <a href="#money">MONEY</a>
+    <a href="#secrets">SECRETS</a>
+    <a href="#tips">TIPS</a>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0b0a24"/><stop offset=".45" stop-color="#3a1460"/>
+          <stop offset=".7" stop-color="#b3246f"/><stop offset=".82" stop-color="#ff7a59"/>
+        </linearGradient>
+        <linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe36e"/><stop offset="1" stop-color="#ff3d8b"/>
+        </linearGradient>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1a0b2e"/><stop offset="1" stop-color="#0b0a14"/>
+        </linearGradient>
+        <clipPath id="sunClip"><rect x="0" y="0" width="1600" height="640"/></clipPath>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sky)"/>
+      <g fill="#fff" opacity=".7">
+        <circle cx="120" cy="80" r="1.5"/><circle cx="340" cy="140" r="1"/><circle cx="520" cy="60" r="1.5"/>
+        <circle cx="760" cy="110" r="1"/><circle cx="980" cy="50" r="1.5"/><circle cx="1180" cy="130" r="1"/>
+        <circle cx="1400" cy="70" r="1.5"/><circle cx="1520" cy="170" r="1"/><circle cx="260" cy="230" r="1"/>
+        <circle cx="1300" cy="230" r="1"/><circle cx="880" cy="200" r="1"/>
+      </g>
+      <!-- striped sun -->
+      <g clip-path="url(#sunClip)">
+        <circle cx="1080" cy="560" r="230" fill="url(#sunG)"/>
+        <g fill="#b3246f">
+          <rect x="840" y="560" width="480" height="8"/><rect x="840" y="590" width="480" height="11"/>
+          <rect x="840" y="618" width="480" height="15"/>
+        </g>
+      </g>
+      <!-- skyline -->
+      <g fill="#14082a">
+        <rect x="560" y="470" width="60" height="180"/><rect x="630" y="420" width="44" height="230"/>
+        <rect x="684" y="380" width="70" height="270"/><rect x="760" y="450" width="50" height="200"/>
+        <rect x="820" y="330" width="56" height="320"/><polygon points="820,330 848,290 876,330"/>
+        <rect x="886" y="410" width="80" height="240"/><rect x="1300" y="440" width="64" height="210"/>
+        <rect x="1370" y="390" width="48" height="260"/><rect x="1426" y="470" width="90" height="180"/>
+        <rect x="1520" y="420" width="80" height="230"/>
+      </g>
+      <g fill="#ffcf6e" opacity=".55">
+        <rect x="700" y="400" width="6" height="8"/><rect x="720" y="430" width="6" height="8"/><rect x="836" y="360" width="6" height="8"/>
+        <rect x="852" y="400" width="6" height="8"/><rect x="904" y="440" width="6" height="8"/><rect x="1386" y="420" width="6" height="8"/>
+        <rect x="1540" y="450" width="6" height="8"/><rect x="640" y="460" width="6" height="8"/>
+      </g>
+      <!-- ground + perspective grid -->
+      <rect y="640" width="1600" height="260" fill="url(#ground)"/>
+      <g stroke="#ff3d8b" stroke-width="2" opacity=".55">
+        <line x1="0" y1="660" x2="1600" y2="660"/><line x1="0" y1="690" x2="1600" y2="690"/>
+        <line x1="0" y1="735" x2="1600" y2="735"/><line x1="0" y1="800" x2="1600" y2="800"/>
+        <line x1="0" y1="890" x2="1600" y2="890"/>
+        <line x1="1080" y1="640" x2="-400" y2="900"/><line x1="1080" y1="640" x2="200" y2="900"/>
+        <line x1="1080" y1="640" x2="760" y2="900"/><line x1="1080" y1="640" x2="1080" y2="900"/>
+        <line x1="1080" y1="640" x2="1400" y2="900"/><line x1="1080" y1="640" x2="1960" y2="900"/>
+        <line x1="1080" y1="640" x2="2560" y2="900"/>
+      </g>
+      <line x1="0" y1="640" x2="1600" y2="640" stroke="#2de2e6" stroke-width="3"/>
+      <!-- palms -->
+      <g fill="#07040f">
+        <path d="M300 640 C305 520 318 430 336 360 L344 362 C328 432 318 522 314 640Z"/>
+        <path d="M340 362 C300 330 250 330 210 352 C260 340 300 348 338 372Z"/>
+        <path d="M340 362 C330 310 300 280 262 270 C300 296 320 326 334 370Z"/>
+        <path d="M340 362 C370 320 420 310 460 322 C420 324 380 340 346 372Z"/>
+        <path d="M340 362 C390 360 430 384 452 420 C420 396 384 382 344 372Z"/>
+        <path d="M340 362 C300 380 276 412 268 446 C290 414 316 392 342 374Z"/>
+        <path d="M1240 640 C1236 560 1226 500 1210 450 L1217 448 C1234 500 1244 560 1252 640Z"/>
+        <path d="M1213 450 C1180 426 1142 424 1112 440 C1150 432 1182 438 1212 458Z"/>
+        <path d="M1213 450 C1238 420 1276 412 1306 422 C1274 424 1244 436 1216 460Z"/>
+        <path d="M1213 450 C1250 452 1280 470 1296 498 C1270 478 1244 468 1216 460Z"/>
+        <path d="M1213 450 C1204 414 1182 392 1154 384 C1184 404 1200 426 1210 456Z"/>
+      </g>
+    </svg>
+
+    <div class="hero-inner">
+      <div class="brand">
+        <div class="wm">Sunset<br>Garage</div>
+        <div class="tag">Unofficial GTA V fan hub</div>
+        <a href="#cheats" class="cta">OPEN CHEATS</a>
+      </div>
+
+      <div class="rail-wrap">
+        <button class="rail-btn l" data-dir="-1" aria-label="Scroll left">‹</button>
+        <div class="rail" id="rail">
+          <a class="card" href="#cheats">
+            <div class="pic" style="background:linear-gradient(160deg,#2de2e6,#3a1460)">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><rect x="6" y="16" width="52" height="32" rx="6"/><path d="M16 26v12M10 32h12"/><circle cx="44" cy="28" r="3" fill="#fff"/><circle cx="50" cy="35" r="3" fill="#fff"/></svg>
+            </div>
+            <p>Every PC cheat code — tap to copy</p>
+          </a>
+          <a class="card" href="#money">
+            <div class="pic" style="background:linear-gradient(160deg,#5dffa0,#0f5132)">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><path d="M8 48l14-14 10 8 22-24"/><path d="M42 18h12v12"/></svg>
+            </div>
+            <p>Stock market method: make billions in story mode</p>
+          </a>
+          <a class="card" href="#secrets">
+            <div class="pic" style="background:linear-gradient(160deg,#a970ff,#1a0b2e)">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><ellipse cx="32" cy="30" rx="26" ry="9"/><path d="M20 26a12 10 0 0 1 24 0"/><path d="M24 42l-6 12M40 42l6 12M32 40v14"/></svg>
+            </div>
+            <p>UFOs, peyote plants &amp; other hidden secrets</p>
+          </a>
+          <a class="card" href="#abilities">
+            <div class="pic" style="background:linear-gradient(160deg,#ff3d8b,#4a0d2a)">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><circle cx="32" cy="32" r="22"/><path d="M32 18v14l9 6"/></svg>
+            </div>
+            <p>Michael, Franklin &amp; Trevor special abilities</p>
+          </a>
+          <a class="card" href="#tips">
+            <div class="pic" style="background:linear-gradient(160deg,#ffb347,#7a2e00)">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><path d="M24 50h16M26 56h12M32 8a16 16 0 0 0-9 29v7h18v-7A16 16 0 0 0 32 8z"/></svg>
+            </div>
+            <p>Quick tips every player should know</p>
+          </a>
+        </div>
+        <button class="rail-btn r" data-dir="1" aria-label="Scroll right">›</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <div class="ad"><small>Advertisement</small>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5025566183652379" data-ad-slot="2048798319" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- Cheats -->
+    <section id="cheats">
+      <h2>PC <em>Cheat Codes</em></h2>
+      <p class="lead">On PC, press the <b>~</b> key (left of 1) to open the cheat box, type a code and hit Enter. On console, dial 1-999 plus the code spelled out on the phone keypad (PAINKILLER = 1-999-724-654-5537). Search below, then tap Copy.</p>
+      <input class="search" id="search" placeholder="Search cheats… (e.g. jump, car, wanted)">
+      <table class="cheats">
+        <thead><tr><th>CODE</th><th>EFFECT</th><th class="cat-col">TYPE</th><th></th></tr></thead>
+        <tbody id="cheatBody"></tbody>
+      </table>
+      <p class="note">Heads up: using a cheat disables achievements/trophies until you reload a save. Cheats only work in Story Mode.</p>
+    </section>
+
+    <!-- Money -->
+    <section id="money">
+      <h2>Story Mode <em>Money Guide</em></h2>
+      <p class="lead">The biggest money in single-player comes from Lester's assassination missions combined with the in-game stock market. The trick is timing.</p>
+      <div class="grid">
+        <div class="box"><h3>1. Hold the hits for later</h3>
+          <p>Where you can, save Lester's assassination missions until after the final story heist. That's when all three characters have the most cash to invest.</p></div>
+        <div class="box"><h3>2. Invest before, sell after</h3>
+          <p>Each hit moves certain stocks. For the Hotel Assassination, put all three characters' money into <b>Betta Pharmaceuticals</b> (LCN) before the job. After the job, sell and move it into <b>Bilkinton Research</b> (BAWSAQ) instead.</p></div>
+        <div class="box"><h3>3. Be patient</h3>
+          <p>Stocks move as in-game time passes. Sleeping with a character skips hours, so save, sleep, and check the market on the phone's browser until the price peaks, then sell.</p></div>
+        <div class="box"><h3>4. Spend it on properties</h3>
+          <p>Once you're rich, buy businesses from the map. Many pay out a weekly income, so the money keeps coming in while you play.</p></div>
+      </div>
+    </section>
+
+    <div class="ad"><small>Advertisement</small>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5025566183652379" data-ad-slot="2048798319" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- Abilities -->
+    <section id="abilities">
+      <h2>Character <em>Special Abilities</em></h2>
+      <p class="lead">Each protagonist has a special ability. Click both thumbsticks on console, or press Caps Lock on PC, to trigger it. The bar refills over time.</p>
+      <div class="grid">
+        <div class="box"><h3>Michael — Bullet Time</h3><p>Slows time during gunfights so you can line up headshots. Perfect for clearing rooms and taking out several enemies in a row.</p></div>
+        <div class="box"><h3>Franklin — Driving Focus</h3><p>Slows time while you're driving, letting you thread through traffic and take corners at full speed. Practice it in street races.</p></div>
+        <div class="box"><h3>Trevor — Red Mist</h3><p>Rage mode: Trevor deals double damage and takes far less. It's the get-out-of-trouble button when a fight goes wrong.</p></div>
+      </div>
+    </section>
+
+    <div class="ad"><small>Advertisement</small>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5025566183652379" data-ad-slot="2048798319" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- Secrets -->
+    <section id="secrets">
+      <h2>Hidden <em>Secrets</em></h2>
+      <p class="lead">Los Santos and Blaine County are packed with easter eggs. These are some of the best ones to hunt down.</p>
+      <div class="grid">
+        <div class="box"><h3>The Mount Chiliad mural</h3><p>A cable-car station near the top of Mount Chiliad has a mural with a UFO, an egg and a jetpack. Players spent years trying to decode it, and it's still one of the most talked-about mysteries in the game.</p></div>
+        <div class="box"><h3>UFOs after 100%</h3><p>Hit 100% completion and head to the top of Mount Chiliad at night in the rain. You'll see a UFO hovering overhead. More UFOs appear at Fort Zancudo and the Sandy Shores boneyard.</p></div>
+        <div class="box"><h3>Peyote plants</h3><p>The re-released versions of the game hide 27 peyote plants around the map. Eat one and you'll play as an animal for a while, from a chicken to a shark to a deer.</p></div>
+        <div class="box"><h3>The Infinite 8 killer</h3><p>Hidden letters, sightings and clues across the map lead to a serial-killer mystery. Collect them all and you'll uncover where the killer hides.</p></div>
+        <div class="box"><h3>Bigfoot hunt</h3><p>At 100% completion, a final mission called "The Last One" sends Franklin into the woods to track down a famous cryptid.</p></div>
+      </div>
+    </section>
+
+    <div class="ad"><small>Advertisement</small>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5025566183652379" data-ad-slot="2048798319" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- Tips -->
+    <section id="tips">
+      <h2>Quick <em>Tips</em></h2>
+      <div class="box"><ul>
+        <li>Switch characters mid-mission to flank enemies. The AI keeps the others fighting.</li>
+        <li>Ammu-Nation sells ammo cheap. Restock before every heist.</li>
+        <li>Visit Los Santos Customs to clear your wanted level with a respray (if no cops see you go in).</li>
+        <li>Skills rise as you use them. Fly planes to raise flying, and run or swim to build stamina.</li>
+        <li>Save often. Use your safehouse bed or the quick save on your phone.</li>
+      </ul></div>
+    </section>
+
+    <div class="ad"><small>Advertisement</small>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5025566183652379" data-ad-slot="2048798319" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+  </div>
+
+  <footer>
+    Sunset Garage is an unofficial fan site. It is not affiliated with, endorsed or sponsored by Rockstar Games or Take-Two Interactive.
+    Grand Theft Auto and GTA V are trademarks of their respective owners. All artwork on this page is original.
+    <br>© <span id="yr"></span> matthewcodergamer
+  </footer>
+</main>
+
+<script>
+/* ---------- Cheats data ---------- */
+const CHEATS = [
+  ["PAINKILLER","Invincibility (5 minutes)","Player"],
+  ["TURTLE","Max health and armor","Player"],
+  ["TOOLUP","Give weapons and ammo","Player"],
+  ["LAWYERUP","Lower wanted level","Player"],
+  ["FUGITIVE","Raise wanted level","Player"],
+  ["HOPTOIT","Super jump","Player"],
+  ["CATCHME","Fast run","Player"],
+  ["GOTGILLS","Fast swim","Player"],
+  ["DEADEYE","Slow-motion aiming","Player"],
+  ["HIGHEX","Explosive melee attacks","Player"],
+  ["INCENDIARY","Flaming bullets","Player"],
+  ["SKYDIVE","Give parachute","Player"],
+  ["SKYFALL","Skyfall (drop from the sky)","Player"],
+  ["LIQUOR","Drunk mode","Player"],
+  ["SLOWMO","Slow motion","World"],
+  ["MAKEITRAIN","Change weather","World"],
+  ["SNOWDAY","Slippery cars","World"],
+  ["BUZZOFF","Spawn Buzzard attack helicopter","Vehicle"],
+  ["COMET","Spawn Comet","Vehicle"],
+  ["RAPIDGT","Spawn Rapid GT","Vehicle"],
+  ["VINEWOOD","Spawn Limo","Vehicle"],
+  ["ROCKET","Spawn PCJ-600 motorcycle","Vehicle"],
+  ["OFFROAD","Spawn Sanchez dirt bike","Vehicle"],
+  ["BANDIT","Spawn BMX","Vehicle"],
+  ["HOLEIN1","Spawn golf caddy","Vehicle"],
+  ["BARNSTORM","Spawn stunt plane","Vehicle"],
+  ["FLYSPRAY","Spawn Duster crop plane","Vehicle"],
+  ["TRASHED","Spawn garbage truck","Vehicle"]
+];
+const body = document.getElementById('cheatBody');
+function render(q=''){
+  q = q.trim().toLowerCase();
+  body.innerHTML = CHEATS.filter(c => !q || c.join(' ').toLowerCase().includes(q))
+    .map(([code,fx,cat]) => `<tr><td><code>${code}</code></td><td>${fx}</td><td class="cat-col"><span class="cat">${cat}</span></td><td><button data-code="${code}">Copy</button></td></tr>`).join('')
+    || '<tr><td colspan="4" style="color:var(--dim)">No cheats match that search.</td></tr>';
+}
+render();
+document.getElementById('search').addEventListener('input', e => render(e.target.value));
+body.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if(!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.code); } catch(_) {
+    const t = document.createElement('textarea'); t.value = b.dataset.code; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+  }
+  b.textContent = 'Copied'; b.classList.add('ok');
+  setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1400);
+});
+
+/* ---------- Card rail ---------- */
+const rail = document.getElementById('rail');
+document.querySelectorAll('.rail-btn').forEach(b =>
+  b.addEventListener('click', () => rail.scrollBy({left: b.dataset.dir * 240, behavior:'smooth'})));
+
+/* ---------- Sidebar ---------- */
+document.getElementById('collapse').onclick = () => document.body.classList.toggle('collapsed');
+document.getElementById('menuBtn').onclick = () => document.body.classList.toggle('open');
+document.querySelectorAll('.side nav a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('open')));
+
+/* Highlight the active section in the sidebar and top nav */
+const links = [...document.querySelectorAll('.side nav a, .top a')];
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if(!en.isIntersecting) return;
+  links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id));
+}), {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s => io.observe(s));
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------- AdSense: request each in-content unit ---------- */
+document.querySelectorAll('ins.adsbygoogle').forEach(() => { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e){} });
+
+</script>
+</body>
+</html>
