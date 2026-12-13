@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CleanCheck — IP, Leak and Timezone Mismatch Checker</title>
+<meta name="description" content="Check if your IP is clean, whether your VPN or proxy leaks through WebRTC, and whether your browser timezone and language match your IP location.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="canonical" href="https://matthewcodergamer.github.io/cleancheck/">
+<style>
+:root{--bg:#0b0f14;--card:#121821;--line:#1f2a36;--text:#e6edf3;--dim:#8b98a5;--ok:#2ecc71;--warn:#f1c40f;--bad:#ff5c5c;--acc:#4da3ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:4px 0 2px;letter-spacing:-.3px}
+h1 span{color:var(--acc)}
+.sub{color:var(--dim);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.gauge{position:relative;width:150px;height:150px;flex:0 0 auto}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge .num b{font-size:40px;line-height:1}
+.gauge .num small{color:var(--dim);font-size:12px;margin-top:4px}
+.verdict{flex:1;min-width:200px}
+.verdict h2{margin:0 0 4px;font-size:20px}
+.verdict p{margin:0;color:var(--dim)}
+.btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+button{background:var(--acc);color:#04111f;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.kv{min-width:0}
+.kv span{display:block;color:var(--dim);font-size:12px}
+.kv b{display:block;font-weight:600;word-break:break-all}
+h3{margin:0 0 10px;font-size:16px}
+.check{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.check:first-of-type{border-top:0}
+.dot{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#0b0f14;margin-top:1px}
+.pass .dot{background:var(--ok)}.warn .dot{background:var(--warn)}.fail .dot{background:var(--bad)}.info .dot{background:var(--line);color:var(--dim)}.run .dot{background:var(--line)}
+.check .t{font-weight:600}
+.check .d{color:var(--dim);font-size:13.5px;word-break:break-word}
+.check .fix{font-size:13.5px;margin-top:4px;color:var(--text);background:#0e141c;border-left:3px solid var(--acc);padding:6px 10px;border-radius:6px}
+.fix:empty{display:none}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600}
+details ol{margin:8px 0 0;padding-left:20px;color:var(--dim)}
+details li{margin:4px 0}
+.foot{color:var(--dim);font-size:12.5px;text-align:center;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc);color:#04111f;padding:8px 14px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.gauge{width:120px;height:120px}.gauge svg{width:120px;height:120px}.gauge .num b{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Clean<span>Check</span></h1>
+  <p class="sub">Is your IP clean, and does your browser match it? Checks for VPN/proxy flags, WebRTC leaks and timezone or language mismatches.</p>
+
+  <div class="card hero">
+    <div class="gauge">
+      <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="#1f2a36" stroke-width="12"/><circle id="arc" cx="75" cy="75" r="64" fill="none" stroke="#4da3ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="402.1" style="transition:stroke-dashoffset .8s,stroke .3s"/></svg>
+      <div class="num"><b id="score">…</b><small>consistency</small></div>
+    </div>
+    <div class="verdict">
+      <h2 id="vTitle">Running checks…</h2>
+      <p id="vText">This takes a few seconds.</p>
+      <div class="btns"><button id="rerun">Re-run</button><button id="copy" class="ghost">Copy report</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Your connection</h3>
+    <div class="grid" id="info"></div>
+  </div>
+
+  <div class="card">
+    <h3>Checks</h3>
+    <div id="checks"></div>
+  </div>
+
+  <div class="card">
+    <h3>How to fix a timezone mismatch</h3>
+    <p class="d" style="color:var(--dim);margin:0 0 6px">Sites compare your browser clock with where your IP says you are. Your VPN changes the IP but not the clock. Pick one of these:</p>
+    <details><summary>Easiest: use a VPN server in your own country</summary><ol><li>In your VPN app, choose a server in the country you are actually in (or the nearest one).</li><li>Re-run this page. Timezone and language should now match.</li></ol></details>
+    <details><summary>iPhone / iPad</summary><ol><li>Settings → General → Date &amp; Time.</li><li>Turn off <b>Set Automatically</b>.</li><li>Tap Time Zone and pick a city in the VPN server's timezone.</li><li>Close Chrome/Safari completely, reopen, re-run this page.</li><li>Turn Set Automatically back on when you disconnect the VPN.</li></ol></details>
+    <details><summary>Android</summary><ol><li>Settings → System → Date &amp; time.</li><li>Turn off <b>Set time zone automatically</b>.</li><li>Choose the VPN server's timezone.</li><li>Force-close Chrome and reopen it.</li></ol></details>
+    <details><summary>Mac</summary><ol><li>System Settings → General → Date &amp; Time.</li><li>Turn off <b>Set time zone automatically using your current location</b>.</li><li>Pick the closest city to the VPN server.</li><li>Quit Chrome with ⌘Q and reopen.</li></ol></details>
+    <details><summary>Windows</summary><ol><li>Settings → Time &amp; language → Date &amp; time.</li><li>Turn off <b>Set time zone automatically</b> and choose the server's zone.</li><li>Restart Chrome.</li></ol></details>
+    <details><summary>WebRTC leak (Chrome)</summary><ol><li>Turn on the WebRTC / leak protection option inside your VPN app if it has one.</li><li>Or install a WebRTC-control extension from the Chrome Web Store and set it to "disable non-proxied UDP".</li><li>Re-run this page. The WebRTC check should go green.</li></ol></details>
+    <details><summary>Language mismatch</summary><ol><li>Chrome → Settings → Languages.</li><li>Move a language used in the VPN server's country to the top (e.g. English (United States) for a US server).</li><li>Restart Chrome.</li></ol></details>
+  </div>
+
+  <p class="foot">Everything runs in your browser. Your IP is looked up with ipapi.is (fallback: ipwho.is) and nothing is stored.<br>DNS leaks need a server-side test, so they are not checked here.</p>
+</div>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let results=[],ipData=null,running=false;
+
+/* Rough country → main language codes, used for the language check */
+const LANGS={US:['en'],GB:['en'],CA:['en','fr'],AU:['en'],NZ:['en'],IE:['en','ga'],JM:['en'],TT:['en'],BB:['en'],BS:['en'],
+DE:['de'],AT:['de'],CH:['de','fr','it'],FR:['fr'],BE:['nl','fr','de'],NL:['nl'],ES:['es','ca','gl','eu'],MX:['es'],AR:['es'],CO:['es'],CL:['es'],PE:['es'],
+PT:['pt'],BR:['pt'],IT:['it'],PL:['pl'],RU:['ru'],UA:['uk','ru'],TR:['tr'],SE:['sv'],NO:['nb','no','nn'],DK:['da'],FI:['fi','sv'],CZ:['cs'],RO:['ro'],HU:['hu'],GR:['el'],
+JP:['ja'],KR:['ko'],CN:['zh'],TW:['zh'],HK:['zh','en'],SG:['en','zh','ms'],IN:['en','hi'],ID:['id'],TH:['th'],VN:['vi'],PH:['en','fil','tl'],MY:['ms','en'],
+IL:['he'],AE:['ar','en'],SA:['ar'],EG:['ar'],ZA:['en','af'],NG:['en'],KE:['en','sw'],DO:['es'],PR:['es','en'],HT:['fr','ht']};
+
+function tzOffsetMinutes(tz,date=new Date()){
+  try{
+    const parts=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(date);
+    const g=t=>+parts.find(p=>p.type===t).value;
+    const asUTC=Date.UTC(g('year'),g('month')-1,g('day'),g('hour'),g('minute'),g('second'));
+    return Math.round((asUTC-date.getTime())/60000);
+  }catch(e){return null}
+}
+const fmtOff=m=>m==null?'?':'UTC'+(m>=0?'+':'-')+String(Math.floor(Math.abs(m)/60)).padStart(2,'0')+':'+String(Math.abs(m)%60).padStart(2,'0');
+
+async function fetchJSON(url,ms=7000){
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}
+  finally{clearTimeout(t)}
+}
+
+async function getIP(){
+  try{
+    const j=await fetchJSON('https://api.ipapi.is/');
+    if(j&&j.ip)return{src:'ipapi.is',ip:j.ip,isp:j.company?.name||j.asn?.org||'',asn:j.asn?.asn?('AS'+j.asn.asn+' '+(j.asn.org||'')):'',type:j.company?.type||j.asn?.type||'',
+      country:j.location?.country||'',cc:(j.location?.country_code||'').toUpperCase(),city:j.location?.city||'',region:j.location?.state||'',tz:j.location?.timezone||'',
+      flags:{datacenter:!!j.is_datacenter,vpn:!!j.is_vpn,proxy:!!j.is_proxy,tor:!!j.is_tor,abuser:!!j.is_abuser,mobile:!!j.is_mobile},
+      vpnName:j.vpn?.service||'',abuseScore:j.company?.abuser_score||j.asn?.abuser_score||''};
+  }catch(e){}
+  try{
+    const j=await fetchJSON('https://ipwho.is/');
+    if(j&&j.success!==false&&j.ip)return{src:'ipwho.is',ip:j.ip,isp:j.connection?.isp||j.connection?.org||'',asn:j.connection?.asn?('AS'+j.connection.asn+' '+(j.connection.org||'')):'',type:'',
+      country:j.country||'',cc:(j.country_code||'').toUpperCase(),city:j.city||'',region:j.region||'',tz:j.timezone?.id||'',flags:null,vpnName:'',abuseScore:''};
+  }catch(e){}
+  try{
+    const j=await fetchJSON('https://api.ipify.org?format=json');
+    if(j&&j.ip)return{src:'ipify.org',ip:j.ip,isp:'',asn:'',type:'',country:'',cc:'',city:'',region:'',tz:'',flags:null,vpnName:'',abuseScore:''};
+  }catch(e){}
+  return null;
+}
+
+function webrtcIPs(ms=3500){
+  return new Promise(resolve=>{
+    const found=new Set();
+    let pc;
+    try{pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]})}
+    catch(e){return resolve({supported:false,ips:[]})}
+    const done=()=>{try{pc.close()}catch(e){}resolve({supported:true,ips:[...found]})};
+    pc.createDataChannel('x');
+    pc.onicecandidate=e=>{
+      if(!e.candidate){done();return}
+      const c=e.candidate.candidate||'';
+      const m=c.match(/(\d{1,3}(?:\.\d{1,3}){3})|([0-9a-f]{1,4}(?::[0-9a-f]{0,4}){2,7})/i);
+      if(m&&!c.includes('.local'))found.add(m[0]);
+    };
+    pc.createOffer().then(o=>pc.setLocalDescription(o)).catch(done);
+    setTimeout(done,ms);
+  });
+}
+const isPrivate=ip=>/^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/.test(ip)||/^(fe80|fc|fd|::1)/i.test(ip);
+
+function webglInfo(){
+  try{
+    const c=document.createElement('canvas');const gl=c.getContext('webgl')||c.getContext('experimental-webgl');
+    if(!gl)return null;
+    const ext=gl.getExtension('WEBGL_debug_renderer_info');
+    return{vendor:ext?gl.getParameter(ext.UNMASKED_VENDOR_WEBGL):gl.getParameter(gl.VENDOR),renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)};
+  }catch(e){return null}
+}
+
+function uaOS(ua){
+  if(/iPhone|iPad|iPod/.test(ua))return'iOS';
+  if(/Android/.test(ua))return'Android';
+  if(/Windows/.test(ua))return'Windows';
+  if(/CrOS/.test(ua))return'ChromeOS';
+  if(/Mac OS X|Macintosh/.test(ua))return'macOS';
+  if(/Linux/.test(ua))return'Linux';
+  return'Unknown';
+}
+
+function add(status,title,detail,fix,weight=0){
+  results.push({status,title,detail,fix,weight});
+  render();
+}
+function render(){
+  $('checks').innerHTML=results.map(r=>`<div class="check ${r.status}"><div class="dot">${{pass:'✓',warn:'!',fail:'✕',info:'i',run:'…'}[r.status]}</div><div><div class="t">${esc(r.title)}</div><div class="d">${esc(r.detail)}</div><div class="fix">${r.status==='pass'||r.status==='info'?'':esc(r.fix||'')}</div></div></div>`).join('');
+}
+function setInfo(rows){
+  $('info').innerHTML=rows.map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><b>${esc(v||'—')}</b></div>`).join('');
+}
+function setScore(n){
+  const arc=$('arc');const C=402.1;
+  arc.style.strokeDashoffset=String(C-(C*n/100));
+  arc.style.stroke=n>=85?'#2ecc71':n>=60?'#f1c40f':'#ff5c5c';
+  $('score').textContent=n;
+  const fails=results.filter(r=>r.status==='fail').length,warns=results.filter(r=>r.status==='warn').length;
+  if(n>=85){$('vTitle').textContent='Looks clean';$('vText').textContent=warns?`${warns} small thing${warns>1?'s':''} to look at below.`:'IP, timezone, language and browser all line up.'}
+  else if(n>=60){$('vTitle').textContent='Some mismatches';$('vText').textContent=`${fails} problem${fails!==1?'s':''} and ${warns} warning${warns!==1?'s':''}. Fixes are listed under each one.`}
+  else{$('vTitle').textContent='Not clean';$('vText').textContent=`${fails} problem${fails!==1?'s':''} found. Sites will likely see a mismatch. Start with the red items.`}
+}
+
+async function run(){
+  if(running)return;running=true;$('rerun').disabled=true;
+  results=[];render();$('score').textContent='…';$('vTitle').textContent='Running checks…';$('vText').textContent='This takes a few seconds.';
+  $('arc').style.strokeDashoffset='402.1';
+  setInfo([['IP','checking…']]);
+
+  const browserTZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+  const browserOff=-new Date().getTimezoneOffset();
+  const langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).filter(Boolean);
+  const ua=navigator.userAgent;
+
+  const [ip,rtc]=await Promise.all([getIP(),webrtcIPs()]);
+  ipData=ip;
+
+  /* ---- Connection info ---- */
+  setInfo([
+    ['IP address',ip?.ip||'unavailable'],
+    ['ISP / company',ip?.isp],
+    ['ASN',ip?.asn],
+    ['Location',ip?[ip.city,ip.region,ip.country].filter(Boolean).join(', '):''],
+    ['IP timezone',ip?.tz?`${ip.tz} (${fmtOff(tzOffsetMinutes(ip.tz))})`:''],
+    ['Browser timezone',`${browserTZ} (${fmtOff(browserOff)})`],
+    ['Browser languages',langs.join(', ')],
+    ['Lookup source',ip?.src||'none reachable'],
+  ]);
+
+  /* ---- 1. IP reputation ---- */
+  if(!ip){
+    add('warn','IP lookup','Could not reach any IP lookup service. An ad blocker or strict privacy extension may be blocking it.','Allow api.ipapi.is and ipwho.is for this page, then press Re-run.',10);
+  }else if(!ip.flags){
+    add('info','IP reputation',`Basic lookup only (${ip.src}), so VPN/proxy flags were not available.`,'',0);
+  }else{
+    const f=ip.flags;
+    if(f.tor)add('fail','Tor exit node','Your IP is a known Tor exit. Most sites block or challenge these.','Use a normal connection or a residential VPN server instead of Tor.',30);
+    if(f.abuser)add('fail','IP flagged for abuse',`This IP appears on abuse lists${ip.abuseScore?` (score ${ip.abuseScore})`:''}. Shared VPN IPs often get this from other users.`,'Switch to a different VPN server, or disconnect to use your home IP.',25);
+    if(f.datacenter)add('warn','Datacenter IP',`The IP belongs to a hosting/datacenter network (${ip.isp||'unknown'}). Sites can tell it is not a home connection.`,'If you need to look like a normal home user, use a residential IP or your own connection.',12);
+    if(f.vpn||f.proxy)add('warn',f.vpn?'VPN detected':'Proxy detected',`The IP is listed as a ${f.vpn?'VPN':'proxy'}${ip.vpnName?` (${ip.vpnName})`:''}. That is fine for privacy, but sites will know.`,'Nothing to fix if you are just protecting your privacy. Some sites may show extra captchas.',8);
+    if(!f.tor&&!f.abuser&&!f.datacenter&&!f.vpn&&!f.proxy)add('pass','IP reputation',`Not flagged as VPN, proxy, Tor, datacenter or abuser.${f.mobile?' (mobile network)':''}`,'',0);
+  }
+
+  /* ---- 2. Timezone ---- */
+  if(ip?.tz){
+    const ipOff=tzOffsetMinutes(ip.tz);
+    if(ip.tz===browserTZ)add('pass','Timezone match',`Browser and IP are both in ${browserTZ}.`,'',0);
+    else if(ipOff!==null&&ipOff===browserOff)add('warn','Timezone name differs',`Same clock (${fmtOff(browserOff)}) but different zone names: browser ${browserTZ}, IP ${ip.tz}.`,'Usually fine. For an exact match, set your device timezone to a city in '+ip.tz+'.',5);
+    else add('fail','Timezone mismatch',`Browser clock is ${browserTZ} (${fmtOff(browserOff)}) but your IP is in ${ip.tz} (${fmtOff(ipOff)}). This is the most common VPN giveaway.`,`Set your device timezone to ${ip.tz}, or pick a VPN server in your real timezone. Steps are below.`,25);
+  }else add('info','Timezone match','IP timezone not available, so this could not be compared.','',0);
+
+  /* ---- 3. Language ---- */
+  if(ip?.cc){
+    const want=LANGS[ip.cc];
+    const have=langs.map(l=>l.toLowerCase().split('-')[0]);
+    const regions=langs.map(l=>(l.split('-')[1]||'').toUpperCase());
+    if(!want)add('info','Language vs country',`No language table for ${ip.cc}. Browser languages: ${langs.join(', ')}.`,'',0);
+    else if(have.some(h=>want.includes(h)))add('pass','Language vs country',`Browser language (${langs[0]}) is normal for ${ip.country||ip.cc}.`+(regions[0]&&regions[0]!==ip.cc&&want.includes(have[0])?` Region tag is ${regions[0]}, not ${ip.cc} — minor.`:''),'',0);
+    else add('warn','Language vs country',`Browser languages (${langs.join(', ')}) are unusual for ${ip.country||ip.cc}, where people mostly use ${want.join('/')}.`,'Chrome → Settings → Languages: put a language used in that country at the top, then restart Chrome.',8);
+  }
+
+  /* ---- 4. WebRTC ---- */
+  if(!rtc.supported)add('pass','WebRTC leak','WebRTC is disabled in this browser, so it cannot leak your IP.','',0);
+  else{
+    const pub=rtc.ips.filter(x=>!isPrivate(x));
+    const leaks=ip?pub.filter(x=>x!==ip.ip&&!(x.includes(':')&&ip.ip.includes(':')&&x.split(':').slice(0,4).join(':')===ip.ip.split(':').slice(0,4).join(':'))):[];
+    const v4leak=leaks.filter(x=>!x.includes(':')),v6leak=leaks.filter(x=>x.includes(':'));
+    if(v4leak.length)add('fail','WebRTC leak',`WebRTC shows a different public IP: ${v4leak.join(', ')}. Sites can see your real IP behind the VPN.`,'Turn on WebRTC leak protection in your VPN app, or use a WebRTC-blocking extension. Steps are below.',25);
+    else if(v6leak.length)add('warn','WebRTC IPv6 leak',`WebRTC shows an IPv6 address that differs from your IP: ${v6leak.join(', ')}.`,'Turn on IPv6 leak protection in your VPN, or disable IPv6 on your network/device.',12);
+    else add('pass','WebRTC leak',pub.length?`WebRTC only shows ${pub.join(', ')}, which matches your IP.`:'WebRTC did not expose any public IP.','',0);
+  }
+
+  /* ---- 5. Browser consistency ---- */
+  const os=uaOS(ua);
+  const gl=webglInfo();
+  const issues=[];
+  const ch=navigator.userAgentData;
+  if(ch){
+    const p=(ch.platform||'').toLowerCase();
+    const map={windows:'Windows',macos:'macOS',android:'Android',linux:'Linux','chrome os':'ChromeOS',chromeos:'ChromeOS',ios:'iOS'};
+    const chOS=map[p];
+    if(chOS&&os!=='Unknown'&&chOS!==os&&!(chOS==='Linux'&&os==='Android'))issues.push(`User agent says ${os} but Client Hints say ${chOS}`);
+    if(typeof ch.mobile==='boolean'&&ch.mobile!==/Mobi|Android|iPhone/.test(ua))issues.push(`User agent and Client Hints disagree on mobile vs desktop`);
+  }
+  const touch=navigator.maxTouchPoints||0;
+  if((os==='iOS'||os==='Android')&&touch===0)issues.push(`${os} user agent but no touch screen`);
+  if(gl&&gl.renderer){
+    const r=gl.renderer;
+    if(os==='iOS'&&!/Apple/i.test(r+gl.vendor))issues.push(`iOS user agent but graphics chip is "${r}"`);
+    if(os==='macOS'&&/Direct3D|ANGLE \(.*D3D/i.test(r))issues.push(`macOS user agent but graphics use Direct3D (Windows)`);
+    if(os==='Windows'&&/Apple M\d|Apple GPU/i.test(r))issues.push(`Windows user agent but graphics chip is Apple`);
+    if(/SwiftShader|llvmpipe|Software/i.test(r))issues.push(`Software graphics renderer (${r}) — common in virtual machines and bots`);
+  }
+  if(navigator.webdriver)issues.push('navigator.webdriver is true (browser is being automated)');
+  const sw=screen.width,sh=screen.height;
+  if(os!=='iOS'&&os!=='Android'&&Math.max(sw,sh)<800)issues.push(`Desktop user agent with a phone-sized screen (${sw}×${sh})`);
+  if((os==='iOS'||os==='Android')&&Math.min(sw,sh)>1100)issues.push(`Phone user agent with a desktop-sized screen (${sw}×${sh})`);
+  const detail=`${os} · ${sw}×${sh} @${devicePixelRatio}x · ${navigator.hardwareConcurrency||'?'} cores${navigator.deviceMemory?` · ${navigator.deviceMemory} GB`:''} · ${gl?gl.renderer:'no WebGL'}`;
+  if(issues.length)add(issues.length>1?'fail':'warn','Browser consistency',issues.join('. ')+'. '+detail,'Turn off user-agent switcher or "request desktop site" options and extensions that change your browser identity, then re-run.',issues.length>1?20:10);
+  else add('pass','Browser consistency',`Everything matches. ${detail}`,'',0);
+
+  /* ---- 6. Clock accuracy ---- */
+  try{
+    const t0=Date.now();
+    const r=await fetch('https://worldtimeapi.org/api/timezone/Etc/UTC',{cache:'no-store'});
+    const j=await r.json();const t1=Date.now();
+    const server=new Date(j.utc_datetime).getTime()+(t1-t0)/2;
+    const drift=Math.round((t1-server)/1000);
+    if(Math.abs(drift)<=30)add('pass','Device clock',`Your clock is accurate (${drift>=0?'+':''}${drift}s).`,'',0);
+    else add('warn','Device clock',`Your clock is off by ${drift>0?'+':''}${drift} seconds. Some sites and logins fail when the clock is wrong.`,'Turn on "Set time automatically" in your device date & time settings.',8);
+  }catch(e){add('info','Device clock','Time server not reachable, skipped.','',0)}
+
+  const penalty=results.reduce((a,r)=>a+(r.status==='fail'||r.status==='warn'?r.weight:0),0);
+  setScore(Math.max(0,Math.min(100,100-penalty)));
+  running=false;$('rerun').disabled=false;
+}
+
+function report(){
+  const lines=['CleanCheck report — '+new Date().toString(),'Score: '+$('score').textContent+'/100 — '+$('vTitle').textContent,''];
+  document.querySelectorAll('#info .kv').forEach(k=>lines.push(k.querySelector('span').textContent+': '+k.querySelector('b').textContent));
+  lines.push('');
+  results.forEach(r=>lines.push(`[${r.status.toUpperCase()}] ${r.title}: ${r.detail}${r.fix&&r.status!=='pass'&&r.status!=='info'?'\n   Fix: '+r.fix:''}`));
+  return lines.join('\n');
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1400)}
+
+$('rerun').onclick=run;
+$('copy').onclick=async()=>{
+  const txt=report();
+  try{await navigator.clipboard.writeText(txt);toast('Report copied')}
+  catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Report copied')}catch(_){toast('Copy failed')}ta.remove()}
+};
+run();
+})();
+</script>
+</body>
+</html>
