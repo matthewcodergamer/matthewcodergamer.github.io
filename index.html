@@ -359,6 +359,60 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
 .help-card .out:hover{background:#fff;color:#111}
 @media(max-width:900px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.disc .cloud{display:none}.disc{padding:34px 12px 72px}.dgrid{grid-template-columns:1fr;gap:16px}.help-card{grid-template-columns:1fr;justify-items:center;text-align:center}.help-card img{width:88px;height:88px}}
+/* ---- minecraft.net-style sections (dark): Discover cards, screenshot accordion,
+   help box, wallpapers. All images are Minecraft Web's own screenshots. ---- */
+.mn{margin:8px -20px 0;padding:40px 20px 34px;background:#000;min-width:0;overflow:hidden}
+.feedin>*{min-width:0}
+.mn.alt{background:#1c1b1a}
+.mn-h{font-family:'Minecraft Seven',system-ui,sans-serif;font-weight:normal;text-transform:uppercase;text-align:center;
+  font-size:clamp(28px,6vw,44px);line-height:1.05;letter-spacing:.02em;margin:0 0 28px;color:#fff;-webkit-text-stroke:1.6px #fff}
+.mn-sub{max-width:620px;margin:-14px auto 22px;text-align:center;color:#e6e6e6;font-size:16px;line-height:1.6}
+.mn-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:960px;margin:0 auto}
+.mn-card{display:block;background:#1c1b1a;color:#fff;text-decoration:none}
+.mn-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#111}
+.mn-card .b{padding:20px 0 4px}
+.mn-card h3{margin:0 0 8px;font-size:clamp(26px,5vw,32px);font-weight:400;line-height:1.15}
+.mn-card .g{display:block;color:#b5b5b5;font-size:17px;line-height:1.6}
+.mn-card .pl{display:flex;gap:18px;border-top:2px solid #333;margin-top:14px;padding-top:16px;color:#a8a8a8}
+.mn-card .pl svg{width:30px;height:30px;fill:currentColor}
+.mn-card:hover h3{color:#9fdc6b}
+.mn-acc{max-width:740px;margin:0 auto;display:grid;gap:18px}
+.mn-acc details{background:#262423}
+.mn-acc summary{list-style:none;display:flex;align-items:center;gap:20px;padding:18px 24px;background:#e6e6e9;cursor:pointer}
+.mn-acc summary::-webkit-details-marker{display:none}
+.mn-acc summary img{width:48px;height:48px;image-rendering:pixelated;flex:none}
+.mn-acc summary span{flex:1;font:400 clamp(20px,4.6vw,26px)/1.2 'Minecraft Seven',system-ui,sans-serif;color:#5a5a5a}
+.mn-acc summary:after{content:'';width:14px;height:14px;border-right:2px solid #999;border-bottom:2px solid #999;transform:rotate(45deg);margin:-8px 6px 0 0;transition:transform .2s}
+.mn-acc details[open] summary:after{transform:rotate(-135deg);margin-top:6px}
+.mn-acc .shot{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
+.mn-acc .cap{padding:18px 24px 24px;color:#eee;font-size:17px;line-height:1.6}
+.mn-btn{display:inline-flex;align-items:center;gap:22px;margin-top:14px;padding:13px 26px;background:#3c8527;color:#fff;text-decoration:none;
+  font-size:19px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;box-shadow:inset 0 -6px 0 #2a641c,inset 0 4px 0 #52a535;border:0;cursor:pointer}
+.mn-btn:after{content:'\203A';font-size:26px;line-height:1;font-weight:400}
+.mn-btn:hover{background:#4a9b31}
+.mn-box{max-width:740px;margin:0 auto;border:8px solid #000;box-shadow:inset 0 0 0 2px #3a3a3a;background:#1c1b1a;padding:36px 28px 34px;text-align:center}
+.mn-box img{width:96px;height:96px;image-rendering:pixelated;display:block;margin:0 auto 22px}
+.mn-box h3{margin:0 0 8px;font-size:22px;text-align:left}
+.mn-box p{margin:0 0 26px;color:#c8c8c8;font-size:17px;line-height:1.6;text-align:left}
+.mn-out{display:inline-flex;align-items:center;gap:22px;padding:14px 32px;border:3px solid #fff;color:#fff;text-decoration:none;font-size:19px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.mn-out:after{content:'\203A';font-size:26px;line-height:1;font-weight:400}
+.mn-out:hover{background:#fff;color:#000}
+.mn-link{display:block;text-align:center;color:#9fdc6b;font-size:19px;font-weight:700;text-decoration:none;margin:-8px 0 22px}
+.mn-link:hover{text-decoration:underline}
+.mn-wall{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,46%);max-width:100%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:960px;margin:0 auto;padding-bottom:6px;scrollbar-width:thin}
+.mn-wall a{scroll-snap-align:start;display:block;background:#1c1b1a;color:#fff;text-decoration:none}
+.mn-wall img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.mn-wall .b{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:16px 18px 18px}
+.mn-wall small{display:block;font:400 15px/1 'Minecraft Seven',system-ui,sans-serif;letter-spacing:.06em;color:#ddd;margin-bottom:8px}
+.mn-wall strong{display:block;font-size:24px;font-weight:400;line-height:1.15}
+.mn-wall svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;flex:none}
+@media(max-width:700px){
+  .mn{margin:8px -10px 0;padding:34px 14px 28px}
+  .mn-cards{grid-template-columns:1fr;gap:34px}
+  .mn-wall{grid-auto-columns:82%}
+  .mn-acc summary{padding:16px 18px;gap:16px}.mn-acc summary img{width:44px;height:44px}
+  .mn-box{padding:28px 18px}
+}
 </style>
 <script>if(/[?&](play|from)=/.test(location.search))document.documentElement.classList.add('fromGame')</script>
 <script>try{localStorage.setItem('mw_site_visit',String(Date.now()))}catch(e){}</script>
@@ -468,6 +522,49 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
     </div>
     <div class="ad-wide" data-ad="wide" aria-label="Advertisement"></div>
     <script>window.mwFillAd && mwFillAd(document.querySelector('[data-ad="wide"]'), 'wide');</script>
+
+    <section class="mn" aria-labelledby="mn-discover">
+      <h2 class="mn-h" id="mn-discover">Discover Minecraft Web</h2>
+      <div class="mn-cards">
+        <a class="mn-card" href="/guide.html"><img src="/img/hero.jpg?v=3" alt="Minecraft Web Overworld gameplay in the browser" loading="lazy">
+          <div class="b"><h3>Minecraft Web</h3><span class="g">Sandbox Survival, Creative</span><span class="g">Single-player &#183; Plays in your browser</span><div class="pl" aria-label="Plays on phones, tablets, laptops and desktops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v15h10V4H7zm5 16.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 1h14a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v15h14V4H5zm7 16.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11H3V5a1 1 0 0 1 1-1zm1 2v8h14V6H5zM1 17h22v1.5A1.5 1.5 0 0 1 21.5 20h-19A1.5 1.5 0 0 1 1 18.5V17z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-8v2h3v2H7v-2h3v-2H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v10h18V5H3z"/></svg></div></div></a>
+        <a class="mn-card" href="/guide.html#about"><img src="/img/sunset.jpg?v=3" alt="A village at sunset with browser shaders" loading="lazy">
+          <div class="b"><h3>Browser Shaders</h3><span class="g">Lighting, Sky, Water</span><span class="g">Toggle on or off in game</span><div class="pl" aria-label="Plays on phones, tablets, laptops and desktops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v15h10V4H7zm5 16.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 1h14a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v15h14V4H5zm7 16.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11H3V5a1 1 0 0 1 1-1zm1 2v8h14V6H5zM1 17h22v1.5A1.5 1.5 0 0 1 21.5 20h-19A1.5 1.5 0 0 1 1 18.5V17z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-8v2h3v2H7v-2h3v-2H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v10h18V5H3z"/></svg></div></div></a>
+        <a class="mn-card" href="/guides/"><img src="/img/village.jpg?v=3" alt="A generated Minecraft village" loading="lazy">
+          <div class="b"><h3>Server Guides</h3><span class="g">Hosting, Performance</span><span class="g">Paper, Realms and VPS</span><div class="pl" aria-label="Plays on phones, tablets, laptops and desktops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v15h10V4H7zm5 16.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 1h14a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v15h14V4H5zm7 16.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11H3V5a1 1 0 0 1 1-1zm1 2v8h14V6H5zM1 17h22v1.5A1.5 1.5 0 0 1 21.5 20h-19A1.5 1.5 0 0 1 1 18.5V17z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-8v2h3v2H7v-2h3v-2H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v10h18V5H3z"/></svg></div></div></a>
+      </div>
+    </section>
+    <div class="ad-wide" data-ad="page" aria-label="Advertisement"></div>
+    <section class="mn alt" aria-labelledby="mn-shots">
+      <h2 class="mn-h" id="mn-shots">Gameplay Screenshots</h2>
+      <div class="mn-acc">
+        <details open><summary><img src="/assets/java/26.3/blocks/grass_block_side.png" alt=""><span>Overworld by day</span></summary>
+          <img class="shot" src="/img/hero.jpg?v=3" alt="Rivers, forests and hills in the Overworld" loading="lazy">
+          <div class="cap">Generated terrain from the real Java 26.3 world generator: rivers, forests and hills, all rendered live in a browser tab.<br><a class="mn-btn" href="#play">Play now</a></div></details>
+        <details><summary><img src="/assets/java/26.3/items/ender_eye.png" alt=""><span>Village at sunset</span></summary>
+          <img class="shot" src="/img/sunset.jpg?v=3" alt="A village at sunset with browser shaders" loading="lazy">
+          <div class="cap">Villages, sunsets and long shadows with the browser shader pack switched on.<br><a class="mn-btn" href="#play">Play now</a></div></details>
+        <details><summary><img src="/assets/java/26.3/items/written_book.png" alt=""><span>Night in the Overworld</span></summary>
+          <img class="shot" src="/img/night.jpg?v=3" alt="The Overworld at night" loading="lazy">
+          <div class="cap">Night falls, mobs come out, and torches matter. Survival works just like on a computer.<br><a class="mn-btn" href="#play">Play now</a></div></details>
+      </div>
+    </section>
+    <section class="mn" aria-labelledby="mn-help">
+      <div class="mn-box"><img src="/assets/java/26.3/blocks/grass_block_side.png" alt="">
+        <h3 id="mn-help">New to the browser version?</h3>
+        <p>Controls for phones and keyboards, saving your worlds, shaders, and what to do if the game does not start on your device: it is all in the game guide.</p>
+        <a class="mn-out" href="/guide.html">Read the guide</a></div>
+    </section>
+    <section class="mn alt" aria-labelledby="mn-wall">
+      <h2 class="mn-h" id="mn-wall">Wallpapers</h2>
+      <p class="mn-sub">Take the browser world with you. Free wallpapers made from real Minecraft Web gameplay.</p>
+      <div class="mn-wall">
+        <a href="/img/hero.jpg" download="minecraft-web-overworld.jpg"><img src="/img/hero.jpg?v=3" alt="Overworld wallpaper" loading="lazy"><div class="b"><div><small>WALLPAPER</small><strong>Overworld</strong></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></div></a>
+        <a href="/img/sunset.jpg" download="minecraft-web-sunset.jpg"><img src="/img/sunset.jpg?v=3" alt="Village at sunset wallpaper" loading="lazy"><div class="b"><div><small>WALLPAPER</small><strong>Village Sunset</strong></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></div></a>
+        <a href="/img/night.jpg" download="minecraft-web-night.jpg"><img src="/img/night.jpg?v=3" alt="Night wallpaper" loading="lazy"><div class="b"><div><small>WALLPAPER</small><strong>Night</strong></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></div></a>
+        <a href="/img/village.jpg" download="minecraft-web-village.jpg"><img src="/img/village.jpg?v=3" alt="Village wallpaper" loading="lazy"><div class="b"><div><small>WALLPAPER</small><strong>Village</strong></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></div></a>
+      </div>
+    </section>
     <div class="feed-section-title" id="server-guides">
       <h2>More Minecraft guides</h2>
       <p>Practical notes for running a Java server, choosing hosting and keeping a world responsive.</p>
