@@ -5,11 +5,11 @@
    does not load every banner at once. While a slot is '' the page relies on
    Auto ads only and no broken unit is requested. */
 window.SITE_AD_SLOTS = {
-  top:    '',             // no ad beside the game launcher
-  side:   '',             // no ad beside the game area
-  wide:   '2048798319',   // content-feed placement after the gameplay showcase
-  infeed: '',             // disabled until a separately measured placement is needed
-  page:   '2048798319',   // guide and article pages
+  top:    '2048798319',   // top of the page, above the launcher art (the art keeps it well away from PLAY)
+  side:   '',             // the 180 px sidebar is too narrow for this unit
+  wide:   '2048798319',   // content feed, after the gameplay showcase
+  infeed: '2048798319',   // content feed, after the guide cards
+  page:   '2048798319',   // guide and article pages, and between long article sections
   wait:   '',             // no ad gate: Play launches directly
   hud:    ''              // no ad inside the game HUD
 };
@@ -58,18 +58,58 @@ window.SITE_AD_LAYOUTS = {
       for (var i = 0; i < entries.length; i++) {
         if (entries[i].isIntersecting) { io.disconnect(); cb(); return; }
       }
-    }, { rootMargin: '400px 0px' });
+    }, { rootMargin: '1000px 0px' });
     io.observe(el);
   }
 
+  /* Long articles get an in-content unit before every third section heading (at most
+     MAX_INLINE per page), never in the launcher, feed cards, code, tables or navigation,
+     and never right next to another ad. */
+  var MAX_INLINE = 4;
+  var SKIP = '.feed, .hero, .bar, .gate, nav, header, footer, aside, pre, table, [data-ad]';
+  function nearAd(node) {
+    for (var n = node.previousElementSibling, i = 0; n && i < 2; n = n.previousElementSibling, i++) {
+      if (n.hasAttribute('data-ad') || n.querySelector('[data-ad]')) return true;
+    }
+    return false;
+  }
+  function inlineAds() {
+    var slot = window.SITE_AD_SLOTS.page;
+    if (!slot) return;
+    var root = document.querySelector('.info') || document.querySelector('main') || document.body;
+    var heads = Array.prototype.filter.call(root.querySelectorAll('h2'), function (h) {
+      return !(h.parentElement && h.parentElement.closest(SKIP));
+    });
+    var added = 0;
+    for (var i = 2; i < heads.length && added < MAX_INLINE; i += 3) {
+      var h = heads[i];
+      var at = h.closest('section') || h;
+      if (!at.parentNode || nearAd(at)) continue;
+      var d = document.createElement('div');
+      d.setAttribute('data-ad', 'page');
+      d.setAttribute('aria-label', 'Advertisement');
+      d.style.cssText = 'margin:22px auto;min-height:90px;max-width:800px';
+      at.parentNode.insertBefore(d, at);
+      added++;
+    }
+  }
+
   function run() {
+    /* An unfilled unit collapses instead of leaving a blank box. */
+    try {
+      var st = document.createElement('style');
+      st.textContent = 'ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}';
+      document.head.appendChild(st);
+    } catch (e) {}
+    inlineAds();
     document.querySelectorAll('[data-ad]').forEach(function (el) {
       var key = el.getAttribute('data-ad');
       var slot = window.SITE_AD_SLOTS[key];
       if (!slot) return;
-      /* Only fixed top/sidebar placements load immediately. Content-feed and article
-         placements wait until they approach the viewport to avoid wasted requests. */
-      if (key === 'top' || key === 'side') { fill(el, slot); return; }
+      /* Spots in or near the first screen load straight away (the top one is
+         display:none while empty, so waiting for it to be visible would never fire).
+         The rest load a screen ahead of the reader, so they are ready when seen. */
+      if (key === 'top' || key === 'side' || key === 'wide') { fill(el, slot); return; }
       whenVisible(el, function () { fill(el, slot); });
     });
     if (window.SITE_AD_SLOTS.page && !document.querySelector('[data-ad]')) {
