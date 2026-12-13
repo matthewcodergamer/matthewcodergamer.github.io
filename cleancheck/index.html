@@ -44,7 +44,8 @@ b{font-weight:600}
 .lt{font-size:34px;line-height:41px;font-weight:700;letter-spacing:.37px;margin:4px 4px 12px}
 
 /* status */
-.hero{background:var(--card);border-radius:20px;padding:16px;display:flex;align-items:center;gap:16px}
+.hero{background:var(--card);border-radius:20px;padding:16px}
+.htop{display:flex;align-items:center;gap:16px}
 .ring{position:relative;width:78px;height:78px;flex:0 0 78px}
 .ring svg.r{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .trk{fill:none;stroke:var(--fill);stroke-width:9}
@@ -54,12 +55,30 @@ b{font-weight:600}
 .hx{min-width:0;flex:1}
 .ht{font-size:22px;line-height:28px;font-weight:700;letter-spacing:.35px}
 .hs{color:var(--sec);font-size:15px;letter-spacing:-.24px;line-height:20px;margin-top:1px}
-.ippill{display:inline-flex;align-items:center;gap:7px;margin-top:9px;background:var(--fill);border-radius:999px;padding:4px 11px 4px 4px;font-size:14px;font-weight:600;letter-spacing:-.15px;max-width:100%}
+.ippill{display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:var(--fill);border-radius:999px;padding:4px 11px 4px 4px;font-size:14px;font-weight:600;letter-spacing:-.15px;max-width:100%}
 .ippill:active{opacity:.6}
 .ippill .fl{width:22px;height:22px;border-radius:50%;overflow:hidden;flex:0 0 22px;display:grid;place-items:center;font-size:15px;background:var(--fill)}
 .ippill .fl img{width:100%;height:100%;object-fit:cover}
 .ippill .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ippill .tg{font-size:11px;font-weight:700;letter-spacing:0;padding:2px 6px;border-radius:5px;color:#fff}
+
+/* where sites see you */
+.loc{margin-top:16px;padding-top:16px;box-shadow:inset 0 .5px 0 var(--sep)}
+.lrow{display:flex;align-items:center;gap:14px}
+.bflag{width:58px;height:42px;flex:0 0 58px;border-radius:9px;overflow:hidden;display:grid;place-items:center;font-size:30px;background:var(--fill);box-shadow:0 2px 10px rgba(0,0,0,.14),inset 0 0 0 .5px var(--sep)}
+.bflag img{width:100%;height:100%;object-fit:cover}
+.lx{min-width:0;flex:1}
+.lk{font-size:13px;letter-spacing:-.08px;text-transform:uppercase;color:var(--sec);line-height:16px}
+.lc{font-size:26px;line-height:31px;font-weight:700;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsb{font-size:13px;letter-spacing:-.08px;color:var(--sec);line-height:18px}
+.agree{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.ag{display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 6px;border-radius:999px;background:var(--fill);font-size:13px;font-weight:600;letter-spacing:-.08px}
+.ag svg{width:17px;height:17px;flex:0 0 17px}
+.ag.ok svg{color:var(--green)}.ag.warn svg{color:var(--orange)}.ag.bad svg{color:var(--red)}.ag.na svg{color:var(--ter)}
+.verdict{margin-top:12px;font-size:15px;letter-spacing:-.24px;line-height:20px;font-weight:600}
+.verdict.ok{color:var(--green)}.verdict.warn{color:var(--orange)}.verdict.bad{color:var(--red)}.verdict.na{color:var(--sec);font-weight:500}
+.mf{display:inline-block;width:20px;height:14px;border-radius:3px;overflow:hidden;vertical-align:-2px;margin:0 2px}
+.mf img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* fix cards */
 .fix{background:var(--card);border-radius:20px;margin-top:12px;overflow:hidden}
@@ -172,6 +191,7 @@ details[open]>summary .chev{transform:rotate(90deg)}
   <h1 class="lt" id="lt">CleanCheck</h1>
 
   <section class="hero">
+   <div class="htop">
     <div class="ring">
       <svg class="r" viewBox="0 0 110 110"><circle class="trk" cx="55" cy="55" r="48"/><circle class="prg" id="arc" cx="55" cy="55" r="48"/></svg>
       <div class="glyph" id="glyph"></div>
@@ -179,8 +199,17 @@ details[open]>summary .chev{transform:rotate(90deg)}
     <div class="hx">
       <div class="ht" id="hTitle">Checking…</div>
       <div class="hs" id="hSub">One moment.</div>
-      <button class="ippill" id="ipPill" hidden aria-label="Copy IP address"></button>
     </div>
+   </div>
+   <div class="loc">
+    <div class="lrow">
+      <div class="bflag" id="bflag">🌐</div>
+      <div class="lx"><div class="lk" id="lk">Finding you…</div><div class="lc" id="lc"><span class="shim" style="width:130px;height:22px"></span></div><div class="lsb" id="lsb">&nbsp;</div></div>
+    </div>
+    <div class="agree" id="agree"></div>
+    <div class="verdict" id="verdict" hidden></div>
+    <button class="ippill" id="ipPill" hidden aria-label="Copy IP address"></button>
+   </div>
   </section>
 
   <div id="fixes"></div>
@@ -254,6 +283,9 @@ const SET={
   chrome:'App-prefs:com.google.chrome.ios',
   safari:'App-prefs:com.apple.mobilesafari'
 };
+
+/* Time zone → country (from the tz database's zone.tab, plus older names iOS still uses) */
+const TZC=(()=>{const o={};'Africa:Abidjan=CI,Accra=GH,Addis_Ababa=ET,Algiers=DZ,Asmara=ER,Asmera=ER,Bamako=ML,Bangui=CF,Banjul=GM,Bissau=GW,Blantyre=MW,Brazzaville=CG,Bujumbura=BI,Cairo=EG,Casablanca=MA,Ceuta=ES,Conakry=GN,Dakar=SN,Dar_es_Salaam=TZ,Djibouti=DJ,Douala=CM,El_Aaiun=EH,Freetown=SL,Gaborone=BW,Harare=ZW,Johannesburg=ZA,Juba=SS,Kampala=UG,Khartoum=SD,Kigali=RW,Kinshasa=CD,Lagos=NG,Libreville=GA,Lome=TG,Luanda=AO,Lubumbashi=CD,Lusaka=ZM,Malabo=GQ,Maputo=MZ,Maseru=LS,Mbabane=SZ,Mogadishu=SO,Monrovia=LR,Nairobi=KE,Ndjamena=TD,Niamey=NE,Nouakchott=MR,Ouagadougou=BF,Porto-Novo=BJ,Sao_Tome=ST,Tripoli=LY,Tunis=TN,Windhoek=NA|America:Adak=US,Anchorage=US,Anguilla=AI,Antigua=AG,Araguaina=BR,Argentina/Buenos_Aires=AR,Argentina/Catamarca=AR,Argentina/Cordoba=AR,Argentina/Jujuy=AR,Argentina/La_Rioja=AR,Argentina/Mendoza=AR,Argentina/Rio_Gallegos=AR,Argentina/Salta=AR,Argentina/San_Juan=AR,Argentina/San_Luis=AR,Argentina/Tucuman=AR,Argentina/Ushuaia=AR,Aruba=AW,Asuncion=PY,Atikokan=CA,Bahia=BR,Bahia_Banderas=MX,Barbados=BB,Belem=BR,Belize=BZ,Blanc-Sablon=CA,Boa_Vista=BR,Bogota=CO,Boise=US,Buenos_Aires=AR,Cambridge_Bay=CA,Campo_Grande=BR,Cancun=MX,Caracas=VE,Catamarca=AR,Cayenne=GF,Cayman=KY,Chicago=US,Chihuahua=MX,Ciudad_Juarez=MX,Coral_Harbour=CA,Cordoba=AR,Costa_Rica=CR,Coyhaique=CL,Creston=CA,Cuiaba=BR,Curacao=CW,Danmarkshavn=GL,Dawson=CA,Dawson_Creek=CA,Denver=US,Detroit=US,Dominica=DM,Edmonton=CA,Eirunepe=BR,El_Salvador=SV,Ensenada=MX,Fort_Nelson=CA,Fort_Wayne=US,Fortaleza=BR,Glace_Bay=CA,Godthab=GL,Goose_Bay=CA,Grand_Turk=TC,Grenada=GD,Guadeloupe=GP,Guatemala=GT,Guayaquil=EC,Guyana=GY,Halifax=CA,Havana=CU,Hermosillo=MX,Indiana/Indianapolis=US,Indiana/Knox=US,Indiana/Marengo=US,Indiana/Petersburg=US,Indiana/Tell_City=US,Indiana/Vevay=US,Indiana/Vincennes=US,Indiana/Winamac=US,Indianapolis=US,Inuvik=CA,Iqaluit=CA,Jamaica=JM,Jujuy=AR,Juneau=US,Kentucky/Louisville=US,Kentucky/Monticello=US,Knox_IN=US,Kralendijk=BQ,La_Paz=BO,Lima=PE,Los_Angeles=US,Louisville=US,Lower_Princes=SX,Maceio=BR,Managua=NI,Manaus=BR,Marigot=MF,Martinique=MQ,Matamoros=MX,Mazatlan=MX,Mendoza=AR,Menominee=US,Merida=MX,Metlakatla=US,Mexico_City=MX,Miquelon=PM,Moncton=CA,Monterrey=MX,Montevideo=UY,Montreal=CA,Montserrat=MS,Nassau=BS,New_York=US,Nome=US,Noronha=BR,North_Dakota/Beulah=US,North_Dakota/Center=US,North_Dakota/New_Salem=US,Nuuk=GL,Ojinaga=MX,Panama=PA,Paramaribo=SR,Phoenix=US,Port-au-Prince=HT,Port_of_Spain=TT,Porto_Acre=BR,Porto_Velho=BR,Puerto_Rico=PR,Punta_Arenas=CL,Rankin_Inlet=CA,Recife=BR,Regina=CA,Resolute=CA,Rio_Branco=BR,Rosario=AR,Santa_Isabel=MX,Santarem=BR,Santiago=CL,Santo_Domingo=DO,Sao_Paulo=BR,Scoresbysund=GL,Shiprock=US,Sitka=US,St_Barthelemy=BL,St_Johns=CA,St_Kitts=KN,St_Lucia=LC,St_Thomas=VI,St_Vincent=VC,Swift_Current=CA,Tegucigalpa=HN,Thule=GL,Tijuana=MX,Toronto=CA,Tortola=VG,Vancouver=CA,Virgin=VI,Whitehorse=CA,Winnipeg=CA,Yakutat=US|Antarctica:Casey=AQ,Davis=AQ,DumontDUrville=AQ,Macquarie=AU,Mawson=AQ,McMurdo=AQ,Palmer=AQ,Rothera=AQ,South_Pole=AQ,Syowa=AQ,Troll=AQ,Vostok=AQ|Arctic:Longyearbyen=SJ|Asia:Aden=YE,Almaty=KZ,Amman=JO,Anadyr=RU,Aqtau=KZ,Aqtobe=KZ,Ashgabat=TM,Ashkhabad=TM,Atyrau=KZ,Baghdad=IQ,Bahrain=BH,Baku=AZ,Bangkok=TH,Barnaul=RU,Beirut=LB,Bishkek=KG,Brunei=BN,Calcutta=IN,Chita=RU,Chongqing=CN,Chungking=CN,Colombo=LK,Dacca=BD,Damascus=SY,Dhaka=BD,Dili=TL,Dubai=AE,Dushanbe=TJ,Famagusta=CY,Gaza=PS,Harbin=CN,Hebron=PS,Ho_Chi_Minh=VN,Hong_Kong=HK,Hovd=MN,Irkutsk=RU,Istanbul=TR,Jakarta=ID,Jayapura=ID,Jerusalem=IL,Kabul=AF,Kamchatka=RU,Karachi=PK,Kashgar=CN,Kathmandu=NP,Katmandu=NP,Khandyga=RU,Kolkata=IN,Krasnoyarsk=RU,Kuala_Lumpur=MY,Kuching=MY,Kuwait=KW,Macao=MO,Macau=MO,Magadan=RU,Makassar=ID,Manila=PH,Muscat=OM,Nicosia=CY,Novokuznetsk=RU,Novosibirsk=RU,Omsk=RU,Oral=KZ,Phnom_Penh=KH,Pontianak=ID,Pyongyang=KP,Qatar=QA,Qostanay=KZ,Qyzylorda=KZ,Rangoon=MM,Riyadh=SA,Saigon=VN,Sakhalin=RU,Samarkand=UZ,Seoul=KR,Shanghai=CN,Singapore=SG,Srednekolymsk=RU,Taipei=TW,Tashkent=UZ,Tbilisi=GE,Tehran=IR,Tel_Aviv=IL,Thimbu=BT,Thimphu=BT,Tokyo=JP,Tomsk=RU,Ujung_Pandang=ID,Ulaanbaatar=MN,Ulan_Bator=MN,Urumqi=CN,Ust-Nera=RU,Vientiane=LA,Vladivostok=RU,Yakutsk=RU,Yangon=MM,Yekaterinburg=RU,Yerevan=AM|Atlantic:Azores=PT,Bermuda=BM,Canary=ES,Cape_Verde=CV,Faeroe=FO,Faroe=FO,Jan_Mayen=SJ,Madeira=PT,Reykjavik=IS,South_Georgia=GS,St_Helena=SH,Stanley=FK|Australia:Adelaide=AU,Brisbane=AU,Broken_Hill=AU,Darwin=AU,Eucla=AU,Hobart=AU,Lindeman=AU,Lord_Howe=AU,Melbourne=AU,Perth=AU,Sydney=AU|Europe:Amsterdam=NL,Andorra=AD,Astrakhan=RU,Athens=GR,Belfast=GB,Belgrade=RS,Berlin=DE,Bratislava=SK,Brussels=BE,Bucharest=RO,Budapest=HU,Busingen=DE,Chisinau=MD,Copenhagen=DK,Dublin=IE,Gibraltar=GI,Guernsey=GG,Helsinki=FI,Isle_of_Man=IM,Istanbul=TR,Jersey=JE,Kaliningrad=RU,Kiev=UA,Kirov=RU,Kyiv=UA,Lisbon=PT,Ljubljana=SI,London=GB,Luxembourg=LU,Madrid=ES,Malta=MT,Mariehamn=AX,Minsk=BY,Monaco=MC,Moscow=RU,Nicosia=CY,Oslo=NO,Paris=FR,Podgorica=ME,Prague=CZ,Riga=LV,Rome=IT,Samara=RU,San_Marino=SM,Sarajevo=BA,Saratov=RU,Simferopol=UA,Skopje=MK,Sofia=BG,Stockholm=SE,Tallinn=EE,Tirane=AL,Ulyanovsk=RU,Vaduz=LI,Vatican=VA,Vienna=AT,Vilnius=LT,Volgograd=RU,Warsaw=PL,Zagreb=HR,Zurich=CH|Indian:Antananarivo=MG,Chagos=IO,Christmas=CX,Cocos=CC,Comoro=KM,Kerguelen=TF,Mahe=SC,Maldives=MV,Mauritius=MU,Mayotte=YT,Reunion=RE|Pacific:Apia=WS,Auckland=NZ,Bougainville=PG,Chatham=NZ,Chuuk=FM,Easter=CL,Efate=VU,Enderbury=KI,Fakaofo=TK,Fiji=FJ,Funafuti=TV,Galapagos=EC,Gambier=PF,Guadalcanal=SB,Guam=GU,Honolulu=US,Kanton=KI,Kiritimati=KI,Kosrae=FM,Kwajalein=MH,Majuro=MH,Marquesas=PF,Midway=UM,Nauru=NR,Niue=NU,Norfolk=NF,Noumea=NC,Pago_Pago=AS,Palau=PW,Pitcairn=PN,Pohnpei=FM,Ponape=FM,Port_Moresby=PG,Rarotonga=CK,Saipan=MP,Samoa=AS,Tahiti=PF,Tarawa=KI,Tongatapu=TO,Truk=FM,Wake=UM,Wallis=WF,Yap=FM'.split('|').forEach(g=>{const i=g.indexOf(':'),p=g.slice(0,i);g.slice(i+1).split(',').forEach(e=>{const[k,v]=e.split('=');o[p+'/'+k]=v})});return o})();
 
 /* Flags: real image from flagcdn, emoji as fallback */
 const flagEmoji=cc=>/^[A-Z]{2}$/.test(cc)?String.fromCodePoint(...[...cc].map(c=>0x1F1E6+c.charCodeAt(0)-65)):'🌐';
@@ -375,6 +407,7 @@ function setLoading(again){
   $('hSub').textContent='One moment.';
   $('ipPill').hidden=true;
   $('fixes').innerHTML='';
+  $('bflag').innerHTML='🌐';$('lk').textContent='Finding you…';$('lc').innerHTML='<span class="shim" style="width:130px;height:22px"></span>';$('lsb').innerHTML='&nbsp;';$('agree').innerHTML='';$('verdict').hidden=true;
   const ph=(ic,t)=>`<div class="row">${sq(ic)}<div class="body"><div class="rc"><div class="rt">${t}</div><div class="rs"><span class="shim" style="width:${90+Math.random()*60|0}px"></span></div></div></div></div>`;
   $('matchList').innerHTML=ph('globe','IP Location')+ph('clock',`${IOS?'iPhone':'Device'} Time`)+ph('lang','Language');
   ['secNotes','secMore'].forEach(id=>$(id).hidden=true);
@@ -416,6 +449,27 @@ function renderAll(){
     $('ipPill').innerHTML=`<span class="fl">${ip.cc?flagImg(ip.cc):'🌐'}</span><span class="n">${esc(ip.ip)}</span><span class="tg" style="background:var(--${tag[1]})">${tag[0]}</span>`;
     $('ipPill').hidden=false;
   }
+
+  /* where sites see you */
+  const ipCC=ip?.cc||'',country=ipCC?regionName(ipCC):'';
+  const allOK=!!ipCC&&c.tzState==='ok'&&c.langState!=='warn';
+  $('bflag').innerHTML=ipCC?flagImg(ipCC):'🌐';
+  $('lk').textContent=allOK?'You’re in':'Sites see you in';
+  $('lc').textContent=country||'Unknown';
+  $('lsb').textContent=ip?.tz?[ip.city,`${localTime(ip.tz)} there`].filter(Boolean).join(' · '):(ip?'Location not available':'Couldn’t look up your IP');
+  const ag=(st,label)=>`<span class="ag ${st}">${ST[st]}${esc(label)}</span>`;
+  const tSt=c.tzState==='ok'?'ok':c.tzState==='warn'?'warn':c.tzState==='bad'?'bad':'na';
+  const lSt=c.langState==='ok'?'ok':c.langState==='warn'?'warn':'na';
+  $('agree').innerHTML=ag(ipCC?'ok':'na','IP')+ag(tSt,`${IOS?'iPhone':'Device'} time`)+ag(lSt,'Language');
+  const clockPlace=c.tzCC?`${regionName(c.tzCC)} <span class="mf">${flagImg(c.tzCC)}</span>`:esc(tzCity(c.browserTZ));
+  let vState,vHTML;
+  if(allOK){vState='ok';vHTML=`✓ Everything says ${esc(country)}. You’re right where you appear to be.`}
+  else if(!ipCC){vState='na';vHTML='Couldn’t tell where sites see you.'}
+  else if(c.tzState==='bad'){vState='bad';vHTML=`But your ${DEV}’s clock says ${c.tzCC&&c.tzCC!==ipCC?clockPlace:esc(tzCity(c.browserTZ))+' time'}. Fix it below.`}
+  else if(c.tzState==='warn'){vState='warn';vHTML=`Same hour, but your ${DEV}’s clock says ${clockPlace}. Fix it below.`}
+  else if(c.langState==='warn'){vState='warn';vHTML=`Time matches. Your language is unusual for ${esc(country)}.`}
+  else{vState='na';vHTML=`Your ${DEV}’s time zone couldn’t be compared.`}
+  $('verdict').className='verdict '+vState;$('verdict').innerHTML=vHTML;$('verdict').hidden=false;
 
   /* fixes, right under the status */
   $('fixes').innerHTML=fixList.length?fixList.map((r,i)=>fixCard(r,i,i===0)).join(''):
@@ -485,10 +539,11 @@ async function run(again){
 
   /* 2. Time zone */
   const ipOffset=ip?.tz?tzOffsetMinutes(ip.tz):null;
-  const tzState=!ip?.tz?'':ip.tz===browserTZ?'ok':(ipOffset===browserOff?'warn':'bad');
+  const tzCC=TZC[browserTZ]||'';
+  const tzState=!ip?.tz?'':(ip.tz===browserTZ||(ipOffset===browserOff&&tzCC&&tzCC===ip.cc))?'ok':(ipOffset===browserOff?'warn':'bad');
   const diffH=ipOffset!=null?Math.abs(ipOffset-browserOff)/60:0;
   const hoursOff=`${+diffH.toFixed(1)} hr${diffH===1?'':'s'} off`;
-  if(tzState==='ok')add({ic:'clock',status:'pass',title:'Time zone',detail:`Your ${DEV} and IP are both on ${tzCity(browserTZ)} time.`});
+  if(tzState==='ok')add({ic:'clock',status:'pass',title:'Time zone',detail:ip.tz===browserTZ?`Your ${DEV} and IP are both on ${tzCity(browserTZ)} time.`:`Your ${DEV} and IP are both on ${regionName(ip.cc)} time.`});
   else if(tzState){
     const city=tzCity(ip.tz);
     add({ic:'clock',status:tzState==='bad'?'fail':'warn',title:tzState==='bad'?'Wrong time zone':'Time zone almost matches',tag:tzState==='bad'?hoursOff:'Close',weight:tzState==='bad'?25:5,
@@ -577,7 +632,7 @@ async function run(again){
     fix:{btn:IOS?{label:'Open Date & Time',href:SET.datetime}:null,steps:IOS?['Tap <b>General</b> → <b>Date &amp; Time</b>','Turn on <b>Set Automatically</b>']:['Turn on automatic time in your Date &amp; Time settings']}});
 
   const penalty=results.reduce((a,r)=>a+(r.status==='fail'||r.status==='warn'?r.weight:0),0);
-  ctx={ip,browserTZ,browserOff,ipOffset,tzState,hoursOff,langs,first,fRegion,langState,gl,sw,sh,score:Math.max(0,Math.min(100,100-penalty))};
+  ctx={ip,browserTZ,browserOff,ipOffset,tzState,tzCC,hoursOff,langs,first,fRegion,langState,gl,sw,sh,score:Math.max(0,Math.min(100,100-penalty))};
   renderAll();
   running=false;
 }
@@ -598,7 +653,7 @@ $('scrim').onclick=$('shClose').onclick=closeSheet;
 
 function report(){
   if(!ctx)return'CleanCheck: still checking.';
-  const L=['CleanCheck report — '+new Date().toString(),`${$('hTitle').textContent} — score ${ctx.score}/100`,''];
+  const L=['CleanCheck report — '+new Date().toString(),`${$('hTitle').textContent} — score ${ctx.score}/100`,`${$('lk').textContent} ${$('lc').textContent} — ${$('verdict').textContent}`,''];
   document.querySelectorAll('#more .kv').forEach(k=>L.push(k.querySelector('.k').textContent+': '+k.querySelector('.v').textContent));
   L.push('');
   results.forEach(r=>L.push(`[${r.status.toUpperCase()}] ${r.title}: ${r.detail}`));
