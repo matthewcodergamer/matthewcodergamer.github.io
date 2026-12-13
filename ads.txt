@@ -1,2 +1,3 @@
 # CocoSort / matthewcodergamer.github.io ads.txt - AdSense publisher line
 google.com, pub-5025566183652379, DIRECT, f08c47fec0942fa0
+google.com, pub-2798736583966749, DIRECT, f08c47fec0942fa0
