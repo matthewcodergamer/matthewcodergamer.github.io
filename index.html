@@ -328,6 +328,37 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
   .rail-lbl{display:none;font-size:10px;letter-spacing:.16em;color:#777;margin:0 0 6px;text-align:center}
   .rail-in:has(ins[data-ad-status="filled"]) .rail-lbl{display:block}
 }
+/* ---- colorful "Discover" band (minecraft.net style) ---- */
+.disc{position:relative;background:linear-gradient(180deg,#3f8ff0 0%,#6fb4ff 46%,#a6d8ff 100%);padding:46px 16px 86px;overflow:hidden}
+.disc:after{content:'';position:absolute;left:0;right:0;bottom:0;height:48px;background:url('/assets/java/26.3/blocks/grass_block_side.png') left top/48px 48px repeat-x;image-rendering:pixelated}
+.disc .cloud{position:absolute;height:22px;background:#fff;opacity:.55;box-shadow:22px -18px 0 #fff,44px 0 0 #fff}
+.disc h2,.disc .sub{position:relative;z-index:1}
+.disc h2{margin:0 auto 8px;text-align:center;font:400 clamp(30px,5.4vw,54px)/1.05 'Minecraft Seven',system-ui,sans-serif;color:#fff;letter-spacing:.04em;text-transform:uppercase;-webkit-text-stroke:2px #fff;text-shadow:4px 4px 0 #1d3f7a}
+.disc .sub{margin:0 auto 26px;max-width:620px;text-align:center;color:#0d2147;font-size:16px;font-weight:600}
+.dgrid{position:relative;z-index:1;max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dcard{display:flex;flex-direction:column;background:#1b1b1b;border:3px solid #000;box-shadow:0 6px 0 rgba(0,0,0,.35);color:#fff;text-decoration:none;min-width:0}
+.dcard .art{position:relative;aspect-ratio:16/10;background:#000 center/cover no-repeat}
+.dcard .chip{position:absolute;left:10px;top:10px;font:400 12px/1 'Minecraft Seven',system-ui,sans-serif;letter-spacing:.06em;padding:6px 8px;color:#fff;border:2px solid #000}
+.dcard .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dcard h3{margin:0;font-size:24px;font-weight:500;line-height:1.15}
+.dcard .tags{color:#bdbdbd;font-size:14px}
+.dcard .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:10px 16px;background:#3c8527;border:0;box-shadow:inset 0 -4px #26561a,inset 0 3px #62b744;color:#fff;font:700 15px/1 'Noto Sans',system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}
+.dcard .go:hover{background:#4a9e2f}
+.dcard.c1 .chip{background:#3c8527}.dcard.c2 .chip{background:#e07b16}.dcard.c3 .chip{background:#5b3cc4}.dcard.c4 .chip{background:#c23a2b}.dcard.c5 .chip{background:#1f8fb3}
+.dcard.c1{border-top:6px solid #62b744}.dcard.c2{border-top:6px solid #ffad3b}.dcard.c3{border-top:6px solid #8b6cff}.dcard.c4{border-top:6px solid #ff6a4f}.dcard.c5{border-top:6px solid #4fd0ff}
+.dad{grid-column:1/-1;background:#1b1b1b;border:3px solid #000;padding:8px;display:flex;flex-direction:column;min-width:0}
+.dad .lbl{font-size:10px;letter-spacing:.16em;color:#8a8a8a;margin:0 0 6px}
+.dad:not(:has(ins[data-ad-status="filled"])){display:none}
+/* ---- "Need help?" card ---- */
+.help{background:#2a2a2a;padding:40px 16px}
+.help-card{max-width:760px;margin:0 auto;background:#1e1e1e;border:4px solid #000;box-shadow:inset 0 0 0 3px #3a3a3a;padding:28px 28px 30px;display:grid;grid-template-columns:112px 1fr;gap:24px;align-items:center}
+.help-card img{width:112px;height:112px;image-rendering:pixelated}
+.help-card h3{margin:0 0 8px;font-size:24px;font-weight:600}
+.help-card p{margin:0 0 16px;color:#cfcfcf;font-size:16px;line-height:1.5}
+.help-card .out{display:inline-flex;align-items:center;gap:14px;padding:12px 22px;border:3px solid #fff;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.05em}
+.help-card .out:hover{background:#fff;color:#111}
+@media(max-width:900px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.disc .cloud{display:none}.disc{padding:34px 12px 72px}.dgrid{grid-template-columns:1fr;gap:16px}.help-card{grid-template-columns:1fr;justify-items:center;text-align:center}.help-card img{width:88px;height:88px}}
 </style>
 <script>if(/[?&](play|from)=/.test(location.search))document.documentElement.classList.add('fromGame')</script>
 <script>try{localStorage.setItem('mw_site_visit',String(Date.now()))}catch(e){}</script>
@@ -392,6 +423,23 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
   <div class="dl" id="dl" aria-live="polite">
     <div class="row"><span id="dl-label">PREPARING&#8230;</span><div class="track"><i class="fill" id="dl-fill"></i></div><span class="pct" id="dl-pct">0%</span><span class="bytes" id="dl-bytes">0 / 0 MB</span></div>
   </div>
+  <section class="disc" aria-labelledby="disc-h">
+    <span class="cloud" style="left:3%;top:70px;width:70px" aria-hidden="true"></span><span class="cloud" style="left:84%;top:96px;width:90px" aria-hidden="true"></span><span class="cloud" style="left:46%;top:150px;width:50px" aria-hidden="true"></span>
+    <h2 id="disc-h">Discover the world</h2>
+    <p class="sub">Real Minecraft Java 26.3 in your browser. Pick a vibe and jump in.</p>
+    <div class="dgrid">
+    <div class="dcard c1"><div class="art" style="background-image:url('/img/hero.jpg?v=3')"><span class="chip">OVERWORLD</span></div><div class="body"><h3>Survive the wild</h3><div class="tags">Sandbox survival, adventure<br>Single-player</div><button class="go" type="button" data-play>PLAY NOW &#8250;</button></div></div>
+    <div class="dcard c2"><div class="art" style="background-image:url('/img/sunset.jpg?v=3')"><span class="chip">SHADERS</span></div><div class="body"><h3>Golden-hour villages</h3><div class="tags">Shader packs, villages, sunsets</div><button class="go" type="button" data-play>PLAY NOW &#8250;</button></div></div>
+    <div class="dcard c3"><div class="art" style="background-image:url('/img/night.jpg?v=3')"><span class="chip">NIGHT</span></div><div class="body"><h3>Survive the night</h3><div class="tags">Mobs, torches, caves</div><button class="go" type="button" data-play>PLAY NOW &#8250;</button></div></div>
+    <div class="dad" aria-label="Advertisement"><p class="lbl">ADVERTISEMENT</p><div data-ad="grid"></div></div>
+    <div class="dcard c4"><div class="art" style="background-image:url('/img/village.jpg?v=3')"><span class="chip">BUILD</span></div><div class="body"><h3>Build anything</h3><div class="tags">Creative mode, unlimited blocks</div><button class="go" type="button" data-play>PLAY NOW &#8250;</button></div></div>
+    <div class="dcard c5"><div class="art" style="background-image:url('/img/title.jpg?v=3')"><span class="chip">JAVA 26.3</span></div><div class="body"><h3>The real title screen</h3><div class="tags">Singleplayer, Create World, Options</div><button class="go" type="button" data-play>PLAY NOW &#8250;</button></div></div>
+    <div class="dcard c1"><div class="art" style="background-image:url('/img/debug.jpg?v=3')"><span class="chip">F3 STATS</span></div><div class="body"><h3>Watch it run</h3><div class="tags">Real Java engine, WebAssembly + WebGPU</div><button class="go" type="button" data-play>PLAY NOW &#8250;</button></div></div>
+    </div>
+  </section>
+  <section class="help" aria-label="Getting started">
+    <div class="help-card"><img src="/assets/java/26.3/blocks/grass_block_side.png" alt=""><div><h3>New here? Start in 30 seconds.</h3><p>No install and no account. Press Play, wait for the world to load, and you're in. The guide covers touch controls, saving worlds and the fastest settings for your device.</p><a class="out" href="/guide.html">OPEN THE GUIDE &#8250;</a></div></div>
+  </section>
   <div class="feed"><div class="feedin">
     <section class="feed-intro" id="showcase">
       <div class="feed-intro-copy">
@@ -1306,5 +1354,16 @@ Prioritize strong single-core performance over a high advertised core count. Min
 })();
 </script>
 
+<script>
+/* "PLAY NOW" on the Discover cards starts the game like the main PLAY button. */
+document.querySelectorAll('[data-play]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var p = document.getElementById('play');
+    if (!p) return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    p.click();
+  });
+});
+</script>
 </body>
 </html>
