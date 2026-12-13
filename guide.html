@@ -2,7 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5025566183652379" crossorigin="anonymous"></script>
+<script>
+/* AdSense loads only for real visitors. Automated browsers (test runners, headless
+   recorders) and the site owner's own devices never request ads: those impressions
+   count as invalid traffic. Owner mode: open any page once with ?owner=1 on each of
+   your devices (?owner=0 turns it off); add ?adtest=on to see Google test ads. */
+(function () {
+  var q = location.search, owner = false;
+  try {
+    if (/[?&]owner=1\b/.test(q)) localStorage.setItem('mw_owner', '1');
+    if (/[?&]owner=0\b/.test(q)) localStorage.removeItem('mw_owner');
+    owner = localStorage.getItem('mw_owner') === '1';
+  } catch (e) {}
+  var ua = navigator.userAgent || '';
+  var bot = navigator.webdriver || /HeadlessChrome|Lighthouse|PageSpeed|Googlebot|bingbot|crawler|spider|puppeteer|playwright/i.test(ua);
+  window.__mwAdTest = /[?&]adtest=on\b/.test(q);
+  if (bot || (owner && !window.__mwAdTest)) { window.__mwNoAds = true; return; }
+  var s = document.createElement('script');
+  s.async = true;
+  s.crossOrigin = 'anonymous';
+  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5025566183652379';
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Minecraft Web Guide – controls, worlds and gameplay</title>
 <meta name="description" content="Controls, worlds, and saves for the Minecraft Web browser game, plus where to find the separate Paper server hosting guides.">

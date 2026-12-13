@@ -23,6 +23,7 @@ window.SITE_AD_LAYOUTS = {
   var FORMAT = { top: 'auto', side: 'rectangle', wide: 'auto', infeed: 'horizontal', page: 'auto', wait: 'rectangle', hud: 'horizontal' };
 
   function fill(el, slot) {
+    if (window.__mwNoAds) return;   // automated browser or the owner's own device
     if (!slot || el.getAttribute('data-ad-done')) return;
     el.setAttribute('data-ad-done', '1');
     var key = el.getAttribute('data-ad') || '';
@@ -31,6 +32,7 @@ window.SITE_AD_LAYOUTS = {
     ins.style.display = 'block';
     ins.setAttribute('data-ad-client', CLIENT);
     ins.setAttribute('data-ad-slot', slot);
+    if (window.__mwAdTest) ins.setAttribute('data-adtest', 'on');
     var layout = (window.SITE_AD_LAYOUTS || {})[slot];
     if (layout) {
       ins.setAttribute('data-ad-format', 'fluid');
