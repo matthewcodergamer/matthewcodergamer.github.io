@@ -9,6 +9,7 @@ window.SITE_AD_SLOTS = {
   side:   '',             // the 180 px sidebar is too narrow for this unit
   wide:   '2048798319',   // content feed, after the gameplay showcase
   infeed: '2048798319',   // content feed, after the guide cards
+  rail:   '2048798319',   // wide desktop: sticky rail beside the launcher (hidden below 1380 px)
   page:   '2048798319',   // guide and article pages, and between long article sections
   wait:   '',             // no ad gate: Play launches directly
   hud:    ''              // no ad inside the game HUD

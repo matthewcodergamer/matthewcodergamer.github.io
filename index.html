@@ -293,6 +293,41 @@ body.game-on #game-frame{opacity:1;pointer-events:auto;z-index:10002}
   .feed-section-title{margin-top:24px}
 }
 
+/* ---- minecraft.net-style footer: social row, link columns, block strip ---- */
+.mcf{background:#121212;color:#d0d0d0;margin:0;padding:0;text-align:left}
+.mcf-social{background:#000;display:flex;justify-content:center;gap:22px;padding:22px 16px}
+.mcf-social a{width:54px;height:54px;border-radius:50%;background:#2b2b2b;display:grid;place-items:center;transition:background .15s}
+.mcf-social a:hover{background:#3a3a3a}
+.mcf-social svg{width:26px;height:26px;fill:#fff}
+.mcf-social img{width:28px;height:28px}
+.mcf-cols{max-width:900px;margin:0 auto;padding:44px 22px 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.mcf-cols h4{margin:0 0 12px;font:400 22px/1.15 'Minecraft Seven',system-ui,sans-serif;color:#fff;letter-spacing:.04em}
+.mcf-cols a{display:block;color:#9fdc6b;text-decoration:none;font-size:15px;line-height:1.35;margin:0 0 11px}
+.mcf-cols a:hover{text-decoration:underline;color:#b8f08a}
+.mcf-blocks{height:64px;margin:26px auto 0;max-width:520px;position:relative;
+  background:url('/assets/java/26.3/blocks/grass_block_side.png') left bottom/32px 32px repeat-x;image-rendering:pixelated}
+.mcf-blocks:before{content:'';position:absolute;left:0;right:0;bottom:32px;height:32px;
+  background:url('/assets/java/26.3/blocks/grass_block_side.png') center bottom/32px 32px repeat-x;
+  width:192px;margin:0 auto;image-rendering:pixelated}
+.mcf-blocks img{position:absolute;bottom:64px;width:32px;height:32px;image-rendering:pixelated}
+.mcf-legal{max-width:900px;margin:0 auto;padding:22px 22px 44px;font-size:12px;line-height:1.6;color:#9a9a9a;text-align:center}
+.mcf-legal a{color:#d0d0d0}
+.info a{color:#9fdc6b}
+.info h2{border-bottom:3px solid #3c8527;padding-bottom:8px}
+.ad-foot{max-width:970px;margin:18px auto 0}
+@media(max-width:700px){
+  .mcf-cols{grid-template-columns:repeat(2,minmax(0,1fr));padding:32px 18px 4px;gap:18px 20px}
+  .mcf-cols h4{font-size:20px}.mcf-cols a{font-size:15px}
+  .mcf-social{gap:14px;flex-wrap:wrap}.mcf-social a{width:50px;height:50px}
+}
+/* ---- wide desktop: an ad rail beside the launcher (in-feed unit, 300 px) ---- */
+.rail{display:none}
+@media(min-width:1380px){
+  .rail{display:block;flex:none;width:320px;padding:16px 10px;background:var(--bg);border-left:2px solid #000}
+  .rail-in{position:sticky;top:16px}
+  .rail-lbl{display:none;font-size:10px;letter-spacing:.16em;color:#777;margin:0 0 6px;text-align:center}
+  .rail-in:has(ins[data-ad-status="filled"]) .rail-lbl{display:block}
+}
 </style>
 <script>if(/[?&](play|from)=/.test(location.search))document.documentElement.classList.add('fromGame')</script>
 <script>try{localStorage.setItem('mw_site_visit',String(Date.now()))}catch(e){}</script>
@@ -544,8 +579,27 @@ A VPS is generally more flexible if you want Paper plugins, control over Java an
 <p><strong>How much CPU does a Minecraft server need?</strong><br>
 Prioritize strong single-core performance over a high advertised core count. Minecraft’s main server tick work is sensitive to the speed of one core, although additional cores can help with other tasks and services. Look for a recent CPU with good sustained performance, not just a large number of vCPUs.</p>
   </div>
-  <footer><p><a href="/guides/">Server guides</a> · <a href="/guide.html">Game guide</a> · <a href="/about.html">About</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a> · <a href="https://github.com/matthewcodergamer/MinecraftWeb">Source on GitHub</a></p><p>Minecraft Web is an unofficial fan project. It is not affiliated with, endorsed by or associated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios. Server guides name hosting companies for identification only. They are not affiliate links.</p></footer>
+  <div class="ad-foot" data-ad="page" aria-label="Advertisement"></div>
+  <footer class="mcf" id="site-footer">
+    <div class="mcf-social">
+      <a href="https://github.com/matthewcodergamer/MinecraftWeb" aria-label="Minecraft Web on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://buymeacoffee.com/gamerstripd" aria-label="Buy Me a Coffee"><img src="/bmc.svg" alt=""></a>
+    </div>
+    <div class="mcf-cols">
+      <nav aria-label="Play"><h4>Play</h4><a href="/">Play in your browser</a><a href="/guide.html">Game guide</a><a href="/guide.html#install">Install the app</a><a href="/guide.html#about">What&#8217;s new</a></nav>
+      <nav aria-label="Server guides"><h4>Guides</h4><a href="/guides/">All server guides</a><a href="/guides/paper-minecraft-server-2026.html">Paper server 2026</a><a href="/guides/paper-ram-view-distance.html">RAM &amp; view distance</a><a href="/guides/paper-vs-realms-vs-vps.html">Paper vs Realms vs VPS</a></nav>
+      <nav aria-label="Community"><h4>Community</h4><a href="https://github.com/matthewcodergamer/MinecraftWeb">Source on GitHub</a><a href="https://buymeacoffee.com/gamerstripd">Buy Me a Coffee</a><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial policy</a></nav>
+      <nav aria-label="Support"><h4>Support</h4><a href="/guide.html">Help &amp; controls</a><a href="/contact.html">Contact us</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
+    </div>
+    <div class="mcf-blocks" aria-hidden="true">
+      <img src="/assets/java/26.3/items/diamond_sword.png" alt="" style="left:calc(50% - 72px)">
+      <img src="/assets/java/26.3/items/ender_eye.png" alt="" style="left:calc(50% - 16px)">
+      <img src="/assets/java/26.3/items/written_book.png" alt="" style="left:calc(50% + 40px)">
+    </div>
+    <div class="mcf-legal"><p>Minecraft Web is an unofficial fan project. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang Studios. Server guides name hosting companies for identification only. They are not affiliate links.</p><p>&#169; 2026 Minecraft Web &#183; <a href="/privacy.html">Privacy</a> &#183; <a href="/terms.html">Terms</a></p></div>
+  </footer>
 </main>
+<div class="rail" aria-label="Advertisement"><div class="rail-in"><p class="rail-lbl">ADVERTISEMENT</p><div data-ad="rail"></div></div></div>
 </div>
 
 
