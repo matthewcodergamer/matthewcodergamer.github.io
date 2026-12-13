@@ -4,32 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CleanCheck — Is My IP Clean?</title>
-<meta name="description" content="Check if your IP is clean, whether your VPN leaks, and whether your device time and language match your IP location.">
+<meta name="description" content="Check if your IP is clean and your iPhone's time and language match it — with one-tap fixes.">
 <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="CleanCheck">
+<meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l8 3v6.2c0 5-3.4 8.6-8 9.8-4.6-1.2-8-4.8-8-9.8V5.5z' fill='%2334C759'/%3E%3Cpath d='M8.3 12.2l2.6 2.6 4.9-5.4' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://matthewcodergamer.github.io/cleancheck/">
 <link rel="preconnect" href="https://flagcdn.com">
 <style>
 :root{color-scheme:light dark;
---bg:#F2F2F7;--card:#fff;--label:#000;--sec:rgba(60,60,67,.6);--ter:rgba(60,60,67,.3);--sep:rgba(60,60,67,.2);--fill:rgba(120,120,128,.12);--press:#E5E5EA;--bar:rgba(242,242,247,.8);
+--bg:#F2F2F7;--card:#fff;--label:#000;--sec:rgba(60,60,67,.6);--ter:rgba(60,60,67,.3);--sep:rgba(60,60,67,.2);--fill:rgba(120,120,128,.12);--press:#E5E5EA;--bar:rgba(242,242,247,.82);--sheet:#fff;
 --blue:#007AFF;--green:#34C759;--orange:#FF9500;--red:#FF3B30;--indigo:#5856D6;--teal:#30B0C7;--gray:#8E8E93;--purple:#AF52DE;--brown:#A2845E}
 @media(prefers-color-scheme:dark){:root{
---bg:#000;--card:#1C1C1E;--label:#fff;--sec:rgba(235,235,245,.6);--ter:rgba(235,235,245,.3);--sep:rgba(84,84,88,.6);--fill:rgba(120,120,128,.24);--press:#2C2C2E;--bar:rgba(18,18,18,.78);
+--bg:#000;--card:#1C1C1E;--label:#fff;--sec:rgba(235,235,245,.6);--ter:rgba(235,235,245,.3);--sep:rgba(84,84,88,.6);--fill:rgba(120,120,128,.24);--press:#2C2C2E;--bar:rgba(18,18,18,.8);--sheet:#1C1C1E;
 --blue:#0A84FF;--green:#30D158;--orange:#FF9F0A;--red:#FF453A;--indigo:#5E5CE6;--teal:#40C8E0;--gray:#98989D;--purple:#BF5AF2;--brown:#AC8E68}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--label);font:17px/1.29 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:-.41px;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+b{font-weight:600}
 [hidden]{display:none!important}
 
 /* nav bar */
 .bar{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top);transition:background .25s,box-shadow .25s}
 .bar.on{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 .5px 0 var(--sep)}
-.bar .in{position:relative;max-width:680px;margin:0 auto;height:44px;display:flex;align-items:center;justify-content:center}
+.bar .in{position:relative;max-width:640px;margin:0 auto;height:44px;display:flex;align-items:center;justify-content:center}
 .bar .t{font-weight:600;opacity:0;transition:opacity .2s}
 .bar.on .t{opacity:1}
 .navbtn{position:absolute;right:12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--blue);background:var(--fill)}
@@ -37,30 +40,57 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .navbtn.spin svg{animation:rot .9s linear infinite}
 .navbtn:active{opacity:.5}
 
-.wrap{max-width:680px;margin:0 auto;padding:calc(44px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
-.lt{font-size:34px;line-height:41px;font-weight:700;letter-spacing:.37px;margin:6px 4px 2px}
-.ls{color:var(--sec);font-size:15px;letter-spacing:-.24px;margin:0 4px 18px}
+.wrap{max-width:640px;margin:0 auto;padding:calc(44px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}
+.lt{font-size:34px;line-height:41px;font-weight:700;letter-spacing:.37px;margin:4px 4px 12px}
 
-/* hero */
-.hero{background:var(--card);border-radius:22px;padding:28px 20px 22px;text-align:center}
-.ring{position:relative;width:132px;height:132px;margin:0 auto}
+/* status */
+.hero{background:var(--card);border-radius:20px;padding:16px;display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:78px;height:78px;flex:0 0 78px}
 .ring svg.r{width:100%;height:100%;transform:rotate(-90deg)}
-.ring .trk{fill:none;stroke:var(--fill);stroke-width:11}
-.ring .prg{fill:none;stroke-width:11;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.ring .trk{fill:none;stroke:var(--fill);stroke-width:9}
+.ring .prg{fill:none;stroke-width:9;stroke-linecap:round;stroke-dasharray:301.6;stroke-dashoffset:301.6;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
 .glyph{position:absolute;inset:0;display:grid;place-items:center}
-.glyph svg.shield{width:60px;height:60px;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
-.ht{font-size:28px;line-height:34px;font-weight:700;letter-spacing:.36px;margin-top:16px}
-.hs{color:var(--sec);font-size:15px;letter-spacing:-.24px;margin-top:4px;line-height:20px}
-.ippill{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--fill);border-radius:999px;padding:6px 14px 6px 7px;font-size:15px;font-weight:600;letter-spacing:-.24px;max-width:100%}
+.glyph svg.shield{width:38px;height:38px;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.hx{min-width:0;flex:1}
+.ht{font-size:22px;line-height:28px;font-weight:700;letter-spacing:.35px}
+.hs{color:var(--sec);font-size:15px;letter-spacing:-.24px;line-height:20px;margin-top:1px}
+.ippill{display:inline-flex;align-items:center;gap:7px;margin-top:9px;background:var(--fill);border-radius:999px;padding:4px 11px 4px 4px;font-size:14px;font-weight:600;letter-spacing:-.15px;max-width:100%}
 .ippill:active{opacity:.6}
-.ippill .fl{width:24px;height:24px;border-radius:50%;overflow:hidden;flex:0 0 24px;display:grid;place-items:center;font-size:16px;background:var(--fill)}
+.ippill .fl{width:22px;height:22px;border-radius:50%;overflow:hidden;flex:0 0 22px;display:grid;place-items:center;font-size:15px;background:var(--fill)}
 .ippill .fl img{width:100%;height:100%;object-fit:cover}
 .ippill .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ippill .tg{font-size:12px;font-weight:700;letter-spacing:0;padding:2px 7px;border-radius:6px;color:#fff}
-.score{color:var(--sec);font-size:13px;letter-spacing:-.08px;margin-top:12px}
+.ippill .tg{font-size:11px;font-weight:700;letter-spacing:0;padding:2px 6px;border-radius:5px;color:#fff}
+
+/* fix cards */
+.fix{background:var(--card);border-radius:20px;margin-top:12px;overflow:hidden}
+.fix>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.fix>summary::-webkit-details-marker{display:none}
+.fix>summary:active{background:var(--press)}
+.fix .ico{margin:0}
+.fix .ft{flex:1;min-width:0}
+.fix .ft b{display:block;font-size:17px;line-height:22px}
+.fix .ft span{display:block;font-size:13px;letter-spacing:-.08px;color:var(--sec);line-height:18px}
+.fix[open] .ft span{display:none}
+.fix .fb{padding:0 16px 18px;animation:fi .25s both}
+.why{font-size:15px;letter-spacing:-.24px;color:var(--sec);line-height:20px;margin:0 0 14px}
+.why b{color:var(--label)}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:14px;background:var(--blue);color:#fff;font-weight:600;font-size:17px;padding:0 16px;text-align:center}
+.cta:active{opacity:.75}
+.cta svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:0 0 20px}
+.cta.gray{background:var(--fill);color:var(--blue)}
+.steps{counter-reset:s;margin:16px 0 0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:11px;align-items:flex-start;font-size:15px;letter-spacing:-.24px;line-height:20px;margin:0 0 11px}
+.steps li:before{content:counter(s);flex:0 0 22px;height:22px;margin-top:-1px;border-radius:50%;background:var(--fill);color:var(--label);font-size:13px;font-weight:700;letter-spacing:0;display:grid;place-items:center}
+.steps li.auto:before{content:"↺";color:var(--green);background:color-mix(in srgb,var(--green) 16%,transparent)}
+.kbd{display:inline-block;padding:0 7px;border-radius:6px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font-weight:600}
+.alt{margin:4px 0 0;font-size:13px;letter-spacing:-.08px;color:var(--sec);line-height:18px;text-align:center}
+.allgood{background:var(--card);border-radius:20px;margin-top:12px;padding:16px;display:flex;gap:12px;align-items:center}
+.allgood .ico{margin:0}
+.allgood b{display:block}
+.allgood span{display:block;font-size:13px;color:var(--sec);letter-spacing:-.08px;line-height:18px}
 
 /* grouped lists */
-.sec{margin-top:30px}
+.sec{margin-top:28px}
 .sh{font-size:13px;letter-spacing:-.08px;text-transform:uppercase;color:var(--sec);padding:0 16px 7px}
 .sf{font-size:13px;letter-spacing:-.08px;color:var(--sec);padding:7px 16px 0;line-height:18px}
 .list{background:var(--card);border-radius:12px;overflow:hidden}
@@ -73,7 +103,8 @@ summary.row:active,.row.tap:active{background:var(--press)}
 .ico.flag{background:var(--fill);box-shadow:inset 0 0 0 .5px var(--sep)}
 .ico.flag img{width:100%;height:100%;object-fit:cover}
 .body{flex:1;display:flex;align-items:center;gap:10px;padding:11px 16px 11px 0;min-width:0}
-.list>*+* .body{box-shadow:inset 0 .5px 0 var(--sep)}
+.list>*+* .body,.list>*+*.row>.body,.row.sub>.body{box-shadow:inset 0 .5px 0 var(--sep)}
+.list>details:first-child>summary>.body{box-shadow:none}
 .rc{flex:1;min-width:0}
 .rt{line-height:22px}
 .rs{font-size:13px;letter-spacing:-.08px;color:var(--sec);line-height:18px;margin-top:1px}
@@ -82,38 +113,38 @@ summary.row:active,.row.tap:active{background:var(--press)}
 .tail{flex:0 0 auto;display:flex;align-items:center;gap:7px;color:var(--sec);margin-left:auto;font-size:15px;letter-spacing:-.24px;text-align:right;max-width:60%}
 .chev{width:8px;height:14px;stroke:var(--ter);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:0 0 8px;transition:transform .25s}
 details[open]>summary .chev{transform:rotate(90deg)}
-details[open]>summary .rs.hideopen{display:none}
-.st{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap;font-size:15px;letter-spacing:-.24px}
 .st svg{width:19px;height:19px;flex:0 0 19px}
 .st.ok{color:var(--green)}.st.warn{color:var(--orange)}.st.bad{color:var(--red)}.st.na{color:var(--ter);font-weight:500}
-.kv .v{color:var(--sec);text-align:right;word-break:break-word;max-width:64%;flex:0 1 auto;margin-left:auto;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .kv .k{flex:0 0 auto}
+.kv .v{color:var(--sec);text-align:right;word-break:break-word;max-width:64%;flex:0 1 auto;margin-left:auto;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .act .body{color:var(--blue)}
 .act .body svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.exp{padding:2px 16px 16px 60px;font-size:15px;letter-spacing:-.24px;line-height:20px;color:var(--sec);animation:fi .25s both}
-.exp p{margin:0 0 10px}
-.fixbox{background:var(--fill);border-radius:12px;padding:11px 13px;color:var(--label)}
-.fixbox b{display:block;font-size:13px;letter-spacing:-.08px;text-transform:uppercase;color:var(--sec);font-weight:600;margin-bottom:3px}
-.lnk{color:var(--blue);font-weight:600;margin-top:8px;display:inline-flex;align-items:center;gap:4px}
-.lnk:active{opacity:.5}
-.exp ol{margin:0;padding-left:20px;color:var(--label)}
-.exp li{margin:7px 0;padding-left:2px}
-.badge{font-size:12px;font-weight:600;letter-spacing:0;color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent);padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:1px}
 .shim{display:inline-block;height:12px;border-radius:6px;background:var(--fill);animation:pulse 1.2s ease-in-out infinite}
 .foot{color:var(--sec);font-size:13px;letter-spacing:-.08px;text-align:center;line-height:18px;margin:26px 16px 0}
 
-/* HUD */
-.hud{position:fixed;left:50%;top:50%;z-index:30;width:156px;height:156px;margin:-78px 0 0 -78px;border-radius:22px;background:var(--bar);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:17px;opacity:0;transform:scale(.88);transition:opacity .2s,transform .25s;pointer-events:none;box-shadow:0 10px 40px rgba(0,0,0,.15)}
-.hud svg{width:52px;height:52px;stroke:var(--label);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.hud.show{opacity:1;transform:none}
+/* sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;margin:0 auto;background:var(--sheet);border-radius:14px 14px 0 0;padding:8px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.25,1),visibility 0s .35s}
+.sheet.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--ter);margin:0 auto 14px}
+.sheet h5{margin:0 0 4px;font-size:20px;font-weight:700;letter-spacing:.38px}
+.sheet p{margin:0;color:var(--sec);font-size:15px;letter-spacing:-.24px;line-height:20px}
+.sheet .cta{margin-top:6px}
 
-.spinner{width:34px;height:34px;animation:rot .9s steps(8) infinite}
+/* HUD */
+.hud{position:fixed;left:50%;top:44%;z-index:50;min-width:156px;max-width:260px;padding:22px 18px;transform:translate(-50%,-50%) scale(.88);border-radius:22px;background:var(--bar);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px;text-align:center;opacity:0;transition:opacity .2s,transform .25s;pointer-events:none;box-shadow:0 10px 40px rgba(0,0,0,.15)}
+.hud svg{width:46px;height:46px;stroke:var(--label);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hud small{display:block;font-weight:500;font-size:13px;color:var(--sec);margin-top:2px}
+.hud.show{opacity:1;transform:translate(-50%,-50%)}
+
+.spinner{width:26px;height:26px;animation:rot .9s steps(8) infinite}
 .fade{animation:fi .4s both}
 @keyframes rot{to{transform:rotate(360deg)}}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}}
 @keyframes pulse{50%{opacity:.45}}
-@media(min-width:700px){.wrap{padding-left:0;padding-right:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -124,74 +155,65 @@ details[open]>summary .rs.hideopen{display:none}
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.8 3 3 5.5 6 7M11 5c-.8 3.5-3.3 6.5-7 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></symbol>
   <symbol id="i-leak" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
-  <symbol id="i-device" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="10" rx="2"/><rect x="15" y="9" width="6" height="11" rx="1.5"/><path d="M7 18h5"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
   <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5z"/><path d="M8.5 11h.01M12 15h.01M15.5 14.5h.01M9 16h.01"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
-  <symbol id="i-robot" viewBox="0 0 24 24"><path d="M6 11h12v7a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 18z"/><path d="M6 11a6 6 0 0 1 12 0"/><path d="M8.5 4.5l1.2 1.8M15.5 4.5l-1.2 1.8M10 8.5h.01M14 8.5h.01"/></symbol>
-  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 19h19"/></symbol>
-  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 6l7-1v6.5H4zM13 4.7l7-1v7.8h-7zM4 13.5h7V20l-7-1zM13 13.5h7v7.8l-7-1z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/><circle cx="12" cy="12" r="6.6"/></symbol>
   <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
 </svg>
 
-<nav class="bar" id="bar"><div class="in"><div class="t">CleanCheck</div><button class="navbtn" id="navRun" aria-label="Run again"><svg><use href="#i-redo"/></svg></button></div></nav>
+<nav class="bar" id="bar"><div class="in"><div class="t">CleanCheck</div><button class="navbtn" id="navRun" aria-label="Check again"><svg><use href="#i-redo"/></svg></button></div></nav>
 
 <main class="wrap">
   <h1 class="lt" id="lt">CleanCheck</h1>
-  <p class="ls">See if your IP is clean and your device matches it.</p>
 
   <section class="hero">
     <div class="ring">
-      <svg class="r" viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="prg" id="arc" cx="60" cy="60" r="52"/></svg>
+      <svg class="r" viewBox="0 0 110 110"><circle class="trk" cx="55" cy="55" r="48"/><circle class="prg" id="arc" cx="55" cy="55" r="48"/></svg>
       <div class="glyph" id="glyph"></div>
     </div>
-    <div class="ht" id="hTitle">Checking…</div>
-    <div class="hs" id="hSub">This takes a few seconds.</div>
-    <button class="ippill" id="ipPill" hidden aria-label="Copy IP address"></button>
-    <div class="score" id="hScore"></div>
+    <div class="hx">
+      <div class="ht" id="hTitle">Checking…</div>
+      <div class="hs" id="hSub">One moment.</div>
+      <button class="ippill" id="ipPill" hidden aria-label="Copy IP address"></button>
+    </div>
   </section>
+
+  <div id="fixes"></div>
 
   <section class="sec">
     <div class="sh">Does everything match?</div>
     <div class="list" id="matchList"></div>
-    <div class="sf">Websites compare these three. When they all point to the same place, you look like a normal visitor.</div>
   </section>
 
-  <section class="sec fade" id="secIssues" hidden>
-    <div class="sh" id="issuesHead">To fix</div>
-    <div class="list" id="issues"></div>
+  <section class="sec fade" id="secNotes" hidden>
+    <div class="sh">About your IP</div>
+    <div class="list" id="notes"></div>
+    <div class="sf">These come from the VPN server itself, not your phone, so Settings can’t change them.</div>
   </section>
 
-  <section class="sec fade" id="secPassed" hidden>
-    <div class="sh">Passed</div>
-    <div class="list" id="passed"></div>
-  </section>
-
-  <section class="sec fade" id="secDetails" hidden>
-    <div class="sh">Connection details</div>
-    <div class="list" id="details"></div>
-    <div class="sf">Tap the IP address to copy it.</div>
-  </section>
-
-  <section class="sec">
-    <div class="sh">How to fix a mismatch</div>
-    <div class="list" id="guides"></div>
+  <section class="sec fade" id="secMore" hidden>
+    <div class="list" id="more"></div>
   </section>
 
   <section class="sec">
     <div class="list">
-      <button class="row tap act" id="runBtn"><div class="body"><svg><use href="#i-redo"/></svg><div class="rc">Run Again</div></div></button>
+      <button class="row tap act" id="runBtn"><div class="body"><svg><use href="#i-redo"/></svg><div class="rc">Check Again</div></div></button>
       <button class="row tap act" id="copyBtn"><div class="body"><svg><use href="#i-copy"/></svg><div class="rc">Copy Report</div></div></button>
     </div>
+    <div class="sf">Tip: tap Share → <b>Add to Home Screen</b> to open CleanCheck like an app.</div>
   </section>
 
-  <p class="foot">Runs entirely in your browser. Nothing is stored.<br>IP info from ipapi.is · Flags from flagcdn.com<br>DNS leaks need a server-side test and aren't checked here.</p>
+  <p class="foot">Runs entirely in your browser. Nothing is stored.<br>IP info from ipapi.is · Flags from flagcdn.com</p>
 </main>
-<div class="hud" id="hud"><svg><use href="#i-check"/></svg><span id="hudT">Copied</span></div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><h5 id="shT"></h5><p id="shP"></p><ol class="steps" id="shSteps"></ol><button class="cta gray" id="shClose">Done</button></div>
+<div class="hud" id="hud"><svg><use href="#i-check"/></svg><div><span id="hudT">Copied</span><small id="hudS"></small></div></div>
 
 <script>
 (()=>{
@@ -200,7 +222,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const use=n=>`<svg><use href="#i-${n}"/></svg>`;
 const CHEV='<svg class="chev" viewBox="0 0 8 14"><path d="M1.5 1.5L6.5 7l-5 5.5"/></svg>';
-const TYPE={shield:'green',globe:'blue',clock:'indigo',lang:'orange',leak:'teal',device:'gray',server:'purple',lock:'blue',cookie:'brown',star:'blue',phone:'gray',robot:'green',laptop:'gray',windows:'blue'};
+const TYPE={shield:'green',globe:'blue',clock:'indigo',lang:'orange',leak:'teal',device:'gray',server:'purple',lock:'blue',cookie:'brown',list:'gray'};
 const sq=(ic,color)=>`<div class="ico" style="background:var(--${color||TYPE[ic]||'gray'})">${use(ic)}</div>`;
 const ST={
   ok:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.5" fill="currentColor"/><path d="M6 10.4l2.7 2.7L14.2 7.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -225,21 +247,20 @@ PT:['pt'],BR:['pt'],IT:['it'],PL:['pl'],RU:['ru'],UA:['uk','ru'],TR:['tr'],SE:['
 JP:['ja'],KR:['ko'],CN:['zh'],TW:['zh'],HK:['zh','en'],SG:['en','zh','ms'],IN:['en','hi'],ID:['id'],TH:['th'],VN:['vi'],PH:['en','fil','tl'],MY:['ms','en'],
 IL:['he'],AE:['ar','en'],SA:['ar'],EG:['ar'],ZA:['en','af'],NG:['en'],KE:['en','sw'],DO:['es'],PR:['es','en'],HT:['fr','ht']};
 
-const GUIDES=[
-  {id:'vpn',ic:'star',title:'Use a VPN server in your country',sub:'Easiest fix — nothing else to change',steps:['In your VPN app, pick a server in the country you are actually in, or the nearest one.','Come back here and tap Run Again. Time and language should now match.']},
-  {id:'ios',os:'iOS',ic:'phone',title:'iPhone & iPad',sub:'Change the time zone',steps:['Open <b>Settings → General → Date &amp; Time</b>.','Turn off <b>Set Automatically</b>.','Tap <b>Time Zone</b> and choose a city in the VPN server’s time zone.','Fully close the browser, reopen it, then tap Run Again.','Turn Set Automatically back on when you disconnect the VPN.']},
-  {id:'android',os:'Android',ic:'robot',title:'Android',sub:'Change the time zone',steps:['Open <b>Settings → System → Date &amp; time</b>.','Turn off <b>Set time zone automatically</b>.','Choose the VPN server’s time zone.','Force-close Chrome, reopen it, then tap Run Again.']},
-  {id:'mac',os:'macOS',ic:'laptop',title:'Mac',sub:'Change the time zone',steps:['Open <b>System Settings → General → Date &amp; Time</b>.','Turn off <b>Set time zone automatically using your current location</b>.','Pick the closest city to the VPN server.','Quit Chrome with <b>⌘Q</b>, reopen it, then tap Run Again.']},
-  {id:'win',os:'Windows',ic:'windows',title:'Windows',sub:'Change the time zone',steps:['Open <b>Settings → Time &amp; language → Date &amp; time</b>.','Turn off <b>Set time zone automatically</b> and choose the server’s zone.','Restart Chrome, then tap Run Again.']},
-  {id:'webrtc',ic:'leak',title:'Stop a WebRTC leak',sub:'Hide your real IP behind the VPN',steps:['Turn on <b>WebRTC</b> or <b>leak protection</b> in your VPN app if it has it.','Or install a WebRTC-control extension from the Chrome Web Store and set it to <b>disable non-proxied UDP</b>.','Tap Run Again.']},
-  {id:'lang',ic:'lang',title:'Fix a language mismatch',sub:'Match the server’s country',steps:['In Chrome open <b>Settings → Languages</b>.','Move a language used in the VPN server’s country to the top — e.g. English (United States) for a US server.','Restart Chrome, then tap Run Again.']}
-];
+/* iOS Settings links. iOS 17 and older jump to the exact page; iOS 18+ opens Settings at the top, so the steps are always shown. */
+const SET={
+  datetime:'App-prefs:root=General&path=DATE_AND_TIME',
+  langRegion:'App-prefs:root=General&path=INTERNATIONAL',
+  chrome:'App-prefs:com.google.chrome.ios',
+  safari:'App-prefs:com.apple.mobilesafari'
+};
 
 /* Flags: real image from flagcdn, emoji as fallback */
 const flagEmoji=cc=>/^[A-Z]{2}$/.test(cc)?String.fromCodePoint(...[...cc].map(c=>0x1F1E6+c.charCodeAt(0)-65)):'🌐';
 const flagImg=cc=>/^[A-Z]{2}$/.test(cc)?`<img src="https://flagcdn.com/${cc.toLowerCase()}.svg" alt="${cc}" onerror="this.replaceWith(document.createTextNode('${flagEmoji(cc)}'))">`:'🌐';
 const regionName=cc=>{try{return new Intl.DisplayNames(['en'],{type:'region'}).of(cc)}catch(e){return cc}};
 const langName=l=>{try{return new Intl.DisplayNames(['en'],{type:'language'}).of(l)}catch(e){return l}};
+const nativeName=code=>{try{const n=new Intl.DisplayNames([code],{type:'language'}).of(code);return n.charAt(0).toUpperCase()+n.slice(1)}catch(e){return code}};
 const tzCity=tz=>(tz||'').split('/').pop().replace(/_/g,' ');
 
 function tzOffsetMinutes(tz,date=new Date()){
@@ -323,46 +344,71 @@ function uaOS(ua){
   if(/Android/.test(ua))return'Android';
   if(/Windows/.test(ua))return'Windows';
   if(/CrOS/.test(ua))return'ChromeOS';
-  if(/Mac OS X|Macintosh/.test(ua)){return navigator.maxTouchPoints>1?'iOS':'macOS'}
+  if(/Mac OS X|Macintosh/.test(ua))return navigator.maxTouchPoints>1?'iOS':'macOS';
   if(/Linux/.test(ua))return'Linux';
   return'Unknown';
 }
-const deviceGuide=()=>(GUIDES.find(g=>g.os===uaOS(navigator.userAgent))||GUIDES[0]).id;
+const UA=navigator.userAgent;
+const OS=uaOS(UA);
+const IOS=OS==='iOS';
+const CHROME_IOS=/CriOS/.test(UA);
+const DEV=IOS?'iPhone':'device';
 
-function add(ic,status,title,detail,fix,weight=0,guide=''){results.push({ic,status,title,detail,fix,weight,guide})}
-
-/* ---------- rendering ---------- */
-function renderGuides(){
-  const mine=deviceGuide();
-  const list=[GUIDES[0],...GUIDES.filter(g=>g.id===mine&&g.id!=='vpn'),...GUIDES.slice(1).filter(g=>g.id!==mine)];
-  $('guides').innerHTML=list.map(g=>`<details id="g-${g.id}"><summary class="row">${sq(g.ic)}<div class="body"><div class="rc"><div class="rt">${esc(g.title)}${g.id===mine&&g.os?'<span class="badge">This device</span>':''}</div><div class="rs">${esc(g.sub)}</div></div><div class="tail">${CHEV}</div></div></summary><div class="exp"><ol>${g.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div></details>`).join('');
+/* Time-zone steps for each kind of device */
+function tzSteps(city){
+  const paste=`<span class="kbd">${esc(city)}</span>`;
+  if(IOS)return['Tap <b>General</b> → <b>Date &amp; Time</b>','Turn off <b>Set Automatically</b>',`Tap <b>Time Zone</b> and paste ${paste}`];
+  if(OS==='Android')return['Settings → <b>System</b> → <b>Date &amp; time</b>','Turn off <b>Set time zone automatically</b>',`Choose the zone for ${paste}`];
+  if(OS==='macOS')return['System Settings → <b>General</b> → <b>Date &amp; Time</b>','Turn off <b>Set time zone automatically</b>',`Pick the city closest to ${paste}`,'Quit the browser with <b>⌘Q</b> and reopen'];
+  if(OS==='Windows')return['Settings → <b>Time &amp; language</b> → <b>Date &amp; time</b>','Turn off <b>Set time zone automatically</b>',`Choose the zone for ${paste}`,'Restart the browser'];
+  return['Open your device’s Date &amp; Time settings','Turn off automatic time zone',`Choose the zone for ${paste}`];
 }
 
-function setLoading(){
+/* r = {ic,status,title,detail,short,whyHTML,weight,tag,group:'fix'|'note'|'ok',fix:{btn:{label,href,icon,copy,copyLabel,action},steps,alt}} */
+function add(r){results.push(Object.assign({weight:0,group:r.status==='pass'||r.status==='info'?'ok':'fix'},r))}
+
+/* ---------- rendering ---------- */
+function setLoading(again){
   $('glyph').innerHTML=SPIN;
-  $('arc').style.strokeDashoffset='326.7';
-  $('hTitle').textContent='Checking…';
-  $('hSub').textContent='This takes a few seconds.';
-  $('ipPill').hidden=true;$('hScore').textContent='';
+  $('arc').style.strokeDashoffset='301.6';
+  $('hTitle').textContent=again?'Checking again…':'Checking…';
+  $('hSub').textContent='One moment.';
+  $('ipPill').hidden=true;
+  $('fixes').innerHTML='';
   const ph=(ic,t)=>`<div class="row">${sq(ic)}<div class="body"><div class="rc"><div class="rt">${t}</div><div class="rs"><span class="shim" style="width:${90+Math.random()*60|0}px"></span></div></div></div></div>`;
-  $('matchList').innerHTML=ph('globe','IP Location')+ph('clock','Device Time')+ph('lang','Language');
-  ['secIssues','secPassed','secDetails'].forEach(id=>$(id).hidden=true);
+  $('matchList').innerHTML=ph('globe','IP Location')+ph('clock',`${IOS?'iPhone':'Device'} Time`)+ph('lang','Language');
+  ['secNotes','secMore'].forEach(id=>$(id).hidden=true);
   $('navRun').classList.add('spin');
 }
 
+function fixCard(r,i,open){
+  const f=r.fix||{};
+  const b=f.btn;
+  const btn=b?`<a class="cta" href="${esc(b.href||'#')}" data-fix="${i}">${use(b.icon||'gear')}${esc(b.label)}</a>`:'';
+  const steps=f.steps&&f.steps.length?f.steps.map(s=>`<li><span>${s}</span></li>`).join('')+(b&&b.action==='reload'?'':'<li class="auto"><span>Come back here — it checks again by itself</span></li>'):'';
+  return `<details class="fix fade"${open?' open':''} style="animation-delay:${i*.05}s"><summary>${sq(r.ic)}<div class="ft"><b>${esc(r.title)}</b><span>${esc(r.short||r.detail)}</span></div>${chip(r.status==='fail'?'bad':'warn',r.tag||'')}${CHEV}</summary><div class="fb"><p class="why">${r.whyHTML||esc(r.detail)}</p>${btn}${steps?`<ol class="steps">${steps}</ol>`:''}${f.alt?`<p class="alt">${f.alt}</p>`:''}</div></details>`;
+}
+
+let fixList=[];
 function renderAll(){
   const c=ctx;
-  /* hero */
-  const n=c.score;
-  const fails=results.filter(r=>r.status==='fail').length,warns=results.filter(r=>r.status==='warn').length,todo=fails+warns;
-  const hs=n>=85?['ok','green']:n>=60?['warn','orange']:['bad','red'];
-  $('glyph').innerHTML=shield(hs[0],hs[1]);
-  const arc=$('arc');arc.style.stroke=`var(--${hs[1]})`;
-  requestAnimationFrame(()=>arc.style.strokeDashoffset=String(326.7*(1-n/100)));
-  if(n>=85){$('hTitle').textContent='You’re Clean';$('hSub').textContent=warns?`Looks good. ${warns} small thing${warns>1?'s':''} to look at.`:'Your IP, time and language all match.'}
-  else if(n>=60){$('hTitle').textContent='Almost There';$('hSub').textContent=`${todo} thing${todo!==1?'s':''} to fix. Start with the first one below.`}
-  else{$('hTitle').textContent='Not Clean';$('hSub').textContent=`${fails} problem${fails!==1?'s':''} found. Fix the red ones first.`}
-  $('hScore').textContent=`Score ${n} of 100`;
+  fixList=results.filter(r=>r.group==='fix'&&(r.status==='fail'||r.status==='warn')).sort((a,b)=>(b.status==='fail')-(a.status==='fail')||b.weight-a.weight);
+  const notes=results.filter(r=>r.group==='note');
+  const oks=results.filter(r=>r.group==='ok');
+
+  /* status */
+  const worst=fixList.some(r=>r.status==='fail')?'bad':fixList.length?'warn':'ok';
+  const color={ok:'green',warn:'orange',bad:'red'}[worst];
+  $('glyph').innerHTML=shield(worst,color);
+  const arc=$('arc');arc.style.stroke=`var(--${color})`;
+  requestAnimationFrame(()=>arc.style.strokeDashoffset=String(301.6*(1-c.score/100)));
+  if(worst==='ok'){
+    $('hTitle').textContent=notes.length?'Everything Matches':'Perfect';
+    $('hSub').textContent=notes.length?`Your ${DEV} matches the IP. Score ${c.score} — only the VPN itself shows.`:`IP, time and language all line up. Score ${c.score}.`;
+  }else{
+    $('hTitle').textContent=fixList.length>1?`${fixList.length} Things to Fix`:'1 Thing to Fix';
+    $('hSub').textContent=`Score ${c.score}. Tap the blue button below.`;
+  }
   const ip=c.ip;
   if(ip){
     const f=ip.flags;
@@ -371,68 +417,70 @@ function renderAll(){
     $('ipPill').hidden=false;
   }
 
+  /* fixes, right under the status */
+  $('fixes').innerHTML=fixList.length?fixList.map((r,i)=>fixCard(r,i,i===0)).join(''):
+    `<div class="allgood fade">${sq('shield','green')}<div><b>Nothing to fix</b><span>Your ${DEV}’s time, language and browser all match your IP.</span></div></div>`;
+
   /* match */
-  const tzChip=c.tzState==='ok'?chip('ok','Match'):c.tzState==='warn'?chip('warn','Same hour'):c.tzState==='bad'?chip('bad',c.hoursOff):chip('na','Unknown');
+  const tzChip=c.tzState==='ok'?chip('ok','Match'):c.tzState==='warn'?chip('warn','Close'):c.tzState==='bad'?chip('bad',c.hoursOff):chip('na','Unknown');
   const lgChip=c.langState==='ok'?chip('ok','Match'):c.langState==='warn'?chip('warn','Unusual'):chip('na','—');
   $('matchList').innerHTML=
     `<div class="row fade">${ip?.cc?`<div class="ico flag">${flagImg(ip.cc)}</div>`:sq('globe')}<div class="body"><div class="rc"><div class="rt">IP Location</div><div class="rs clamp">${esc(ip?.cc?[ip.city,regionName(ip.cc)].filter(Boolean).join(', '):'Unknown')}</div></div><div class="tail">${esc(ip?.tz?localTime(ip.tz):'')}</div></div></div>`+
-    `<div class="row fade" style="animation-delay:.06s">${sq('clock')}<div class="body"><div class="rc"><div class="rt">Device Time</div><div class="rs clamp">${esc(tzCity(c.browserTZ))} · ${esc(localTime(c.browserTZ))}</div></div><div class="tail">${tzChip}</div></div></div>`+
+    `<div class="row fade" style="animation-delay:.06s">${sq('clock')}<div class="body"><div class="rc"><div class="rt">${IOS?'iPhone':'Device'} Time</div><div class="rs clamp">${esc(tzCity(c.browserTZ))} · ${esc(localTime(c.browserTZ))}</div></div><div class="tail">${tzChip}</div></div></div>`+
     `<div class="row fade" style="animation-delay:.12s">${c.fRegion?`<div class="ico flag">${flagImg(c.fRegion)}</div>`:sq('lang')}<div class="body"><div class="rc"><div class="rt">Language</div><div class="rs clamp">${esc(langName(c.first)||c.first)}</div></div><div class="tail">${lgChip}</div></div></div>`;
 
-  /* issues */
-  const order={fail:0,warn:1};
-  const issues=results.filter(r=>r.status==='fail'||r.status==='warn').sort((a,b)=>order[a.status]-order[b.status]);
-  $('issuesHead').textContent=`To fix · ${issues.length}`;
-  $('issues').innerHTML=issues.map((r,i)=>`<details${i===0?' open':''}><summary class="row">${sq(r.ic)}<div class="body"><div class="rc"><div class="rt">${esc(r.title)}</div><div class="rs clamp hideopen">${esc(r.detail)}</div></div><div class="tail">${chip(r.status==='fail'?'bad':'warn','')}${CHEV}</div></div></summary><div class="exp"><p>${esc(r.detail)}</p><div class="fixbox"><b>How to fix</b>${esc(r.fix)}${r.guide?`<br><button class="lnk" data-g="${r.guide}">Show steps ${CHEV}</button>`:''}</div></div></details>`).join('');
-  $('secIssues').hidden=!issues.length;
+  /* notes from the VPN */
+  $('notes').innerHTML=notes.map(r=>`<div class="row">${sq(r.ic)}<div class="body"><div class="rc"><div class="rt">${esc(r.title)}</div><div class="rs clamp clamp2">${esc(r.detail)}</div></div><div class="tail">${chip('warn','')}</div></div></div>`).join('');
+  $('secNotes').hidden=!notes.length;
 
-  /* passed */
-  const ok=results.filter(r=>r.status==='pass'||r.status==='info');
-  $('passed').innerHTML=ok.map(r=>`<div class="row">${sq(r.ic)}<div class="body"><div class="rc"><div class="rt">${esc(r.title)}</div><div class="rs clamp clamp2">${esc(r.detail)}</div></div><div class="tail">${r.status==='pass'?chip('ok',''):chip('na','')}</div></div></div>`).join('');
-  $('secPassed').hidden=!ok.length;
-
-  /* details */
+  /* passed + details, folded away */
   const rows=[
     ['IP Address',ip?.ip||'Unavailable',true],
     ['Provider',ip?.isp],
     ['Network',ip?.asn],
     ['Location',ip?[ip.city,ip.region,ip.country].filter(Boolean).join(', '):''],
     ['IP Time Zone',ip?.tz?`${tzCity(ip.tz)} · ${fmtOff(c.ipOffset)}`:''],
-    ['Device Time Zone',`${tzCity(c.browserTZ)} · ${fmtOff(c.browserOff)}`],
+    [`${IOS?'iPhone':'Device'} Time Zone`,`${tzCity(c.browserTZ)} · ${fmtOff(c.browserOff)}`],
     ['Languages',c.langs.join(', ')],
-    ['Device',`${c.os} · ${c.sw}×${c.sh}`],
+    ['Browser',`${IOS?(CHROME_IOS?'Chrome':'Safari'):OS} · ${c.sw}×${c.sh}`],
     ['Graphics',gpuName(c.gl?.renderer)],
-    ['Looked Up Via',ip?.src||'None reachable']
   ];
-  $('details').innerHTML=rows.map(([k,v,cp])=>`<div class="row kv${cp&&ip?' tap':''}"${cp&&ip?' data-copy="1"':''}><div class="body"><div class="k">${esc(k)}</div><div class="v">${esc(v||'—')}</div></div></div>`).join('');
-  $('secDetails').hidden=false;
+  const passed=oks.filter(r=>r.status==='pass').length;
+  $('more').innerHTML=
+    `<details><summary class="row">${sq('shield','green')}<div class="body"><div class="rc"><div class="rt">${passed} Check${passed===1?'':'s'} Passed</div></div><div class="tail">${CHEV}</div></div></summary>`+
+    oks.map(r=>`<div class="row sub">${sq(r.ic)}<div class="body"><div class="rc"><div class="rt">${esc(r.title)}</div><div class="rs clamp clamp2">${esc(r.detail)}</div></div><div class="tail">${chip(r.status==='pass'?'ok':'na','')}</div></div></div>`).join('')+`</details>`+
+    `<details><summary class="row">${sq('list')}<div class="body"><div class="rc"><div class="rt">Connection Details</div></div><div class="tail">${CHEV}</div></div></summary>`+
+    rows.map(([k,v,cp])=>`<div class="row kv sub${cp&&ip?' tap':''}"${cp&&ip?' data-copy="1"':''}><div class="body"><div class="k">${esc(k)}</div><div class="v">${esc(v||'—')}</div></div></div>`).join('')+`</details>`;
+  $('secMore').hidden=false;
   $('navRun').classList.remove('spin');
 }
 
 /* ---------- checks ---------- */
-async function run(){
+async function run(again){
   if(running)return;running=true;
-  setLoading();
+  setLoading(again);
   const browserTZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
   const browserOff=-new Date().getTimezoneOffset();
   const langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).filter(Boolean);
-  const ua=navigator.userAgent;
 
   const [ip,rtc,drift]=await Promise.all([getIP(),webrtcIPs(),clockDrift()]);
   results=[];
 
   /* 1. IP reputation */
   if(!ip){
-    add('globe','warn','IP lookup blocked','Couldn’t reach the IP lookup service. An ad blocker or privacy extension may be blocking it.','Allow api.ipapi.is and ipwho.is for this page, then tap Run Again.',10);
+    add({ic:'globe',status:'warn',title:'Couldn’t look up your IP',tag:'Blocked',weight:10,short:'Turn off content blockers for this page',detail:'A content blocker or privacy setting stopped the IP check.',
+      fix:{btn:{label:'Try Again',icon:'redo',action:'reload'},steps:IOS&&!CHROME_IOS?['Tap <b>aA</b> in the address bar → <b>Turn off Content Blockers</b>','Tap Try Again']:['Turn off any content blocker for this page','Tap Try Again']}});
   }else if(!ip.flags){
-    add('shield','info','IP reputation',`Basic lookup only (${ip.src}), so VPN/proxy flags weren’t available.`,'',0);
+    add({ic:'shield',status:'info',title:'IP reputation',detail:`Basic lookup only (${ip.src}), so VPN/proxy flags weren’t available.`});
   }else{
     const f=ip.flags;
-    if(f.tor)add('shield','fail','Tor exit node','Your IP is a known Tor exit. Most sites block or challenge these.','Use a normal connection or a regular VPN server instead of Tor.',30);
-    if(f.abuser)add('shield','fail','IP flagged for abuse',`This IP is on abuse lists${ip.abuseScore?` (score ${ip.abuseScore})`:''}. Shared VPN IPs often get this from other users.`,'Switch to a different VPN server, or disconnect to use your home IP.',25,'vpn');
-    if(f.datacenter)add('server','warn','Datacenter IP',`This IP belongs to a hosting network (${ip.isp||'unknown'}). Sites can tell it isn’t a home connection.`,'Your own home or mobile connection is what a normal visitor looks like.',12);
-    if(f.vpn||f.proxy)add('lock','warn',f.vpn?'VPN detected':'Proxy detected',`This IP is listed as a ${f.vpn?'VPN':'proxy'}${ip.vpnName?` (${ip.vpnName})`:''}. Fine for privacy, but sites will know.`,'Nothing to fix if you’re just protecting your privacy. Some sites may show extra captchas.',8);
-    if(!f.tor&&!f.abuser&&!f.datacenter&&!f.vpn&&!f.proxy)add('shield','pass','IP reputation',`Not flagged as VPN, proxy, Tor, datacenter or abuse.${f.mobile?' Mobile network.':''}`,'',0);
+    if(f.tor)add({ic:'shield',status:'fail',title:'Tor connection',tag:'Tor',weight:30,short:'Use a regular VPN server instead',detail:'Your IP is a Tor exit. Most sites block or challenge these.',
+      fix:{steps:['Close Tor / onion browsing','Connect to a regular VPN server or your normal internet']}});
+    if(f.abuser)add({ic:'shield',status:'fail',title:'This IP is flagged',tag:'Flagged',weight:25,short:'Switch to another VPN server',detail:`This VPN server’s IP is on abuse lists${ip.abuseScore?` (score ${ip.abuseScore})`:''}, usually because of other people sharing it.`,
+      fix:{steps:['Open your VPN app','Pick a <b>different server</b> in the same country']}});
+    if(f.datacenter)add({ic:'server',status:'warn',group:'note',title:'Datacenter IP',weight:12,detail:`Belongs to a hosting network (${ip.isp||'unknown'}), not a home internet provider.`});
+    if(f.vpn||f.proxy)add({ic:'lock',status:'warn',group:'note',title:f.vpn?'Known VPN':'Known proxy',weight:8,detail:`Sites can tell this IP is a ${f.vpn?'VPN':'proxy'}${ip.vpnName?` (${ip.vpnName})`:''}. Normal for any VPN.`});
+    if(!f.tor&&!f.abuser&&!f.datacenter&&!f.vpn&&!f.proxy)add({ic:'shield',status:'pass',title:'Clean IP',detail:`Not flagged as VPN, proxy, Tor, datacenter or abuse.${f.mobile?' Mobile network.':''}`});
   }
 
   /* 2. Time zone */
@@ -440,37 +488,54 @@ async function run(){
   const tzState=!ip?.tz?'':ip.tz===browserTZ?'ok':(ipOffset===browserOff?'warn':'bad');
   const diffH=ipOffset!=null?Math.abs(ipOffset-browserOff)/60:0;
   const hoursOff=`${+diffH.toFixed(1)} hr${diffH===1?'':'s'} off`;
-  if(tzState==='ok')add('clock','pass','Time zone',`Your device and IP are both in ${tzCity(browserTZ)}.`,'',0);
-  else if(tzState==='warn')add('clock','warn','Time zone name differs',`Same clock (${fmtOff(browserOff)}), but your device says ${tzCity(browserTZ)} and your IP says ${tzCity(ip.tz)}.`,`Usually fine. For an exact match, set your device time zone to ${tzCity(ip.tz)}.`,5,deviceGuide());
-  else if(tzState==='bad')add('clock','fail','Time zone mismatch',`Your device is on ${tzCity(browserTZ)} time (${fmtOff(browserOff)}), but your IP is in ${tzCity(ip.tz)} (${fmtOff(ipOffset)}). This is the most common VPN giveaway.`,`Set your device time zone to ${tzCity(ip.tz)} — or use a VPN server in your own time zone.`,25,deviceGuide());
-  else add('clock','info','Time zone','Couldn’t get the IP’s time zone, so this was skipped.','',0);
+  if(tzState==='ok')add({ic:'clock',status:'pass',title:'Time zone',detail:`Your ${DEV} and IP are both on ${tzCity(browserTZ)} time.`});
+  else if(tzState){
+    const city=tzCity(ip.tz);
+    add({ic:'clock',status:tzState==='bad'?'fail':'warn',title:tzState==='bad'?'Wrong time zone':'Time zone almost matches',tag:tzState==='bad'?hoursOff:'Close',weight:tzState==='bad'?25:5,
+      short:`Set your ${DEV} to ${city} time`,
+      detail:`Your ${DEV} is on ${tzCity(browserTZ)} time but your IP is in ${city}.`,
+      whyHTML:`Your ${DEV} is on <b>${esc(tzCity(browserTZ))}</b> time (${esc(localTime(browserTZ))}) but your IP is in <b>${esc(city)}</b> (${esc(localTime(ip.tz))}). Set your ${DEV} to ${esc(city)} time.`,
+      fix:{btn:IOS?{label:`Set iPhone to ${city} Time`,href:SET.datetime,copy:city,copyLabel:`“${city}” copied`}:null,
+        steps:tzSteps(city),
+        alt:`Or switch your VPN to a server near ${esc(tzCity(browserTZ))}, and nothing needs changing.`}});
+  }else add({ic:'clock',status:'info',title:'Time zone',detail:'Couldn’t get the IP’s time zone, so this was skipped.'});
 
   /* 3. Language */
   const first=langs[0]||'';
-  const fBase=first.toLowerCase().split('-')[0];
   const fRegion=(first.split('-').find((p,i)=>i>0&&/^[A-Za-z]{2}$/.test(p))||'').toUpperCase();
   let langState='';
   if(ip?.cc){
     const want=LANGS[ip.cc];
     const have=langs.map(l=>l.toLowerCase().split('-')[0]);
-    if(!want)add('lang','info','Language',`No language data for ${regionName(ip.cc)}. Your browser uses ${langs.join(', ')}.`,'',0);
-    else if(have.some(h=>want.includes(h))){langState='ok';add('lang','pass','Language',`${langName(first)||first} is normal for ${regionName(ip.cc)}.`,'',0)}
-    else{langState='warn';add('lang','warn','Language mismatch',`Your browser is set to ${langs.join(', ')}, which is unusual for ${regionName(ip.cc)}.`,`Put a language used in ${regionName(ip.cc)} at the top of Chrome’s language list.`,8,'lang')}
+    const country=regionName(ip.cc);
+    if(!want)add({ic:'lang',status:'info',title:'Language',detail:`No language data for ${country}. You use ${langs.join(', ')}.`});
+    else if(have.some(h=>want.includes(h))){langState='ok';add({ic:'lang',status:'pass',title:'Language',detail:`${langName(first)||first} is normal for ${country}.`})}
+    else{
+      langState='warn';
+      const target=nativeName(want[0]),targetEn=langName(want[0]);
+      const btn=IOS?(CHROME_IOS?{label:'Open Chrome Settings',href:SET.chrome}:{label:'Open Language & Region',href:SET.langRegion}):null;
+      const steps=IOS?(CHROME_IOS?['Tap <b>Language</b>',`Choose <span class="kbd">${esc(target)}</span>`,'Reopen Chrome']:['Tap <b>General</b> → <b>Language &amp; Region</b>',`Tap <b>Add Language…</b> and choose <span class="kbd">${esc(target)}</span>`,'Keep it at the top of the list']):['Open your browser’s language settings',`Move <b>${esc(targetEn)}</b> to the top`,'Restart the browser'];
+      add({ic:'lang',status:'warn',title:'Language is unusual',tag:'Unusual',weight:8,
+        short:`Switch to ${targetEn}`,
+        detail:`Your browser uses ${langName(first)||first}, which is unusual for ${country}.`,
+        whyHTML:`Your browser uses <b>${esc(langName(first)||first)}</b>, but most people in <b>${esc(country)}</b> use <b>${esc(targetEn)}</b>. This is a small signal, so fix the time zone first.`,
+        fix:{btn,steps,alt:IOS?'Heads up: this also changes the app’s menus to that language.':''}});
+    }
   }
 
   /* 4. WebRTC */
-  if(!rtc.supported)add('leak','pass','WebRTC leak','WebRTC is off in this browser, so it can’t leak your IP.','',0);
+  if(!rtc.supported)add({ic:'leak',status:'pass',title:'No IP leak',detail:'WebRTC is off, so it can’t reveal your real IP.'});
   else{
     const pub=rtc.ips.filter(x=>!isPrivate(x));
     const leaks=ip?pub.filter(x=>x!==ip.ip&&!(x.includes(':')&&ip.ip.includes(':')&&x.split(':').slice(0,4).join(':')===ip.ip.split(':').slice(0,4).join(':'))):[];
-    const v4leak=leaks.filter(x=>!x.includes(':')),v6leak=leaks.filter(x=>x.includes(':'));
-    if(v4leak.length)add('leak','fail','WebRTC leak',`WebRTC reveals another public IP: ${v4leak.join(', ')}. Sites can see your real IP behind the VPN.`,'Turn on leak protection in your VPN, or use a WebRTC-blocking extension.',25,'webrtc');
-    else if(v6leak.length)add('leak','warn','IPv6 leak',`WebRTC shows an IPv6 address that differs from your IP: ${v6leak.join(', ')}.`,'Turn on IPv6 leak protection in your VPN, or turn off IPv6 on your network.',12,'webrtc');
-    else add('leak','pass','WebRTC leak',pub.length?`Only shows ${pub.join(', ')}, which matches your IP.`:'No public IP exposed.','',0);
+    const v4=leaks.filter(x=>!x.includes(':')),v6=leaks.filter(x=>x.includes(':'));
+    const leakFix={steps:IOS?['Open your VPN app','Turn on <b>Kill Switch</b> or <b>Block connections without VPN</b>','Turn on <b>IPv6 leak protection</b> if it has it']:['Turn on leak protection in your VPN app','Or install a WebRTC-blocking extension']};
+    if(v4.length)add({ic:'leak',status:'fail',title:'Real IP is leaking',tag:'Leak',weight:25,short:'Turn on leak protection in your VPN',detail:`Sites can see another IP behind your VPN: ${v4.join(', ')}.`,fix:leakFix});
+    else if(v6.length)add({ic:'leak',status:'warn',title:'IPv6 is leaking',tag:'Leak',weight:12,short:'Turn on IPv6 leak protection',detail:`An IPv6 address shows that doesn’t match your VPN: ${v6.join(', ')}.`,fix:leakFix});
+    else add({ic:'leak',status:'pass',title:'No IP leak',detail:pub.length?`Only ${pub.join(', ')} shows, which matches your IP.`:'No hidden IP exposed.'});
   }
 
-  /* 5. Device consistency */
-  const os=uaOS(ua);
+  /* 5. Browser consistency */
   const gl=webglInfo();
   const issues=[];
   const ch=navigator.userAgentData;
@@ -478,66 +543,99 @@ async function run(){
     const p=(ch.platform||'').toLowerCase();
     const map={windows:'Windows',macos:'macOS',android:'Android',linux:'Linux','chrome os':'ChromeOS',chromeos:'ChromeOS',ios:'iOS'};
     const chOS=map[p];
-    if(chOS&&os!=='Unknown'&&chOS!==os&&!(chOS==='Linux'&&os==='Android'))issues.push(`Browser says ${os} but also reports ${chOS}`);
-    if(typeof ch.mobile==='boolean'&&ch.mobile!==/Mobi|Android|iPhone/.test(ua))issues.push('Browser disagrees with itself on phone vs computer');
+    if(chOS&&OS!=='Unknown'&&chOS!==OS&&!(chOS==='Linux'&&OS==='Android'))issues.push(`Browser says ${OS} but also reports ${chOS}`);
+    if(typeof ch.mobile==='boolean'&&ch.mobile!==/Mobi|Android|iPhone/.test(UA))issues.push('Browser disagrees with itself on phone vs computer');
   }
   const touch=navigator.maxTouchPoints||0;
-  if((os==='iOS'||os==='Android')&&touch===0)issues.push(`${os} browser but no touch screen`);
+  if((OS==='iOS'||OS==='Android')&&touch===0)issues.push(`${OS} browser but no touch screen`);
   if(gl&&gl.renderer){
     const r=gl.renderer;
-    if(os==='iOS'&&!/Apple/i.test(r+gl.vendor))issues.push(`iOS browser but graphics chip is “${r}”`);
-    if(os==='macOS'&&/Direct3D|ANGLE \(.*D3D/i.test(r))issues.push('Mac browser but Windows graphics');
-    if(os==='Windows'&&/Apple M\d|Apple GPU/i.test(r))issues.push('Windows browser but Apple graphics');
-    if(/SwiftShader|llvmpipe|Software/i.test(r))issues.push('Software graphics — common in virtual machines and bots');
+    if(OS==='iOS'&&!/Apple/i.test(r+gl.vendor))issues.push(`iPhone browser but graphics chip is “${gpuName(r)}”`);
+    if(OS==='macOS'&&/Direct3D|ANGLE \(.*D3D/i.test(r))issues.push('Mac browser but Windows graphics');
+    if(OS==='Windows'&&/Apple M\d|Apple GPU/i.test(r))issues.push('Windows browser but Apple graphics');
+    if(/SwiftShader|llvmpipe|Software/i.test(r))issues.push('Software graphics, common in virtual machines and bots');
   }
   if(navigator.webdriver)issues.push('Browser reports it is being automated');
   const sw=screen.width,sh=screen.height;
-  if(os!=='iOS'&&os!=='Android'&&Math.max(sw,sh)<800)issues.push(`Computer browser with a phone-sized screen (${sw}×${sh})`);
-  if((os==='iOS'||os==='Android')&&Math.min(sw,sh)>1100)issues.push(`Phone browser with a computer-sized screen (${sw}×${sh})`);
-  if(issues.length)add('device',issues.length>1?'fail':'warn','Device mismatch',issues.join('. ')+'.','Turn off “Request Desktop Site” and any user-agent switcher extensions, then tap Run Again.',issues.length>1?20:10);
-  else add('device','pass','Device',`Everything adds up — ${os}, ${sw}×${sh}.`,'',0);
+  if(OS!=='iOS'&&OS!=='Android'&&Math.max(sw,sh)<800)issues.push(`Computer browser with a phone-sized screen (${sw}×${sh})`);
+  if((OS==='iOS'||OS==='Android')&&Math.min(sw,sh)>1100)issues.push(`Phone browser with a computer-sized screen (${sw}×${sh})`);
+  if(issues.length)add({ic:'device',status:issues.length>1?'fail':'warn',title:'Browser looks off',tag:'Mismatch',weight:issues.length>1?20:10,
+    short:IOS?'Switch back to the mobile site':'Turn off identity-changing extensions',
+    detail:issues.join('. ')+'.',
+    fix:{btn:{label:'Reload Page',icon:'redo',action:'reload'},steps:IOS?(CHROME_IOS?['Tap <b>⋯</b> at the bottom right','Tap <b>Request Mobile Site</b>','Tap Reload Page']:['Tap <b>aA</b> in the address bar','Tap <b>Request Mobile Website</b>','Tap Reload Page']):['Turn off “Request Desktop Site” and user-agent switcher extensions','Tap Reload Page']}});
+  else add({ic:'device',status:'pass',title:'Browser',detail:`Everything adds up: ${IOS?'iPhone':OS}, ${sw}×${sh}.`});
 
   /* 6. Cookies */
-  if(navigator.cookieEnabled)add('cookie','pass','Cookies','On — sign-ins and site settings work normally.','',0);
-  else add('cookie','warn','Cookies blocked','Good for privacy, but many sites will keep asking you to sign in or show captchas.','Chrome → Settings → Privacy and security → allow at least first-party cookies.',5);
+  if(navigator.cookieEnabled)add({ic:'cookie',status:'pass',title:'Cookies',detail:'On, so sign-ins work normally.'});
+  else add({ic:'cookie',status:'warn',title:'Cookies are blocked',tag:'Blocked',weight:5,short:'Allow cookies so sign-ins work',detail:'Sites will keep asking you to sign in or show captchas.',
+    fix:{btn:IOS&&!CHROME_IOS?{label:'Open Safari Settings',href:SET.safari}:null,steps:IOS?(CHROME_IOS?['Tap <b>⋯</b> → <b>Settings</b> → <b>Privacy and Security</b>','Turn off <b>Block third-party cookies</b> if sign-ins break']:['Scroll to <b>Privacy &amp; Security</b>','Turn off <b>Block All Cookies</b>']):['Allow cookies in your browser’s privacy settings']}});
 
   /* 7. Clock accuracy */
-  if(drift==null)add('clock','info','Clock accuracy','Time server not reachable, skipped.','',0);
-  else if(Math.abs(drift)<=30)add('clock','pass','Clock accuracy',`Your clock is right (${drift>=0?'+':''}${drift}s).`,'',0);
-  else add('clock','warn','Clock is off',`Your clock is ${Math.abs(drift)} seconds ${drift>0?'fast':'slow'}. Some sites and sign-ins fail when the clock is wrong.`,'Turn on “Set Automatically” in your Date & Time settings.',8,deviceGuide());
+  if(drift==null)add({ic:'clock',status:'info',title:'Clock accuracy',detail:'Time server not reachable, skipped.'});
+  else if(Math.abs(drift)<=30)add({ic:'clock',status:'pass',title:'Clock accuracy',detail:`Your clock is right (${drift>=0?'+':''}${drift}s).`});
+  else add({ic:'clock',status:'warn',title:'Clock is off',tag:`${Math.abs(drift)}s`,weight:8,short:'Turn on automatic time',detail:`Your clock is ${Math.abs(drift)} seconds ${drift>0?'fast':'slow'}. Sign-ins can fail when it’s wrong.`,
+    fix:{btn:IOS?{label:'Open Date & Time',href:SET.datetime}:null,steps:IOS?['Tap <b>General</b> → <b>Date &amp; Time</b>','Turn on <b>Set Automatically</b>']:['Turn on automatic time in your Date &amp; Time settings']}});
 
   const penalty=results.reduce((a,r)=>a+(r.status==='fail'||r.status==='warn'?r.weight:0),0);
-  ctx={ip,browserTZ,browserOff,ipOffset,tzState,hoursOff,langs,first,fRegion,langState,os,gl,sw,sh,score:Math.max(0,Math.min(100,100-penalty))};
+  ctx={ip,browserTZ,browserOff,ipOffset,tzState,hoursOff,langs,first,fRegion,langState,gl,sw,sh,score:Math.max(0,Math.min(100,100-penalty))};
   renderAll();
   running=false;
 }
 
 /* ---------- actions ---------- */
-function hud(t){const h=$('hud');$('hudT').textContent=t;h.classList.add('show');clearTimeout(hud.t);hud.t=setTimeout(()=>h.classList.remove('show'),1100)}
-async function copy(txt,label){
-  try{await navigator.clipboard.writeText(txt);hud(label)}
-  catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');hud(label)}catch(_){hud('Copy failed')}ta.remove()}
+function hud(t,s=''){const h=$('hud');$('hudT').textContent=t;$('hudS').textContent=s;h.classList.add('show');clearTimeout(hud.t);hud.t=setTimeout(()=>h.classList.remove('show'),1600)}
+async function copyText(txt){
+  try{await navigator.clipboard.writeText(txt);return true}
+  catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}
 }
+function openSheet(title,html,steps){
+  $('shT').textContent=title;$('shP').innerHTML=html;
+  $('shSteps').innerHTML=(steps||[]).map(s=>`<li><span>${s}</span></li>`).join('');
+  $('scrim').classList.add('on');$('sheet').classList.add('on');
+}
+function closeSheet(){$('scrim').classList.remove('on');$('sheet').classList.remove('on')}
+$('scrim').onclick=$('shClose').onclick=closeSheet;
+
 function report(){
   if(!ctx)return'CleanCheck: still checking.';
   const L=['CleanCheck report — '+new Date().toString(),`${$('hTitle').textContent} — score ${ctx.score}/100`,''];
-  document.querySelectorAll('#details .kv').forEach(k=>L.push(k.querySelector('.k').textContent+': '+k.querySelector('.v').textContent));
+  document.querySelectorAll('#more .kv').forEach(k=>L.push(k.querySelector('.k').textContent+': '+k.querySelector('.v').textContent));
   L.push('');
-  results.forEach(r=>L.push(`[${r.status.toUpperCase()}] ${r.title}: ${r.detail}${r.fix&&(r.status==='fail'||r.status==='warn')?'\n   Fix: '+r.fix:''}`));
+  results.forEach(r=>L.push(`[${r.status.toUpperCase()}] ${r.title}: ${r.detail}`));
   return L.join('\n');
 }
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-g]');
-  if(g){e.preventDefault();const d=$('g-'+g.dataset.g);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}return}
-  if(e.target.closest('[data-copy]')&&ctx?.ip){copy(ctx.ip.ip,'IP Copied');return}
-  if(e.target.closest('#ipPill')&&ctx?.ip){copy(ctx.ip.ip,'IP Copied')}
+
+/* Leaving for Settings and coming back reloads the page, so the new time zone is read fresh */
+let leftAt=0,armed=false;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){leftAt=Date.now();return}
+  if(leftAt&&Date.now()-leftAt>1200&&!running){
+    closeSheet();
+    if(armed){try{sessionStorage.setItem('cc-again','1')}catch(e){}location.reload()}
+    else run(true);
+  }
 });
-$('runBtn').onclick=$('navRun').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});run()};
-$('copyBtn').onclick=()=>copy(report(),'Copied');
+
+document.addEventListener('click',async e=>{
+  const a=e.target.closest('[data-fix]');
+  if(a){
+    const r=fixList[+a.dataset.fix];const b=r&&r.fix&&r.fix.btn;if(!b){e.preventDefault();return}
+    if(b.action==='reload'){e.preventDefault();location.reload();return}
+    if(b.copy)copyText(b.copy).then(ok=>{if(ok)hud(b.copyLabel||'Copied','Paste it in the search box')});
+    armed=true;
+    const t=Date.now();
+    /* if Settings didn't open (the browser blocked the link), show the same steps in a sheet */
+    setTimeout(()=>{if(!document.hidden&&leftAt<t)openSheet('Open the Settings app',`Your browser didn’t open Settings by itself. Go to your Home Screen, open <b>Settings</b>${b.copy?`, and paste <span class="kbd">${esc(b.copy)}</span> at Time Zone`:''}:`,r.fix.steps)},2600);
+    return;
+  }
+  if(e.target.closest('[data-copy]')||e.target.closest('#ipPill')){if(ctx?.ip&&await copyText(ctx.ip.ip))hud('IP Copied')}
+});
+$('runBtn').onclick=$('navRun').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});run(true)};
+$('copyBtn').onclick=async()=>{if(await copyText(report()))hud('Report Copied')};
 try{new IntersectionObserver(([en])=>$('bar').classList.toggle('on',!en.isIntersecting),{rootMargin:'-44px 0px 0px 0px'}).observe($('lt'))}catch(e){}
 
-renderGuides();
-run();
+let again=false;try{again=sessionStorage.getItem('cc-again')==='1';sessionStorage.removeItem('cc-again')}catch(e){}
+run(again);
 })();
 </script>
 </body>
