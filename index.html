@@ -4,7 +4,29 @@
 <meta charset="utf-8">
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5025566183652379" crossorigin="anonymous"></script>
+<script>
+/* AdSense loads only for real visitors. Automated browsers (test runners, headless
+   recorders) and the site owner's own devices never request ads: those impressions
+   count as invalid traffic. Owner mode: open any page once with ?owner=1 on each of
+   your devices (?owner=0 turns it off); add ?adtest=on to see Google test ads. */
+(function () {
+  var q = location.search, owner = false;
+  try {
+    if (/[?&]owner=1\b/.test(q)) localStorage.setItem('mw_owner', '1');
+    if (/[?&]owner=0\b/.test(q)) localStorage.removeItem('mw_owner');
+    owner = localStorage.getItem('mw_owner') === '1';
+  } catch (e) {}
+  var ua = navigator.userAgent || '';
+  var bot = navigator.webdriver || /HeadlessChrome|Lighthouse|PageSpeed|Googlebot|bingbot|crawler|spider|puppeteer|playwright/i.test(ua);
+  window.__mwAdTest = /[?&]adtest=on\b/.test(q);
+  if (bot || (owner && !window.__mwAdTest)) { window.__mwNoAds = true; return; }
+  var s = document.createElement('script');
+  s.async = true;
+  s.crossOrigin = 'anonymous';
+  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5025566183652379';
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Minecraft Java 26.3 in Your Browser | Minecraft Web</title>
@@ -561,7 +583,7 @@ Prioritize strong single-core performance over a high advertised core count. Min
   var HF_BASE = 'https://huggingface.co/spaces/matthewcodergamer/minecraft-browser/resolve/main/';
   var LOCAL_BASE = '/MinecraftWeb/';
   var HF_ORIGIN = 'https://matthewcodergamer-minecraft-browser.static.hf.space';
-  var HF_PLAY = HF_ORIGIN + '/game.html?v=26.3-20261206a&host=pages2';
+  var HF_PLAY = HF_ORIGIN + '/game.html?v=26.3-20261212a&host=pages2';
   var CACHE = 'mw-game-v1';
   var GATE_SECONDS = 5;
   var total = 0, done = 0, downloading = null, dlDone = false;
@@ -836,7 +858,7 @@ Prioritize strong single-core performance over a high advertised core count. Min
     setPreloadProgress(0);
     gateUnit.textContent = 's';
     setStage('Starting the browser client while the ad plays\u2026');
-    gameFrame.src = HF_PLAY;
+    gameFrame.src = HF_PLAY + (window.__mwNoAds ? '&noads=1' : '') + (window.__mwAdTest ? '&adtest=on' : '');
     clearPreloadTimer();
     /* A first visit downloads the WebAssembly client and its assets. Give a
        slow connection time, but never leave the gate up with no explanation. */
