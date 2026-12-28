@@ -17,3 +17,15 @@ normally on iOS (`html{height:100%}`, `html,body{min-height:100%}`, body
 with `overflow:clip`, `100dvh`, and `touch-action:none`, and `body` becomes
 `position:fixed`, so mobile browsers cannot scroll or rubber-band the page
 behind the canvas. Touch clients start at render distance 4.
+
+## RAR unpacker (`/rar/`)
+
+https://matthewcodergamer.github.io/rar/ opens `.rar` files in the browser and
+downloads what is inside, one file at a time or all together as a ZIP. It runs
+entirely on the visitor's device and uploads nothing. RAR4 and RAR5, passwords,
+and split sets (`.part1.rar`, `.r00`) are supported.
+
+`worker.js` does the unpacking with UnRAR compiled to WebAssembly (`unrar.js`,
+`unrar.wasm`), `app.js` is the page, and `volumes.js` matches up split parts.
+After changing any of these, raise the `?v=` number in `index.html` and at the
+top of `app.js` so browsers fetch the new copy.
