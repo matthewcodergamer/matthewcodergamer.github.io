@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unpack RAR files in your browser</title>
+<meta name="description" content="Open .rar files on iPhone, Android, Mac or Windows and download what's inside. Works in Safari and Chrome. Files stay on your device.">
+<meta name="theme-color" content="#FFC61A">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://matthewcodergamer.github.io/rar/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFC61A'/%3E%3Cpath d='M16 6v13m-6-6 6 6 6-6M7 25h18' fill='none' stroke='%2317140A' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1><span class="word" aria-hidden="true">RAR</span><span class="sr">Unpack RAR files</span></h1>
+    <div class="ask">
+      <p class="lead">Pick a RAR file and download what’s inside. It’s unpacked on your own device and never uploaded.</p>
+      <button class="btn" id="choose" type="button">Choose RAR file</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="sr" id="live" aria-live="polite"></p>
+  <div id="archives"></div>
+  <dl class="help" id="help">
+    <div><dt>Split into parts?</dt><dd>Select every part at once, like .part1.rar and .part2.rar, or .rar, .r00 and .r01.</dd></div>
+    <div><dt>Has a password?</dt><dd>You’ll be asked for it after you pick the file.</dd></div>
+    <div><dt>Where do downloads go on iPhone?</dt><dd>Safari saves them in the Files app, in Downloads. To put photos and videos in Photos, use the share button next to the file.</dd></div>
+  </dl>
+</main>
+
+<footer class="wrap">Uses UnRAR by Alexander Roshal. <a href="LICENSES.txt">Licences</a></footer>
+
+<input id="picker" type="file" multiple hidden>
+<noscript><p class="wrap">This page needs JavaScript to unpack files.</p></noscript>
+<script src="volumes.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
