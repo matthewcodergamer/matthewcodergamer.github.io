@@ -1121,6 +1121,9 @@ Prioritize strong single-core performance over a high advertised core count. Min
       gameFailed = false;
       clearPreloadTimer();
       gateRetry.hidden = true;
+      /* The game is on screen, so the status box closes however it came up. */
+      gate.classList.remove('on');
+      if (launching) setState('PLAYING', '1');
       setPreloadProgress(1);
       gateBytes.textContent = 'READY \u00b7 client presented its first Java frame';
       setStage('Minecraft is ready. Opening the game\u2026');
@@ -1139,6 +1142,9 @@ Prioritize strong single-core performance over a high advertised core count. Min
       if (data.status) setStage(data.status);
       else if (data.stage) setStage('Starting Minecraft: ' + String(data.stage).replace(/-/g, ' '));
     } else if (data.type === 'error') {
+      /* Once the game has been on screen it shows its own errors. This box would only
+         cover a game that is often still running. */
+      if (launching || gameReady) { console.warn('Game reported: ' + data.message); return; }
       gameFailed = true;
       gameReady = false;
       clearPreloadTimer();
